@@ -514,6 +514,23 @@
   }
   .btn-sub:active { transform: scale(.97); }
 
+  .rank-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .rank-num.top3 {
+    background: var(--key);
+    color: var(--on-key);
+  }
   .win { color: var(--green); }
 </style>
 </head>
@@ -553,7 +570,7 @@
   </section>
 
   <nav class="tabs" id="main-tabs">
-    <button class="tab-btn on" type="button" data-tab="rec">추천 선수</button>
+    <button class="tab-btn on" type="button" data-tab="rec">TOP 10</button>
     <button class="tab-btn" type="button" data-tab="calc">계산기</button>
     <button class="tab-btn" type="button" data-tab="cmp">1:1 비교</button>
     <button class="tab-btn" type="button" data-tab="score">예측 성적표</button>
@@ -563,14 +580,14 @@
     <div class="grid-2">
       <section class="card">
         <div class="sec-head">
-          <h2 class="sec-title">살 만한 선수 추천</h2>
+          <h2 class="sec-title">가격 대비 수익 TOP 10</h2>
           <span class="sec-sub" id="updated-at">12.20 업데이트 · 월수금 15:20</span>
         </div>
 
         <div class="chips" id="filter-chips">
-          <button class="chip on" type="button" data-filter="all">전체</button>
-          <button class="chip" type="button" data-filter="afford">내 돈으로 가능</button>
-          <button class="chip" type="button" data-filter="rebound">많이 떨어진 선수</button>
+          <button class="chip on" type="button" data-filter="all">예상 수익률순</button>
+          <button class="chip" type="button" data-filter="afford">내 예산(100억) 이내</button>
+          <button class="chip" type="button" data-filter="surge">오늘 급등률순</button>
         </div>
 
         <div class="p-list" id="player-list"></div>
@@ -666,63 +683,70 @@ const UPDATED_LABEL = "12.20 업데이트 · 월수금 15:20";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 89.9, chg: -47.7, badge: "추천", reason: "하루 만에 47% 급락 · 반등 노리기 좋음",
+    price: 89.9, targetPrice: 155.0, chg: -47.7, reason: "하루 47% 급락 · 반등 여력 큼",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
   },
   {
-    id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 79.6, chg: 65.8, badge: "상승중", reason: "오늘 급등 1위 · 랭커 12.6% 사용",
-    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
-    stats: [263, 257, 253, 258, 167, 249],
-    traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
-  },
-  {
-    id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
-    price: 62.5, chg: 0, badge: "인기", reason: "랭커 사용 많음 · 5진화 115억대",
-    foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
-    stats: [259, 252, 257, 260, 240, 244],
-    traits: ["화려한 개인기", "중거리 슛 선호", "플레이메이커", "두 번째 활력"]
-  },
-  {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 101.0, chg: -45.7, badge: "추천", reason: "크게 떨어져서 100억 언저리 저점 후보",
+    price: 101.0, targetPrice: 170.0, chg: -45.7, reason: "45% 급락 · 저점 반등 노릴 구간",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 103.0, chg: -42.1, badge: "관심", reason: "급락 TOP 5 · 양발 5성 윙어",
+    price: 103.0, targetPrice: 170.0, chg: -42.1, reason: "42% 급락 · 양발 5성 윙어",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
     stats: [272, 254, 251, 264, 148, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "두 번째 활력"]
   },
   {
+    id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
+    price: 79.6, targetPrice: 130.0, chg: 65.8, reason: "오늘 급등 1위 · 랭커 12.6% 사용",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
+    stats: [263, 257, 253, 258, 167, 249],
+    traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
+  },
+  {
+    id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
+    price: 62.5, targetPrice: 100.0, chg: 0, reason: "랭커 인기 · 5진화 115억대 형성",
+    foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
+    stats: [259, 252, 257, 260, 240, 244],
+    traits: ["화려한 개인기", "중거리 슛 선호", "플레이메이커", "두 번째 활력"]
+  },
+  {
+    id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
+    price: 112.0, targetPrice: 175.0, chg: 0, reason: "랭커 4.3% · 리뷰 평점 9.8",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
+    stats: [259, 259, 247, 259, 159, 229],
+    traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "두 번째 활력"]
+  },
+  {
     id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
-    price: 36.7, chg: 0, badge: "인기", reason: "부담 적은 가격 · 랭커 3.5% 사용",
+    price: 36.7, targetPrice: 58.0, chg: 0, reason: "랭커 3.5% 사용 · 꾸준한 실사용 수요",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
     stats: [257, 255, 253, 257, 160, 222],
     traits: ["예리한 감아차기", "긴 패스 선호", "플레이메이커", "아웃사이드 슈팅"]
   },
   {
     id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
-    price: 24.7, chg: 0, badge: "", reason: "20억대 가성비 · 5진화 50억대",
+    price: 24.7, targetPrice: 39.0, chg: 0, reason: "20억대 가성비 · 5진화 50억대",
     foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
     stats: [265, 260, 260, 263, 167, 217],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "긴 패스 선호"]
   },
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
-    price: 26.9, chg: 0, badge: "", reason: "리뷰 평점 8.8 · 8진화 93.7억",
+    price: 26.9, targetPrice: 42.0, chg: 0, reason: "리뷰 평점 8.8 · 투플스 가성비",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
     stats: [258, 260, 229, 251, 149, 245],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
   },
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
-    price: 10.7, chg: 0, badge: "", reason: "10억대 소액으로 여러 장 굴리기 좋음",
+    price: 10.7, targetPrice: 17.0, chg: 0, reason: "10억대 소액으로 여러 장 굴리기 좋음",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
     stats: [255, 252, 263, 252, 235, 247],
     traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
@@ -797,30 +821,41 @@ document.getElementById("filter-chips").addEventListener("click", (e) => {
 });
 
 function renderPlayers() {
-  const list = PLAYERS.filter(p => {
+  const enriched = PLAYERS.map(p => {
+    const net = p.targetPrice * 0.7;
+    const profit = net - p.price;
+    const roi = (profit / p.price) * 100;
+    return { ...p, profit, roi };
+  });
+
+  let list = enriched.filter(p => {
     if (filter === "afford" && p.price > budget) return false;
-    if (filter === "rebound" && p.chg >= 0) return false;
     return true;
   });
 
+  if (filter === "surge") {
+    list.sort((a, b) => b.chg - a.chg || b.roi - a.roi);
+  } else {
+    list.sort((a, b) => b.roi - a.roi);
+  }
+  list = list.slice(0, 10);
+
   const el = document.getElementById("player-list");
-  el.innerHTML = list.map(p => {
-    const chgHtml = p.chg > 0
-      ? `<div class="p-chg up">▲ ${p.chg}%</div>`
-      : p.chg < 0
-        ? `<div class="p-chg down">▼ ${Math.abs(p.chg)}%</div>`
-        : `<div class="p-chg" style="color:var(--quiet)">보합</div>`;
-    const badgeHtml = p.badge ? `<span class="badge">${p.badge}</span>` : "";
+  el.innerHTML = list.map((p, idx) => {
+    const rank = idx + 1;
+    const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `보합`;
+    const sign = p.profit >= 0 ? "+" : "";
     return `
       <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}">
+        <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}</span>
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
-          <div class="p-name">${p.name} ${badgeHtml}</div>
-          <div class="p-reason">${p.meta} · ${p.reason}</div>
+          <div class="p-name">${p.name} <span class="badge">${p.price}억 → ${p.targetPrice}억</span></div>
+          <div class="p-reason">${p.meta} · ${chgStr} · ${p.reason}</div>
         </div>
         <div class="p-right">
-          <div class="p-price">${p.price}억</div>
-          ${chgHtml}
+          <div class="p-price pos">${sign}${p.roi.toFixed(1)}%</div>
+          <div class="p-chg" style="color:var(--quiet)">${sign}${p.profit.toFixed(1)}억</div>
         </div>
       </div>
     `;
@@ -878,7 +913,7 @@ document.getElementById("player-list").addEventListener("click", (e) => {
   pickedId = p.id;
   document.getElementById("calc-target").textContent = p.name;
   document.getElementById("buy-mp").value = p.price;
-  document.getElementById("sell-mp").value = Number((p.price * 1.55).toFixed(1));
+  document.getElementById("sell-mp").value = p.targetPrice;
   renderPlayers();
   renderDetail();
   renderCalc();
