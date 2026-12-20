@@ -467,19 +467,20 @@
   .cmp-val-b { text-align: right; font-weight: 700; }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
     background: var(--card);
     padding: 6px;
     border-radius: 16px;
   }
   .tab-btn {
     min-height: 44px;
+    padding: 0 4px;
     border-radius: 12px;
     background: transparent;
     color: var(--quiet);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     border: none;
     cursor: pointer;
@@ -553,8 +554,9 @@
 
   <nav class="tabs" id="main-tabs">
     <button class="tab-btn on" type="button" data-tab="rec">추천 선수</button>
-    <button class="tab-btn" type="button" data-tab="calc">수수료 계산기</button>
+    <button class="tab-btn" type="button" data-tab="calc">계산기</button>
     <button class="tab-btn" type="button" data-tab="cmp">1:1 비교</button>
+    <button class="tab-btn" type="button" data-tab="score">예측 성적표</button>
   </nav>
 
   <div class="view on" id="view-rec">
@@ -634,6 +636,26 @@
         <select class="field" id="cmp-b" aria-label="비교 선수 B"></select>
       </div>
       <div id="cmp-body"></div>
+    </section>
+  </div>
+
+  <div class="view" id="view-score">
+    <section class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">예측 성적표</h2>
+        <span class="sec-sub">월·수·금 자동 채점</span>
+      </div>
+      <div class="res-box" style="margin-bottom:12px;">
+        <div class="res-row">
+          <span class="lbl">누적 예측 적중률</span>
+          <span class="res-big" id="acc-rate">집계 대기중</span>
+        </div>
+        <div class="res-row">
+          <span class="lbl">첫 채점 예정</span>
+          <span class="val" id="acc-next">12.21(월) 15:20</span>
+        </div>
+      </div>
+      <div class="p-list" id="score-list"></div>
     </section>
   </div>
 </div>
@@ -976,6 +998,49 @@ document.getElementById("main-tabs").addEventListener("click", (e) => {
 document.getElementById("go-calc-btn").addEventListener("click", () => {
   switchTab("calc");
 });
+
+// SCORECARD_DATA_START
+const SCORECARD = [
+  { date: "12.20", name: "게르트 뮐러", meta: "149 ST · RVS27", pred: "상승(급락 반등)", from: 89.9, to: null, status: "wait" },
+  { date: "12.20", name: "마리오 켐페스", meta: "149 ST · RVS27", pred: "상승(급락 반등)", from: 101.0, to: null, status: "wait" },
+  { date: "12.20", name: "존 반스", meta: "145 LW · Champions 26", pred: "상승(모멘텀)", from: 79.6, to: null, status: "wait" },
+  { date: "12.20", name: "박지성", meta: "148 CM · HERO & UH24", pred: "상승(실사용)", from: 62.5, to: null, status: "wait" }
+];
+// SCORECARD_DATA_END
+
+function renderScorecard() {
+  const done = SCORECARD.filter(x => x.status === "hit" || x.status === "miss");
+  const hits = done.filter(x => x.status === "hit").length;
+  const rateEl = document.getElementById("acc-rate");
+  if (done.length === 0) {
+    rateEl.textContent = "집계 대기중 (4건 진행중)";
+  } else {
+    const pct = ((hits / done.length) * 100).toFixed(0);
+    rateEl.textContent = `${pct}% (${done.length}건 중 ${hits}건 적중)`;
+    rateEl.className = "res-big " + (hits / done.length >= 0.5 ? "pos" : "neg");
+  }
+
+  document.getElementById("score-list").innerHTML = SCORECARD.map(s => {
+    const badge = s.status === "hit"
+      ? `<span class="badge">적중 ✅</span>`
+      : s.status === "miss"
+        ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">빗나감 ❌</span>`
+        : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">채점 대기 ⏳</span>`;
+    const priceText = s.to !== null ? `${s.from}억 → ${s.to}억` : `예측가 ${s.from}억`;
+    return `
+      <div class="p-item" style="cursor:default">
+        <div class="p-left">
+          <div class="p-name">${s.name} ${badge}</div>
+          <div class="p-reason">${s.date} · ${s.meta} · ${s.pred}</div>
+        </div>
+        <div class="p-right">
+          <div class="p-price" style="font-size:14px">${priceText}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+renderScorecard();
 
 document.getElementById("go-cmp-btn").addEventListener("click", () => {
   cmpASel.value = pickedId;
