@@ -253,14 +253,15 @@
   }
   .chips {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
     padding-bottom: 10px;
     min-width: 0;
   }
   .chip {
     min-height: 36px;
     padding: 0 14px;
+    max-width: 100%;
     border-radius: 999px;
     background: var(--fill);
     color: var(--quiet);
@@ -833,6 +834,30 @@
   .kpi-lbl { font-size: 11px; color: var(--quiet); font-weight: 600; margin-bottom: 4px; }
   .kpi-val { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
   .kpi-sub { font-size: 11px; color: var(--faint); margin-top: 2px; }
+  .kpi-card.kpi-click {
+    cursor: pointer;
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .kpi-card.kpi-click:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgb(0 0 0 / .10);
+  }
+  .kpi-card.kpi-click:active { transform: scale(.985); }
+  .kpi-card.kpi-click:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .kpi-card.kpi-on { box-shadow: 0 0 0 2px var(--blue); }
+  .kpi-lbl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 4px;
+    flex-wrap: wrap;
+  }
+  .kpi-go {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--blue);
+    white-space: nowrap;
+  }
   .spark-wrap { display: none; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
   @media (min-width: 600px) {
     .spark-wrap { display: flex; }
@@ -1017,18 +1042,18 @@
   </section>
 
   <div class="kpi-strip">
-    <div class="kpi-card">
-      <div class="kpi-lbl">최고 기대 수익률</div>
+    <div class="kpi-card kpi-click" id="kpi-best" data-kpi-action="best" role="button" tabindex="0" aria-label="최고 기대 수익률 선수 상세 보기">
+      <div class="kpi-lbl kpi-lbl-row"><span>최고 기대 수익률</span><span class="kpi-go">눌러서 보기 ›</span></div>
       <div class="kpi-val pos" id="kpi-top-roi">+12.0%</div>
       <div class="kpi-sub" id="kpi-top-name">박지성 · +7.5억 MP</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-lbl">급락 저점 찬스</div>
+    <div class="kpi-card kpi-click" id="kpi-dip" data-kpi-action="dip" role="button" tabindex="0" aria-label="급락 저점 찬스 선수 목록 보기">
+      <div class="kpi-lbl kpi-lbl-row"><span>급락 저점 찬스</span><span class="kpi-go">눌러서 보기 ›</span></div>
       <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">12명</div>
       <div class="kpi-sub">20% 이상 하락</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-lbl">분석 선수</div>
+    <div class="kpi-card kpi-click" id="kpi-count" data-kpi-action="all" role="button" tabindex="0" aria-label="분석 선수 전체 목록 보기">
+      <div class="kpi-lbl kpi-lbl-row"><span>분석 선수</span><span class="kpi-go">눌러서 보기 ›</span></div>
       <div class="kpi-val" id="kpi-player-cnt">21명</div>
       <div class="kpi-sub">피모북 0진화 시세 기준</div>
     </div>
@@ -1092,6 +1117,7 @@
       <div class="chips" id="filter-chips">
         <button class="chip on" type="button" data-filter="all">수익률 높은 순</button>
         <button class="chip" type="button" data-filter="all20" id="chip-all20">전체 21명</button>
+        <button class="chip" type="button" data-filter="dip" id="chip-dip">📉 급락 저점 (12명)</button>
         <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익+확률)</button>
         <button class="chip" type="button" data-filter="afford" id="chip-afford">내 자금(100억 MP)으로 가능</button>
         <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
@@ -1518,13 +1544,33 @@ document.getElementById("save-goal-btn").addEventListener("click", () => {
 
 let filter = "all";
 let pickedId = "park";
+let bestRoiId = null;
+const DIP_THRESHOLD = -20;
+function dipCount() {
+  return PLAYERS.filter(p => p.chg <= DIP_THRESHOLD).length;
+}
+function syncFilterChips() {
+  document.querySelectorAll("#filter-chips .chip").forEach(c => c.classList.toggle("on", c.dataset.filter === filter));
+  const dipKpi = document.getElementById("kpi-dip");
+  if (dipKpi) dipKpi.classList.toggle("kpi-on", filter === "dip");
+  const dipKpiVal = document.getElementById("kpi-dip-cnt");
+  if (dipKpiVal) dipKpiVal.textContent = `${dipCount()}명`;
+}
+function setFilter(next) {
+  filter = next;
+  syncFilterChips();
+  renderPlayers();
+}
 
 document.getElementById("filter-chips").addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
   if (!btn) return;
-  filter = btn.dataset.filter;
-  document.querySelectorAll("#filter-chips .chip").forEach(c => c.classList.toggle("on", c === btn));
-  renderPlayers();
+  const next = btn.dataset.filter;
+  if (next === "dip" && filter === "dip") {
+    setFilter("all");
+    return;
+  }
+  setFilter(next);
 });
 
 function renderPlayers() {
@@ -1532,6 +1578,9 @@ function renderPlayers() {
   if (affordChip) affordChip.textContent = `내 자금(${budget}억 MP)으로 가능`;
   const allChip = document.getElementById("chip-all20");
   if (allChip) allChip.textContent = `전체 ${PLAYERS.length}명`;
+  const dips = dipCount();
+  const dipChip = document.getElementById("chip-dip");
+  if (dipChip) dipChip.textContent = `📉 급락 저점 (${dips}명)`;
 
   const enriched = PLAYERS.map(p => {
     const net = p.targetPrice * 0.7;
@@ -1545,6 +1594,7 @@ function renderPlayers() {
 
   let list = enriched.filter(p => {
     if (filter === "afford" && p.price > budget) return false;
+    if (filter === "dip" && p.chg > DIP_THRESHOLD) return false;
     return true;
   });
 
@@ -1552,30 +1602,39 @@ function renderPlayers() {
     list.sort((a, b) => b.chg - a.chg || b.roi - a.roi);
   } else if (filter === "eff") {
     list.sort((a, b) => b.effScore - a.effScore);
+  } else if (filter === "dip") {
+    list.sort((a, b) => a.chg - b.chg || b.roi - a.roi);
   } else {
     list.sort((a, b) => b.roi - a.roi);
   }
-  const showAll = filter === "all20";
+  const showAll = filter === "all20" || filter === "dip";
   list = list.slice(0, showAll ? PLAYERS.length : 10);
 
   const subEl = document.getElementById("list-sub");
   if (subEl) {
-    subEl.textContent = showAll
-      ? `피모북 ${PLAYERS.length}명 분석 중 · 전체 ${PLAYERS.length}명 표시`
-      : filter === "eff"
-        ? `피모북 ${PLAYERS.length}명 분석 중 · 실전 효율 상위 10명`
-        : filter === "afford"
-          ? `피모북 ${PLAYERS.length}명 분석 중 · 내 자금으로 가능한 상위 10명`
-          : filter === "surge"
-            ? `피모북 ${PLAYERS.length}명 분석 중 · 오늘 변동 상위 10명`
-            : `피모북 ${PLAYERS.length}명 분석 중 · 지금 돈 버는 TOP 10`;
+    subEl.textContent = filter === "dip"
+      ? `피모북 ${PLAYERS.length}명 분석 중 · 📉 20% 이상 급락 ${dips}명 (하락폭 큰 순)`
+      : showAll
+        ? `피모북 ${PLAYERS.length}명 분석 중 · 전체 ${PLAYERS.length}명 표시`
+        : filter === "eff"
+          ? `피모북 ${PLAYERS.length}명 분석 중 · 실전 효율 상위 10명`
+          : filter === "afford"
+            ? `피모북 ${PLAYERS.length}명 분석 중 · 내 자금으로 가능한 상위 10명`
+            : filter === "surge"
+              ? `피모북 ${PLAYERS.length}명 분석 중 · 오늘 변동 상위 10명`
+              : `피모북 ${PLAYERS.length}명 분석 중 · 지금 돈 버는 TOP 10`;
   }
   const titleEl = document.getElementById("list-title");
-  if (titleEl) titleEl.textContent = showAll ? `기대 수익 전체 ${PLAYERS.length}명` : "기대 수익 TOP 10";
+  if (titleEl) titleEl.textContent = filter === "dip"
+    ? `📉 급락 저점 찬스 ${dips}명`
+    : showAll ? `기대 수익 전체 ${PLAYERS.length}명` : "기대 수익 TOP 10";
 
   const el = document.getElementById("player-list");
   if (list.length === 0) {
-    el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px; line-height:1.6;">내 자금(${budget}억 MP)으로 바로 살 수 있는 선수가 없어요.<br>자금을 올리거나 <b>'수익률 높은 순'</b>을 눌러 보세요!</div>`;
+    const emptyMsg = filter === "dip"
+      ? `오늘 20% 이상 급락한 선수가 없어요.<br><b>'수익률 높은 순'</b>을 눌러 전체 목록을 보세요!`
+      : `내 자금(${budget}억 MP)으로 바로 살 수 있는 선수가 없어요.<br>자금을 올리거나 <b>'수익률 높은 순'</b>을 눌러 보세요!`;
+    el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px; line-height:1.6;">${emptyMsg}</div>`;
     return;
   }
   el.innerHTML = list.map((p, idx) => {
@@ -1769,6 +1828,7 @@ function renderKpis() {
     return { ...p, profit, roi: (profit / p.price) * 100 };
   }).sort((a, b) => b.roi - a.roi)[0];
   if (best) {
+    bestRoiId = best.id;
     const roiEl = document.getElementById("kpi-top-roi");
     const sign = best.roi >= 0 ? "+" : "";
     roiEl.textContent = `${sign}${best.roi.toFixed(1)}%`;
@@ -1776,10 +1836,11 @@ function renderKpis() {
     document.getElementById("kpi-top-name").textContent =
       `${best.name} · ${best.profit >= 0 ? "+" : ""}${best.profit.toFixed(1)}억 MP`;
   }
-  const dips = PLAYERS.filter(p => p.chg <= -20).length;
+  const dips = dipCount();
   document.getElementById("kpi-dip-cnt").textContent = `${dips}명`;
   const cntEl = document.getElementById("kpi-player-cnt");
   if (cntEl) cntEl.textContent = `${PLAYERS.length}명`;
+  syncFilterChips();
 }
 
 function renderCalc() {
@@ -1902,10 +1963,50 @@ renderGoal();
 renderPlayers();
 fillCalcForPlayer(PLAYERS.find(x => x.id === pickedId) || PLAYERS[0]);
 
-function switchTab(tab) {
+function switchTab(tab, opts) {
   document.querySelectorAll("#main-tabs .tab-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + tab));
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (!(opts && opts.keepScroll)) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openListWithFilter(nextFilter) {
+  const isMobile = window.matchMedia("(max-width: 1023px)").matches;
+  switchTab("rec", { keepScroll: true });
+  setFilter(nextFilter);
+  if (isMobile) {
+    const target = document.getElementById("main-tabs");
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function activateKpiCard(card) {
+  if (!card) return;
+  const act = card.dataset.kpiAction;
+  if (act === "best") {
+    const p = PLAYERS.find(x => x.id === bestRoiId);
+    if (p) openPlayer(p, card);
+  } else if (act === "dip") {
+    openListWithFilter("dip");
+  } else if (act === "all") {
+    openListWithFilter("all20");
+  }
+}
+
+const kpiStripEl = document.querySelector(".kpi-strip");
+if (kpiStripEl) {
+  kpiStripEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".kpi-click");
+    if (card) activateKpiCard(card);
+  });
+  kpiStripEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".kpi-click");
+    if (!card) return;
+    e.preventDefault();
+    activateKpiCard(card);
+  });
 }
 
 document.getElementById("main-tabs").addEventListener("click", (e) => {
