@@ -19,19 +19,32 @@
     --green: #16A34A;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #101114;
-      --card: #1B1D22;
-      --fill: rgb(255 255 255 / .07);
+    :root:not([data-theme="light"]) {
+      --ground: #0B1120;
+      --card: #151E30;
+      --fill: rgb(255 255 255 / .08);
       --text: #F4F5F7;
-      --quiet: #B6BAC4;
+      --quiet: #A5B4C8;
       --faint: #7E8490;
-      --key: #F4F5F7;
-      --on-key: #111214;
+      --key: #38BDF8;
+      --on-key: #0B1120;
       --red: #F87171;
       --blue: #60A5FA;
       --green: #4ADE80;
     }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0B1120;
+    --card: #151E30;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #A5B4C8;
+    --faint: #7E8490;
+    --key: #38BDF8;
+    --on-key: #0B1120;
+    --red: #F87171;
+    --blue: #60A5FA;
+    --green: #4ADE80;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -557,14 +570,95 @@
   }
   .modal-bg.open { display: flex; }
   .modal-box {
-    background: var(--surface);
+    background: var(--card);
+    border: 1px solid var(--fill);
     border-radius: 20px;
     padding: 18px;
     width: 100%;
     max-width: 440px;
     max-height: 85vh;
     overflow-y: auto;
-    box-shadow: 0 20px 50px rgb(0 0 0 / .28);
+    box-shadow: 0 20px 50px rgb(0 0 0 / .35);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: rgb(22 163 74 / .12);
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .theme-btn {
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .06);
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .04);
+  }
+  .kpi-lbl { font-size: 11px; color: var(--quiet); font-weight: 600; margin-bottom: 4px; }
+  .kpi-val { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 11px; color: var(--faint); margin-top: 2px; }
+  .spark { width: 52px; height: 22px; flex-shrink: 0; }
+  .stat-bar-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--card);
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3B82F6, #10B981);
+  }
+  .site-footer {
+    margin-top: 18px;
+    padding: 14px 4px 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--faint);
+    line-height: 1.6;
   }
   .modal-close {
     border: none;
@@ -584,6 +678,14 @@
 </head>
 <body>
 <div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span>⚽ FC 모바일 트래커</span>
+      <span class="live-pill"><span class="live-dot"></span>자동 업데이트</span>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button">🌙 다크</button>
+  </header>
+
   <section class="hero">
     <div class="hero-head">
       <img class="hero-face" id="goal-face" src="faces/22902351.webp" alt="">
@@ -616,6 +718,24 @@
       </div>
     </div>
   </section>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-lbl">1등 기대 수익</div>
+      <div class="kpi-val pos" id="kpi-top-roi">+20.7%</div>
+      <div class="kpi-sub" id="kpi-top-name">게르트 뮐러</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">급락 저점 찬스</div>
+      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">3명</div>
+      <div class="kpi-sub">40% 이상 하락</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">자동 관리</div>
+      <div class="kpi-val">월·수·금·목</div>
+      <div class="kpi-sub">피모북 · 넥슨 기준</div>
+    </div>
+  </div>
 
   <div class="notice-bar" id="notice-bar">
     <div class="notice-txt" id="notice-txt">🔔 오늘 알림: 게르트 뮐러 47% 급락 · 밀리토 5진 301억</div>
@@ -750,6 +870,10 @@
       </div>
     </div>
   </div>
+  <footer class="site-footer">
+    데이터 출처: 피모북 (fcbook.info) · 넥슨 FC 모바일 공식 확률표<br>
+    자동 업데이트: 월·수·금 15:20 시세 &amp; 채점 · 목요일 점검 직후 신규 팩
+  </footer>
 </div>
 
 <script>
@@ -920,6 +1044,11 @@ function renderPlayers() {
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
     const sign = p.profit >= 0 ? "+" : "";
+    const sparkSvg = p.chg < 0
+      ? `<svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 16,6 28,17 40,14 50,8"/><circle cx="50" cy="8" r="2.2" fill="#16A34A"/></svg>`
+      : p.chg > 0
+        ? `<svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg>`
+        : `<svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,13 18,12 32,10 50,7"/><circle cx="50" cy="7" r="2.2" fill="#60A5FA"/></svg>`;
     return `
       <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}">
         <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}위</span>
@@ -928,6 +1057,7 @@ function renderPlayers() {
           <div class="p-name">${p.name} <span class="badge">지금 ${p.price}억 → 팔 때 ${p.targetPrice}억</span></div>
           <div class="p-reason">${p.meta} · ${chgStr} · ${p.reason}</div>
         </div>
+        ${sparkSvg}
         <div class="p-right">
           <div class="p-price pos">${sign}${p.profit.toFixed(1)}억 벌기</div>
           <div class="p-chg" style="color:var(--quiet)">수수료 빼고 ${sign}${Math.round(p.roi)}%</div>
@@ -971,6 +1101,7 @@ function renderDetail() {
         <div class="stat-box">
           <div class="stat-num">${p.stats[i]}</div>
           <div class="stat-lbl">${lbl}</div>
+          <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${Math.min(100, Math.round((p.stats[i] / 280) * 100))}%"></div></div>
         </div>
       `).join("")}
     </div>
@@ -1251,6 +1382,12 @@ document.getElementById("go-cmp-btn").addEventListener("click", () => {
   cmpASel.value = pickedId;
   renderCompare();
   switchTab("cmp");
+});
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const isDark = root.getAttribute("data-theme") === "dark";
+  root.setAttribute("data-theme", isDark ? "light" : "dark");
+  document.getElementById("theme-toggle").textContent = isDark ? "🌙 다크" : "☀️ 라이트";
 });
 </script>
 </body>
