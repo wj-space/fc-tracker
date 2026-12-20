@@ -1086,7 +1086,7 @@ const UPDATED_LABEL = "12.20 업데이트 · 매일 15:20";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 89.9, lowTarget: 135.0, targetPrice: 155.0, prob: 75, chg: -47.7, supply: "mid",
+    price: 89.9, lowTarget: 135.0, targetPrice: 155.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -47.7, supply: "mid",
     reason: "오늘 47% 크게 떨어짐 · 다시 오르면 이득!",
     probNote: "양발+5성 공격수라 저점 찾는 사람이 많아서 다시 오를 가능성이 높아요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
@@ -1095,7 +1095,7 @@ const PLAYERS = [
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 101.0, lowTarget: 148.0, targetPrice: 170.0, prob: 65, chg: -45.7, supply: "mid",
+    price: 101.0, lowTarget: 148.0, targetPrice: 170.0, prob: 65, horizon: "보통 3~6일 안팎", chg: -45.7, supply: "mid",
     reason: "오늘 45% 떨어짐 · 싸게 사서 오르기 기다리기",
     probNote: "스탯이 워낙 좋아서 반등할 수 있지만 짝발이라 뮐러보단 천천히 오를 수 있어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
@@ -1104,7 +1104,7 @@ const PLAYERS = [
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 103.0, lowTarget: 145.0, targetPrice: 170.0, prob: 60, chg: -42.1, supply: "hard",
+    price: 103.0, lowTarget: 145.0, targetPrice: 170.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -42.1, supply: "hard",
     reason: "오늘 42% 떨어짐 · 양발에 개인기 5성",
     probNote: "양발 5성 윙어라 좋긴 한데 매물이 적어서 오르는 속도가 들쑥날쑥해요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
@@ -1113,7 +1113,7 @@ const PLAYERS = [
   },
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 79.6, lowTarget: 105.0, targetPrice: 130.0, prob: 45, chg: 65.8, supply: "hard",
+    price: 79.6, lowTarget: 105.0, targetPrice: 130.0, prob: 45, horizon: "1~2일 단기 승부", chg: 65.8, supply: "hard",
     reason: "오늘 제일 많이 오름 · 고수들도 많이 씀",
     probNote: "오늘 이미 65%나 올라서 더 갈 수도 있지만, 갑자기 떨어질 위험도 있어서 조심!",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
@@ -1122,7 +1122,7 @@ const PLAYERS = [
   },
   {
     id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
-    price: 62.5, lowTarget: 88.0, targetPrice: 100.0, prob: 72, chg: 0, supply: "easy",
+    price: 62.5, lowTarget: 88.0, targetPrice: 100.0, prob: 72, horizon: "5~10일 천천히", chg: 0, supply: "easy",
     reason: "인기 많음 · 5진화 115억 정도",
     probNote: "실제로 쓰는 사람이 많아서 가격이 잘 안 무너지고 천천히 오르기 좋아요.",
     foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
@@ -1131,7 +1131,7 @@ const PLAYERS = [
   },
   {
     id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
-    price: 112.0, lowTarget: 150.0, targetPrice: 175.0, prob: 78, chg: 0, supply: "mid",
+    price: 112.0, lowTarget: 150.0, targetPrice: 175.0, prob: 78, horizon: "5~8일 안팎", chg: 0, supply: "mid",
     reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
     probNote: "리뷰 평점 9.8점이라 인기가 꾸준해서 안정적으로 오를 확률이 높아요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
@@ -1140,7 +1140,7 @@ const PLAYERS = [
   },
   {
     id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
-    price: 36.7, lowTarget: 50.0, targetPrice: 58.0, prob: 74, chg: 0, supply: "easy",
+    price: 36.7, lowTarget: 50.0, targetPrice: 58.0, prob: 74, horizon: "4~7일 안팎", chg: 0, supply: "easy",
     reason: "가격 적당하고 찾는 사람이 계속 있음",
     probNote: "찾는 사람이 계속 있어서 크게 안 떨어지고 조금씩 오르기 좋은 카드예요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
@@ -1149,7 +1149,7 @@ const PLAYERS = [
   },
   {
     id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
-    price: 24.7, lowTarget: 34.0, targetPrice: 39.0, prob: 76, chg: 0, supply: "easy",
+    price: 24.7, lowTarget: 34.0, targetPrice: 39.0, prob: 76, horizon: "3~6일 안팎", chg: 0, supply: "easy",
     reason: "20억대라 부담 적음 · 5진화 50억대",
     probNote: "20억대라 부담 없이 사는 사람이 많아서 회전이 빠르고 잘 올라요.",
     foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
@@ -1158,7 +1158,7 @@ const PLAYERS = [
   },
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
-    price: 26.9, lowTarget: 36.0, targetPrice: 42.0, prob: 70, chg: 0, supply: "easy",
+    price: 26.9, lowTarget: 36.0, targetPrice: 42.0, prob: 70, horizon: "4~7일 안팎", chg: 0, supply: "easy",
     reason: "별점 8.8점 · 가성비 공격수",
     probNote: "가성비 양발 공격수라 소액 유저들 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
@@ -1167,7 +1167,7 @@ const PLAYERS = [
   },
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
-    price: 10.7, lowTarget: 14.5, targetPrice: 17.0, prob: 80, chg: 0, supply: "easy",
+    price: 10.7, lowTarget: 14.5, targetPrice: 17.0, prob: 80, horizon: "1~3일 빠른 회전", chg: 0, supply: "easy",
     reason: "10억대라 여러 장 사서 굴리기 좋음",
     probNote: "10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 제일 좋아요.",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
@@ -1328,6 +1328,7 @@ function renderDetail() {
       </div>
       <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${p.prob}%"></div></div>
       <div class="pred-range">오르면 예상 가격: ${p.lowTarget}억 ~ ${p.targetPrice}억 MP</div>
+      <div class="pred-range" style="color:var(--blue)">⏱️ 예상 기다리는 기간: ${p.horizon}</div>
       <div class="pred-note">${p.probNote}<br><span style="color:var(--red); font-weight:600;">⚠️ 참고용 예상치예요. 안 오르고 제값에 팔면 수수료 때문에 -30% 손해가 나요.</span></div>
     </div>
     <div class="info-grid">
