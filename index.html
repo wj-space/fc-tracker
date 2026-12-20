@@ -1244,6 +1244,122 @@
     font-weight: 800;
     color: var(--quiet);
   }
+  /* === 🎯 진화 단계 추천 (몇 진에 살까?) === */
+  .evo-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: rgb(37 99 235 / .12);
+    color: var(--blue);
+  }
+  .evo-pill.evo-up { background: rgb(22 163 74 / .16); color: var(--green); }
+  .evo-pill.evo-poor { background: rgb(229 57 53 / .13); color: var(--red); }
+  .evo-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--green);
+  }
+  .evo-box.evo-insuff { border-left-color: var(--red); }
+  .evo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .evo-title { font-size: 13px; font-weight: 800; }
+  .evo-flag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .evo-top {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .evo-top b { color: var(--green); font-weight: 900; }
+  .evo-box.evo-insuff .evo-top b { color: var(--red); }
+  .evo-prem {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgb(22 163 74 / .14);
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .evo-poor-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgb(229 57 53 / .14);
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .evo-reason { font-size: 12px; font-weight: 700; margin-top: 4px; line-height: 1.45; }
+  .evo-detail { font-size: 11.5px; color: var(--quiet); font-weight: 500; margin-top: 2px; line-height: 1.5; }
+  .evo-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--quiet);
+    margin: 10px 0 6px;
+    padding-top: 8px;
+    border-top: 1px dashed rgb(107 112 120 / .3);
+  }
+  .evo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  @media (max-width: 374px) {
+    .evo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .evo-chip {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 6px 4px 5px;
+    text-align: center;
+    min-width: 0;
+    border: 1.5px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .evo-chip-stage { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.2; }
+  .evo-chip-price { font-size: 12.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+  .evo-chip-tag { font-size: 9.5px; font-weight: 800; line-height: 1.2; min-height: 11px; }
+  .evo-chip.is-rec { border-color: var(--green); background: rgb(22 163 74 / .10); }
+  .evo-chip.is-rec .evo-chip-stage { color: var(--green); }
+  .evo-chip.is-rec .evo-chip-tag { color: var(--green); }
+  .evo-chip.is-base { border-color: var(--red); background: rgb(229 57 53 / .08); }
+  .evo-chip.is-base .evo-chip-tag { color: var(--red); }
+  .evo-chip.is-over { opacity: .42; }
+  .evo-chip.is-over .evo-chip-tag { color: var(--red); }
+  .evo-chip.is-none { opacity: .5; }
+  .evo-note { font-size: 10.5px; color: var(--quiet); line-height: 1.5; margin-top: 7px; font-weight: 500; }
+  .evo-src { font-size: 10px; color: var(--quiet); line-height: 1.4; margin-top: 4px; }
   .acc-box {
     background: var(--fill);
     border-radius: 16px;
@@ -1548,6 +1664,7 @@ const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
     price: 67.7, lowTarget: 90.0, targetPrice: 108.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -24.7, supply: "mid",
+    evoPrices: { 0: 67.7, 3: 182, 5: 620, 6: 1240, 7: 3040, 8: 4260 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 25% 떨어짐 · 90~108억선 단기 반등 노리기",
     probNote: "양발+5성 공격수라 저점을 찾는 수요가 있지만, 급락 직후라 90~108억선 반등을 보수적으로 잡았어요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
@@ -1557,6 +1674,7 @@ const PLAYERS = [
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
     price: 66.7, lowTarget: 88.0, targetPrice: 105.0, prob: 65, horizon: "보통 3~6일 안팎", chg: -34.0, supply: "mid",
+    evoPrices: { 0: 66.7, 3: 272, 5: 640, 6: 1280, 7: 1790, 8: 4370 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 34% 떨어짐 · 88~105억선 단기 반등 노리기",
     probNote: "스탯은 좋지만 짝발이라 반등 속도가 느릴 수 있어요. 88~105억선 반등을 보수적으로 봤어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
@@ -1566,6 +1684,7 @@ const PLAYERS = [
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
     price: 76.9, lowTarget: 100.0, targetPrice: 118.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -25.3, supply: "hard",
+    evoPrices: { 0: 76.9, 3: 187, 5: 337, 6: 607, 7: 1610, 8: 4260 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 25% 떨어짐 · 양발에 개인기 5성",
     probNote: "양발 5성 윙어라 수요는 있지만 매물이 적어 등락이 들쑥날쑥해요. 100~118억선 반등을 예상해요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
@@ -1575,6 +1694,7 @@ const PLAYERS = [
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
     price: 109.0, lowTarget: 145.0, targetPrice: 165.0, prob: 45, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 36.9, supply: "hard",
+    evoPrices: { 0: 109, 3: 130, 5: 169, 6: 187, 7: 237, 8: 327 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 37% 급등 · 고점 추격은 조심!",
     probNote: "오늘 이미 37% 올라 추가 상승 여력과 급락 위험이 둘 다 커요. 145~165억선을 노리되 고점 추격은 조심하세요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
@@ -1584,6 +1704,7 @@ const PLAYERS = [
   {
     id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
     price: 62.5, lowTarget: 88.0, targetPrice: 100.0, prob: 72, horizon: "5~10일 천천히", chg: 0, supply: "easy",
+    evoPrices: { 0: 62.5, 3: 80, 5: 115, 6: 157, 7: 201, 8: 277 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "인기 많음 · 5진화 115억 정도",
     probNote: "실제로 쓰는 사람이 많아서 가격이 잘 안 무너지고 천천히 오르기 좋아요.",
     foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
@@ -1593,6 +1714,7 @@ const PLAYERS = [
   {
     id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
     price: 112.0, lowTarget: 150.0, targetPrice: 175.0, prob: 78, horizon: "5~8일 안팎", chg: 0, supply: "mid",
+    evoPrices: { 0: 112, 3: 135, 5: 161, 6: 180, 7: 228, 8: 314 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
     probNote: "리뷰 평점 9.8점이라 인기가 꾸준해서 안정적으로 오를 확률이 높아요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
@@ -1602,6 +1724,7 @@ const PLAYERS = [
   {
     id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
     price: 36.7, lowTarget: 50.0, targetPrice: 58.0, prob: 74, horizon: "4~7일 안팎", chg: 0, supply: "easy",
+    evoPrices: { 0: 36.7, 3: 42.7, 5: 53.7, 6: 59.6, 7: 75.6, 8: 104 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "가격 적당하고 찾는 사람이 계속 있음",
     probNote: "찾는 사람이 계속 있어서 크게 안 떨어지고 조금씩 오르기 좋은 카드예요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
@@ -1611,6 +1734,7 @@ const PLAYERS = [
   {
     id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
     price: 24.7, lowTarget: 34.0, targetPrice: 39.0, prob: 76, horizon: "3~6일 안팎", chg: 0, supply: "easy",
+    evoPrices: { 0: 24.7, 3: 33.7, 5: 50, 6: 57.9, 7: 84.7, 8: 117 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "20억대라 부담 적음 · 5진화 50억대",
     probNote: "20억대라 부담 없이 사는 사람이 많아서 회전이 빠르고 잘 올라요.",
     foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
@@ -1620,6 +1744,7 @@ const PLAYERS = [
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
     price: 26.9, lowTarget: 36.0, targetPrice: 42.0, prob: 70, horizon: "4~7일 안팎", chg: 31.2, supply: "easy",
+    evoPrices: { 0: 26.9, 3: 31.8, 5: 38.5, 6: 48, 7: 60.9, 8: 93.7 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "별점 8.8점 · 가성비 공격수",
     probNote: "가성비 양발 공격수라 소액 유저들 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
@@ -1629,6 +1754,7 @@ const PLAYERS = [
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
     price: 10.7, lowTarget: 14.5, targetPrice: 17.0, prob: 80, horizon: "1~3일 빠른 회전", chg: 0, supply: "easy",
+    evoPrices: { 0: 10.7, 3: 19.4, 5: 39.2, 6: 64.6, 7: 82, 8: 113 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "10억대라 여러 장 사서 굴리기 좋음",
     probNote: "10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 제일 좋아요.",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
@@ -1638,6 +1764,7 @@ const PLAYERS = [
   {
     id: "gehi", pid: "22513705", name: "마크 게히", meta: "147 CB · RVS27",
     price: 12.1, lowTarget: 16.0, targetPrice: 19.0, prob: 62, horizon: "보통 3~6일 안팎", chg: -42.1, supply: "easy",
+    evoPrices: { 0: 12.1, 3: 21.6, 5: 47.5, 6: 68.4, 7: 86.8, 8: 169 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 42% 급락 1위 · 16~19억선 반등 노리기",
     probNote: "오늘 42% 빠지며 급락 1위(12.1억)가 됐어요. 양발 5/5에 속도 256·수비 261·피지컬 259로 147 CB 치고 스탯이 좋지만, 개인기 2성이라 수비 전용 카드로 수요가 한정돼요.",
     foot: "5 / 5 (양발)", skill: "2성 룰렛", work: "보통 / 높음", body: "182cm · 80kg",
@@ -1647,6 +1774,7 @@ const PLAYERS = [
   {
     id: "vialli", pid: "22902969", name: "잔루카 비알리", meta: "147 ST · HERO & UH24",
     price: 12.7, lowTarget: 17.0, targetPrice: 20.0, prob: 67, horizon: "보통 2~5일 안팎", chg: -31.0, supply: "easy",
+    evoPrices: { 0: 12.7, 3: 34.4, 5: 63.9, 6: 82.9, 7: 113, 8: 232 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 31% 급락 · 양발 5/5 147 ST 가성비",
     probNote: "양발 5/5에 슈팅 264·속도 264, 체력 5성(90)인 147 스트라이커예요. 오늘 31% 빠져 12억대가 되면서 가볍게 단타 치기 좋은 가격대가 됐어요.",
     foot: "5 / 5 (양발)", skill: "3성 룰렛", work: "높음 / 보통", body: "180cm · 77kg",
@@ -1656,6 +1784,7 @@ const PLAYERS = [
   {
     id: "aimar", pid: "22902965", name: "파블로 아이마르", meta: "148 CAM · HERO & UH24",
     price: 22.7, lowTarget: 30.0, targetPrice: 36.0, prob: 68, horizon: "보통 3~6일 안팎", chg: -36.4, supply: "easy",
+    evoPrices: { 0: 22.7, 3: 57.1, 5: 152, 6: 304, 7: 528, 8: 1500 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 36% 급락 · 148 CAM 민첩 268",
     probNote: "148 아이콘 CAM인데 오늘 36% 빠져 22억대까지 내려왔어요. 패스·민첩이 266·268로 높고 감아차기와 아웃사이드 슈팅 특성까지 있어 저점 매수 여지를 봤어요.",
     foot: "4 / 5 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "170cm · 62kg",
@@ -1665,6 +1794,7 @@ const PLAYERS = [
   {
     id: "dunga", pid: "22902976", name: "둥가", meta: "147 CDM · RVS27",
     price: 12.9, lowTarget: 17.0, targetPrice: 20.5, prob: 66, horizon: "보통 3~6일 안팎", chg: -34.8, supply: "easy",
+    evoPrices: { 0: 12.9, 3: 34.2, 5: 55.7, 6: 61.8, 7: 78.4, 8: 186 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 35% 급락 · 개인기 5성 수비형 미드필더",
     probNote: "브라질 레전드 CDM으로 개인기 5성에 체력 5성(91), 패스 257이에요. 오늘 35% 빠져 12억대라 가격 부담이 적고 거래 회전이 빨라요.",
     foot: "4 / 5 (짝발)", skill: "5성 힐투힐", work: "보통 / 높음", body: "177cm · 75kg",
@@ -1674,6 +1804,7 @@ const PLAYERS = [
   {
     id: "papin", pid: "22902804", name: "파팽", meta: "150 ST · HERO & UH24",
     price: 61.3, lowTarget: 80.0, targetPrice: 96.0, prob: 68, horizon: "보통 4~7일 안팎", chg: -34.0, supply: "mid",
+    evoPrices: { 0: 61.3, 3: 247, 5: 749, 6: 1490, 7: 3810, 8: 5700 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 34% 급락 · 150 OVR 아이콘 ST",
     probNote: "150 OVR에 슈팅 271·속도 267인 아이콘 스트라이커가 하루 만에 34% 빠졌어요. 다만 60억대 고가 카드라 원하는 가격에 팔기까지 시간이 걸릴 수 있어요.",
     foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 보통", body: "176cm · 72kg",
@@ -1683,6 +1814,7 @@ const PLAYERS = [
   {
     id: "maradona", pid: "22902957", name: "D. 마라도나", meta: "149 CAM · RVS27",
     price: 109.0, lowTarget: 142.0, targetPrice: 170.0, prob: 71, horizon: "보통 4~8일 안팎", chg: -31.9, supply: "hard",
+    evoPrices: { 0: 109, 3: 269, 5: 493, 6: 577, 7: 1730, 8: 4730 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 32% 급락 · 149 마라도나 저점",
     probNote: "149 OVR 마라도나가 160억에서 109억까지 내려왔어요. 속도·슈팅·패스·민첩이 266~269로 최상위라 수요는 꾸준하지만, 100억대 고가 카드라 거래가 천천히 체결돼요.",
     foot: "5 / 4 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "165cm · 70kg",
@@ -1692,6 +1824,7 @@ const PLAYERS = [
   {
     id: "iniesta", pid: "22902958", name: "이니에스타", meta: "148 CAM · RVS27",
     price: 40.6, lowTarget: 53.0, targetPrice: 63.0, prob: 70, horizon: "보통 3~7일 안팎", chg: -30.7, supply: "mid",
+    evoPrices: { 0: 40.6, 3: 55.8, 5: 135, 6: 167, 7: 212, 8: 292 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 31% 급락 · 양발 5/5 148 CAM",
     probNote: "양발 5/5에 개인기 5성, 패스·민첩 265·266인 148 CAM이에요. 58억대에서 40억대로 빠졌지만 체력이 207로 낮아 교체 카드로 쓰는 수요가 많아요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "171cm · 68kg",
@@ -1701,6 +1834,7 @@ const PLAYERS = [
   {
     id: "rodri", pid: "22513700", name: "로드리", meta: "147 CDM · RVS27",
     price: 24.3, lowTarget: 32.0, targetPrice: 38.5, prob: 74, horizon: "보통 2~5일 안팎", chg: -26.1, supply: "easy",
+    evoPrices: { 0: 24.3, 3: 36, 5: 61.9, 6: 68.7, 7: 94, 8: 238 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 26% 하락 · 양발 5/5 147 CDM",
     probNote: "양발 5/5에 활동량 높음/높음, 체력 91인 147 CDM이에요. 수비 259·피지컬 261로 중앙을 단단히 잡아줘서 실사용 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 룰렛", work: "높음 / 높음", body: "190cm · 82kg",
@@ -1710,6 +1844,7 @@ const PLAYERS = [
   {
     id: "carrick", pid: "22902975", name: "마이클 캐릭", meta: "147 CM · HERO & UH24",
     price: 17.3, lowTarget: 23.0, targetPrice: 27.5, prob: 70, horizon: "보통 3~6일 안팎", chg: -24.1, supply: "easy",
+    evoPrices: { 0: 17.3, 3: 31.1, 5: 49.6, 6: 58.1, 7: 94.7, 8: 284 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 24% 하락 · 패스 260 중앙 미드필더",
     probNote: "패스 260·수비 256에 활동량 높음/높음이라 CM·CDM 둘 다 볼 수 있는 카드예요. 147 HERO치고 17억대라 부담이 적어 저점 수요가 받쳐줘요.",
     foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 높음", body: "188cm · 74kg",
@@ -1719,6 +1854,7 @@ const PLAYERS = [
   {
     id: "dembele", pid: "22513507", name: "우스만 뎀벨레", meta: "147 ST · Ballon d'Or26",
     price: 21.2, lowTarget: 28.0, targetPrice: 32.5, prob: 48, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 27.7, supply: "mid",
+    evoPrices: { 0: 21.2, 3: 30.4, 5: 51.9, 6: 59.8, 7: 79.6, 8: 110 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "오늘 28% 급등 · 고점 추격은 조심!",
     probNote: "오늘 28% 올라 21.2억이 됐어요. 양발 5/5에 속도 267·민첩 266이라 인기는 많지만 급등 직후라 고점 추격은 조심하고, 28~32.5억선을 기다리는 게 안전해요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "178cm · 67kg",
@@ -1728,6 +1864,7 @@ const PLAYERS = [
   {
     id: "hazard", pid: "22902353", name: "에덴 아자르", meta: "145 LM · SS26 ICON",
     price: 47.0, lowTarget: 62.0, targetPrice: 74.0, prob: 72, horizon: "보통 4~7일 안팎", chg: 2.0, supply: "mid",
+    evoPrices: { 0: 47, 3: 62, 5: 74.2, 6: 82.3, 7: 104, 8: 151 }, // 피모북 실제 시세 · 12.20 22:15 조회
     reason: "서머 스페셜 26 아이콘 · 양발 5/5 드리블형 LM",
     probNote: "서머 스페셜 26 ICON 145 아자르예요. 양발 5/5에 개인기 5성 라 크로케타, 속도·민첩 262라 드리블과 마무리가 좋고 패스·특성도 잘 갖춰 수요가 꾸준해요. 오늘 2% 소폭 올라 47억인데 62~74억선까지 천천히 오르는 흐름을 봤어요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "175cm · 74kg",
@@ -1736,6 +1873,213 @@ const PLAYERS = [
   }
 ];
 // PLAYERS_DATA_END
+
+// === 🎯 진화 단계별 실제 시세 (피모북 https://fcbook.info/player/{pid} · 2026-12-20 22:15 조회) ===
+// PLAYERS_DATA_START~END 구간은 2시간 자동 업데이트가 다시 쓰기 때문에,
+// 혹시 선수 객체의 evoPrices가 빠지더라도 이 pid 기준 표로 항상 복구합니다.
+// 단위: 억 MP · 피모북 선수 페이지 '진화별 가격'의 실제 표시값 (피모북에 없는 단계는 null)
+const EVO_PRICES = {
+  "22902952": { 0: 67.7, 3: 182, 5: 620, 6: 1240, 7: 3040, 8: 4260 }, // 게르트 뮐러
+  "22902956": { 0: 66.7, 3: 272, 5: 640, 6: 1280, 7: 1790, 8: 4370 }, // 마리오 켐페스
+  "22902953": { 0: 76.9, 3: 187, 5: 337, 6: 607, 7: 1610, 8: 4260 }, // 울리 회네스
+  "22902466": { 0: 109, 3: 130, 5: 169, 6: 187, 7: 237, 8: 327 }, // 존 반스
+  "22902905": { 0: 62.5, 3: 80, 5: 115, 6: 157, 7: 201, 8: 277 }, // 박지성
+  "22902463": { 0: 112, 3: 135, 5: 161, 6: 180, 7: 228, 8: 314 }, // 라울
+  "22901501": { 0: 36.7, 3: 42.7, 5: 53.7, 6: 59.6, 7: 75.6, 8: 104 }, // 요한 크루이프
+  "22902455": { 0: 24.7, 3: 33.7, 5: 50, 6: 57.9, 7: 84.7, 8: 117 }, // 카카
+  "22902465": { 0: 26.9, 3: 31.8, 5: 38.5, 6: 48, 7: 60.9, 8: 93.7 }, // 이언 러시
+  "22902716": { 0: 10.7, 3: 19.4, 5: 39.2, 6: 64.6, 7: 82, 8: 113 }, // 베론
+  "22513705": { 0: 12.1, 3: 21.6, 5: 47.5, 6: 68.4, 7: 86.8, 8: 169 }, // 마크 게히
+  "22902969": { 0: 12.7, 3: 34.4, 5: 63.9, 6: 82.9, 7: 113, 8: 232 }, // 잔루카 비알리
+  "22902965": { 0: 22.7, 3: 57.1, 5: 152, 6: 304, 7: 528, 8: 1500 }, // 파블로 아이마르
+  "22902976": { 0: 12.9, 3: 34.2, 5: 55.7, 6: 61.8, 7: 78.4, 8: 186 }, // 둥가
+  "22902804": { 0: 61.3, 3: 247, 5: 749, 6: 1490, 7: 3810, 8: 5700 }, // 파팽
+  "22902957": { 0: 109, 3: 269, 5: 493, 6: 577, 7: 1730, 8: 4730 }, // D. 마라도나
+  "22902958": { 0: 40.6, 3: 55.8, 5: 135, 6: 167, 7: 212, 8: 292 }, // 이니에스타
+  "22513700": { 0: 24.3, 3: 36, 5: 61.9, 6: 68.7, 7: 94, 8: 238 }, // 로드리
+  "22902975": { 0: 17.3, 3: 31.1, 5: 49.6, 6: 58.1, 7: 94.7, 8: 284 }, // 마이클 캐릭
+  "22513507": { 0: 21.2, 3: 30.4, 5: 51.9, 6: 59.8, 7: 79.6, 8: 110 }, // 우스만 뎀벨레
+  "22902353": { 0: 47, 3: 62, 5: 74.2, 6: 82.3, 7: 104, 8: 151 } // 에덴 아자르
+};
+const EVO_STAGES = [0, 3, 5, 6, 7, 8];   // 상세 팝업 표에 보여줄 진화 단계
+const EVO_STAGE_NAME = { 0: "0진화", 3: "3진화", 5: "5진화", 6: "6진화", 7: "7진화", 8: "8진화" };
+// 추천 규칙 (안전하게 0·3·5진화만 후보 · 6~8진화는 가격만 표시)
+const EVO_HIGH_PRICE = 50;   // 0진화 50억 MP 이상 고가 카드 → 0진화 추천 (거래 가장 활발 · 귀속 위험 최소)
+const EVO_MAX_PREM_3 = 25;   // 3진화는 0진화 대비 +25% 이내 + 내 자금으로 살 수 있을 때 추천
+const EVO_MAX_PREM_5 = 55;   // 5진화는 0진화 대비 +55% 이내 + 내 자금으로 살 수 있을 때 후보
+const EVO_GUARD_PREM = 45;   // 0진화 대비 +45% 이상 크게 뛰면 0진화 추천
+
+function evoNum(v) { return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null; }
+function evoPricesOf(p) {
+  const own = p && p.evoPrices && typeof p.evoPrices === "object" ? p.evoPrices : {};
+  const fallback = p && EVO_PRICES ? (EVO_PRICES[String(p.pid)] || {}) : {};
+  const out = {};
+  EVO_STAGES.forEach(s => {
+    const a = evoNum(own[s]);
+    const b = evoNum(fallback[s]);
+    out[s] = a != null ? a : (b != null ? b : null);
+  });
+  return out;
+}
+function evoFmt(v) {
+  if (v == null || !Number.isFinite(v)) return "—";
+  const n = Math.round(v * 10) / 10;
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+function evoPct(v) { return Math.round(v * 10) / 10; }
+function evoEscAttr(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// === 🎯 몇 진에 살까? 추천 진화 단계 계산 ===
+// player: PLAYERS 원소 · budgetLimit: 내 자금(억 MP, 기본 100)
+// 반환: { stage, affordable, insufficient, minNeeded, price, premium, badge, badgeKind, reason, detail }
+function recommendEvo(player, budgetLimit) {
+  const ev = evoPricesOf(player);
+  const p0 = ev[0] != null ? ev[0] : evoNum(player && player.price);
+  const cap = (typeof budgetLimit === "number" && Number.isFinite(budgetLimit) && budgetLimit >= 0) ? budgetLimit : 100;
+  const budgetTxt = evoFmt(cap);
+  if (p0 == null) {
+    return {
+      stage: null, affordable: false, insufficient: false, minNeeded: null, price: null, premium: null,
+      badge: "진화 시세 없음", badgeKind: "poor",
+      reason: "피모북 진화 시세가 아직 없어요.", detail: "다음 시세 수집 뒤에 다시 확인해 주세요."
+    };
+  }
+  const p3 = ev[3], p5 = ev[5];
+  const prem3 = p3 != null ? ((p3 - p0) / p0) * 100 : null;
+  const prem5 = p5 != null ? ((p5 - p0) / p0) * 100 : null;
+  const prem3Txt = prem3 != null ? `3진화 ${prem3 >= 0 ? "+" : ""}${evoPct(prem3)}%` : null;
+  const prem5Txt = prem5 != null ? `5진화 ${prem5 >= 0 ? "+" : ""}${evoPct(prem5)}%` : null;
+
+  // 1) 내 자금으로 0진화도 못 사는 선수 → 자금 부족 안내 + 0진화 기준
+  if (cap < p0) {
+    return {
+      stage: 0, affordable: false, insufficient: true, minNeeded: p0, price: p0, premium: 0,
+      badge: `0진 ${evoFmt(p0)}억 필요`, badgeKind: "poor",
+      reason: `자금 부족 (최소 0진 ${evoFmt(p0)}억 필요)`,
+      detail: "지금 자금으로는 0진화도 살 수 없어요. 자금이 모이면 거래가 가장 활발한 0진화부터 노려보세요."
+    };
+  }
+
+  // 2) 고가(50억 MP 이상) 카드 → 거래가 가장 활발하고 귀속 위험이 가장 낮은 0진화
+  if (p0 >= EVO_HIGH_PRICE) {
+    const premLine = [prem3Txt, prem5Txt].filter(Boolean).join(" · ");
+    return {
+      stage: 0, affordable: true, insufficient: false, minNeeded: 0, price: p0, premium: 0,
+      badge: "추천 0진", badgeKind: "base",
+      reason: "거래 가장 활발 · 귀속 위험 최소",
+      detail: `${evoFmt(p0)}억 MP 고가 카드는 진화할수록 되팔기 어렵고(귀속 위험) 거래도 느려서 0진화가 안전해요.` + (premLine ? ` (${premLine})` : "")
+    };
+  }
+
+  // 3) 5진화 후보: 내 자금으로 살 수 있고 0진 대비 +45% 미만(크게 안 뛴 경우)
+  const can5 = p5 != null && p5 <= cap && prem5 != null && prem5 < EVO_GUARD_PREM && prem5 <= EVO_MAX_PREM_5;
+  const can3 = p3 != null && p3 <= cap && prem3 != null && prem3 < EVO_GUARD_PREM && prem3 <= EVO_MAX_PREM_3;
+  if (can5) {
+    return {
+      stage: 5, affordable: true, insufficient: false, minNeeded: 0, price: p5, premium: evoPct(prem5),
+      badge: "추천 5진", badgeKind: "up",
+      reason: `0진 대비 +${evoPct(prem5)}%만 더 주면 오버롤·재판매 효율 ↑`,
+      detail: `${evoFmt(p5)}억 MP로 살 수 있어요. 5진화 가격 상승 폭이 작아 오버롤과 재판매 효율이 모두 좋아요.` + (prem3 != null && prem3 <= EVO_MAX_PREM_3 ? ` (더 가볍게 3진화 +${evoPct(prem3)}%도 가능)` : "")
+    };
+  }
+  if (can3) {
+    let tail = "";
+    if (p5 != null && prem5 != null) {
+      if (p5 > cap) tail = `5진화(${evoFmt(p5)}억)는 내 자금(${budgetTxt}억)보다 비싸고, `;
+      else tail = `5진화는 0진 대비 ${prem5 >= 0 ? "+" : ""}${evoPct(prem5)}%로 크게 뛰어서, `;
+    }
+    return {
+      stage: 3, affordable: true, insufficient: false, minNeeded: 0, price: p3, premium: evoPct(prem3),
+      badge: "추천 3진", badgeKind: "up",
+      reason: `0진 대비 +${evoPct(prem3)}%만 더 주면 오버롤·재판매 효율 ↑`,
+      detail: `${evoFmt(p3)}억 MP로 살 수 있어요. ${tail}가격 부담이 적은 3진화가 효율적이에요.`
+    };
+  }
+
+  // 4) 진화 가격이 너무 크게 뛰거나 내 자금 밖 → 0진화 추천
+  const premiumFitsButOverBudget =
+    (p5 != null && prem5 != null && prem5 < EVO_GUARD_PREM && p5 > cap) ||
+    (p3 != null && prem3 != null && prem3 <= EVO_MAX_PREM_3 && p3 > cap);
+  let detail;
+  if (premiumFitsButOverBudget) {
+    const overTxt = (p5 != null && prem5 != null && prem5 < EVO_GUARD_PREM && p5 > cap)
+      ? `5진화(0진 대비 +${evoPct(prem5)}%)는 ${evoFmt(p5)}억`
+      : `3진화(0진 대비 +${evoPct(prem3)}%)는 ${evoFmt(p3)}억`;
+    detail = `${overTxt}이라 내 자금(${budgetTxt}억)보다 비싸요. 지금은 거래가 가장 활발한 0진화로 사고, 자금이 모이면 진화를 노려보세요.`;
+  } else {
+    const premLine = [prem3Txt, prem5Txt].filter(Boolean).join(" · ") || "진화 시세";
+    detail = `${premLine}로 0진 대비 가격이 크게 뛰어요. 거래가 가장 활발하고 귀속 위험이 가장 낮은 0진화가 안전해요.`;
+  }
+  return {
+    stage: 0, affordable: true, insufficient: false, minNeeded: 0, price: p0, premium: 0,
+    badge: "추천 0진", badgeKind: "base",
+    reason: "거래 가장 활발 · 귀속 위험 최소",
+    detail
+  };
+}
+
+function evoBadgeHtml(p) {
+  const rec = recommendEvo(p, budget);
+  const cls = rec.badgeKind === "up" ? "evo-up" : rec.badgeKind === "poor" ? "evo-poor" : "";
+  const title = evoEscAttr(`${rec.reason} · ${rec.detail}`);
+  return `<span class="evo-pill ${cls}" title="${title}">${rec.badge}</span>`;
+}
+
+function evoBoxHtml(p) {
+  const rec = recommendEvo(p, budget);
+  const ev = evoPricesOf(p);
+  const budgetTxt = evoFmt(budget);
+  const ovrMatch = /^\s*(\d{2,3})\b/.exec(p.meta || "");
+  const ovr = ovrMatch ? Number(ovrMatch[1]) : null;
+  const isLowOvr = ovr != null && ovr <= 143;
+  const chips = EVO_STAGES.map(s => {
+    const price = ev[s];
+    const isRec = rec.stage === s;
+    let cls = "evo-chip";
+    let tag = "";
+    let title = "";
+    if (price == null) {
+      cls += " is-none";
+      tag = "시세 없음";
+      title = "피모북에 이 진화 시세가 없어요";
+    } else {
+      title = `${EVO_STAGE_NAME[s]} ${evoFmt(price)}억 MP`;
+      if (isRec && rec.insufficient) { cls += " is-base"; tag = "최소 필요"; title += " · 최소 필요 금액"; }
+      else if (isRec) { cls += " is-rec"; tag = "추천"; title += " · 추천 단계"; }
+      else if (price > budget) { cls += " is-over"; tag = "자금 초과"; title += ` · 내 자금(${budgetTxt}억) 초과`; }
+    }
+    return `<div class="${cls}" title="${evoEscAttr(title)}">` +
+      `<span class="evo-chip-stage">${EVO_STAGE_NAME[s]}</span>` +
+      `<span class="evo-chip-price">${price == null ? "—" : `${evoFmt(price)}억`}</span>` +
+      `<span class="evo-chip-tag">${tag}</span>` +
+      `</div>`;
+  }).join("");
+  const recLine = rec.stage == null
+    ? "추천 단계를 계산할 수 없어요"
+    : `추천: <b>${EVO_STAGE_NAME[rec.stage]}</b> (${evoFmt(rec.price)}억 MP)`;
+  const premTag = rec.stage > 0 && rec.premium != null ? `<span class="evo-prem">0진 대비 +${rec.premium}%</span>` : "";
+  const poorTag = rec.insufficient ? `<span class="evo-poor-tag">자금 부족</span>` : "";
+  return `
+    <div class="evo-box ${rec.insufficient ? "evo-insuff" : ""}" id="evo-box">
+      <div class="evo-head">
+        <span class="evo-title">🎯 몇 진에 사야 좋을까?</span>
+        <span class="evo-flag">내 자금 ${budgetTxt}억 MP 기준</span>
+      </div>
+      <div class="evo-top">
+        <span>${recLine}</span>
+        ${premTag}${poorTag}
+      </div>
+      <div class="evo-reason">${rec.reason}</div>
+      <div class="evo-detail">${rec.detail}</div>
+      <div class="evo-sub"><span>진화별 실제 가격</span><span class="src-tag">피모북 실제 시세</span></div>
+      <div class="evo-grid">${chips}</div>
+      <div class="evo-note">※ 6~8진화는 가격이 크게 뛰고 귀속(안 팔림) 위험이 커서 추천에서 뺐어요.${isLowOvr ? " 143 이하 카드는 7~8진화가 진화 재료로 거래되기도 해요." : ""} 흐리게 보이는 단계는 내 자금(${budgetTxt}억 MP)을 넘어요.</div>
+      <div class="evo-src">가격 출처: 피모북(fcbook.info) 선수 페이지 '진화별 가격' · 12.20 22:15 조회 · 단위: 억 MP</div>
+    </div>
+  `;
+}
 
 // === 데이터 신뢰성: 이상치 자동 검증 + 예측 확률 방어 로직 ===
 // price <= 0 · NaN · 비정상 급등(chg > 300) · 비정상 급락(chg < -95) 데이터는
@@ -1886,6 +2230,7 @@ document.getElementById("budget-input").addEventListener("input", (e) => {
   localStorage.setItem("budget_mp", String(budget));
   renderGoal();
   renderPlayers();
+  if (playerModal.classList.contains("open")) renderDetail();
 });
 
 document.getElementById("toggle-goal-btn").addEventListener("click", () => {
@@ -2081,7 +2426,7 @@ function renderPlayers() {
         <div class="p-left">
           <div class="p-name"><span class="p-name-txt">${p.name}</span></div>
           <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 <span style="white-space:nowrap">${p.price}억 MP</span> → <span style="white-space:nowrap">${p.lowTarget}~${p.targetPrice}억 MP</span></b> <span class="src-tag">피모북</span></div>
-          <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}${probPill}</div>
+          <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}${probPill}${evoBadgeHtml(p)}</div>
         </div>
         ${sparkSvg}
         <div class="p-right">
@@ -2162,6 +2507,7 @@ function renderDetail() {
       </div>
       <div class="pred-warn">⚠️ 참고용 예측치예요. 실제 가격을 보장하지 않으며, 안 오르고 산 가격 그대로 팔면 수수료 30% 때문에 -30% 손해가 나요.</div>
     </div>
+    ${evoBoxHtml(p)}
     <div class="info-grid">
       <div class="info-box">
         <div class="info-lbl">진화 구분</div>
@@ -2589,14 +2935,22 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.20 21:32",
-  text: "🛡️ 1단계 신뢰성·예측 검증 업데이트 — 데이터 상태 배지·이상치 자동 검증·예측 근거 공개·성적표 적중률 추가"
+  date: "12.20 22:18",
+  text: "🎯 몇 진에 살까? 진화 단계 추천 시스템 추가 — 내 자금 기준 추천 진화 배지 · 상세 팝업에 피모북 실제 진화별(0·3·5·6·7·8진) 가격표"
 };
 // NOTICES_DATA_END
 
 // NEWS_FEED_START
 // 최신순 유지 · 최대 12건
 const NEWS_FEED = [
+  {
+    time: "12.20 22:18",
+    source: "사이트",
+    badge: "업데이트",
+    headline: "🎯 몇 진에 살까? 진화 단계 추천 시스템 추가",
+    summary: "내 자금(억 MP)에 맞춰 0·3·5진화 중 추천 단계를 알려주는 배지와 상세 팝업 추천 박스 추가 · 피모북 실제 0·3·5·6·7·8진화 가격을 21명 전원 수집해 진화별 칩으로 표시",
+    url: ""
+  },
   {
     time: "12.20 21:32",
     source: "사이트",
