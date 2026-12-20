@@ -531,6 +531,19 @@
     background: var(--key);
     color: var(--on-key);
   }
+  .notice-bar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-left: 4px solid var(--key);
+  }
+  .notice-txt { font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .notice-date { font-size: 11px; color: var(--quiet); white-space: nowrap; }
   .win { color: var(--green); }
 </style>
 </head>
@@ -568,6 +581,11 @@
       </div>
     </div>
   </section>
+
+  <div class="notice-bar" id="notice-bar">
+    <div class="notice-txt" id="notice-txt">🔔 오늘 알림: 게르트 뮐러 47% 급락 · 밀리토 5진 301억</div>
+    <div class="notice-date" id="notice-date">12.20 14:40</div>
+  </div>
 
   <nav class="tabs" id="main-tabs">
     <button class="tab-btn on" type="button" data-tab="rec">TOP 10</button>
@@ -1144,6 +1162,16 @@ const PACKS = [
   }
 ];
 // PACKS_DATA_END
+
+// NOTICES_DATA_START
+const LATEST_NOTICE = {
+  date: "12.20 14:40",
+  text: "🔔 게르트 뮐러 -47.7% 급락! · 목표 밀리토 5진 301억 MP"
+};
+// NOTICES_DATA_END
+
+document.getElementById("notice-txt").textContent = LATEST_NOTICE.text;
+document.getElementById("notice-date").textContent = LATEST_NOTICE.date;
 
 let packFilter = "all";
 function renderPacks() {
