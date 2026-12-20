@@ -12,7 +12,7 @@
     --fill: #F3F4F6;
     --text: #111214;
     --quiet: #6B7078;
-    --faint: #9AA0A8;
+    --faint: #6E7480;
     --key: #000000;
     --on-key: #FFFFFF;
     --red: #E53935;
@@ -26,7 +26,7 @@
       --fill: rgb(255 255 255 / .08);
       --text: #F4F5F7;
       --quiet: #A5B4C8;
-      --faint: #7E8490;
+      --faint: #A3B1C6;
       --key: #38BDF8;
       --on-key: #0B1120;
       --red: #F87171;
@@ -40,7 +40,7 @@
     --fill: rgb(255 255 255 / .08);
     --text: #F4F5F7;
     --quiet: #A5B4C8;
-    --faint: #7E8490;
+    --faint: #A3B1C6;
     --key: #38BDF8;
     --on-key: #0B1120;
     --red: #F87171;
@@ -295,6 +295,15 @@
   .p-item:hover { filter: brightness(0.98); }
   .p-item:active { transform: scale(.985); }
   .p-item.picked { box-shadow: 0 0 0 2px var(--key); }
+  .p-item.pack-item { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .p-item.score-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .p-item.score-item .p-right { text-align: left; }
+  .p-item.score-item .p-name { flex-wrap: wrap; }
+  .p-item.pack-item .p-name { flex-wrap: wrap; overflow: visible; white-space: normal; line-height: 1.35; }
+  @media (min-width: 600px) {
+    .p-item.score-item { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+    .p-item.score-item .p-right { text-align: right; }
+  }
   .p-face {
     width: 44px;
     height: 44px;
@@ -336,8 +345,9 @@
     flex-shrink: 0;
   }
   .p-price {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
+    white-space: nowrap;
   }
   .p-chg {
     font-size: 12px;
@@ -473,10 +483,13 @@
   }
   .pos { color: var(--green); }
   .neg { color: var(--red); }
+  .calc-note { font-size: 11px; color: var(--quiet); margin-top: 8px; line-height: 1.5; }
+  .tab-hint { font-size: 11px; color: var(--quiet); margin: -2px 0 10px; line-height: 1.55; }
+  .tab-hint b { color: var(--text); }
 
   .cmp-heads {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     margin-bottom: 12px;
   }
@@ -497,23 +510,78 @@
     background: var(--card);
     flex-shrink: 0;
   }
+  .cmp-names { min-width: 0; }
+  .cmp-player .p-name { font-size: 14px; }
+  .cmp-player .p-reason { line-height: 1.35; }
   .cmp-table {
     display: grid;
-    gap: 6px;
+    gap: 8px;
   }
   .cmp-row {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
+    padding: 9px 12px;
     border-radius: 12px;
     background: var(--fill);
-    font-size: 14px;
+    font-size: 13px;
   }
-  .cmp-val-a { text-align: left; font-weight: 700; }
-  .cmp-lbl { text-align: center; font-size: 12px; color: var(--quiet); }
-  .cmp-val-b { text-align: right; font-weight: 700; }
+  .cmp-val-a { text-align: left; font-weight: 700; min-width: 0; }
+  .cmp-lbl { text-align: center; font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  .cmp-val-b { text-align: right; font-weight: 700; min-width: 0; }
+  .cmp-win { color: var(--green); font-weight: 800; }
+  .cmp-stat {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    min-width: 0;
+  }
+  .cmp-stat-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .cmp-stat-num { font-weight: 700; }
+  .cmp-stat-num.a { text-align: left; }
+  .cmp-stat-num.b { text-align: right; }
+  .cmp-stat-num.a.cmp-win::after { content: " ▲"; font-size: 10px; }
+  .cmp-stat-num.b.cmp-win::before { content: "▲ "; font-size: 10px; }
+  .cmp-stat-lbl { text-align: center; font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  .cmp-bars {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+  .cmp-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--card);
+    overflow: hidden;
+    display: flex;
+  }
+  .cmp-track.a { justify-content: flex-end; }
+  .cmp-track.b { justify-content: flex-start; }
+  .cmp-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--faint);
+    opacity: .5;
+  }
+  .cmp-fill.cmp-win { background: var(--green); opacity: 1; }
+  .cmp-tie-note { font-size: 12px; color: var(--quiet); padding: 0 4px 8px; }
+  @media (max-width: 440px) {
+    .cmp-row { padding: 8px 10px; font-size: 12px; }
+    .cmp-stat { padding: 9px 10px; }
+    .cmp-player { padding: 10px; gap: 8px; }
+    .cmp-face { width: 36px; height: 36px; border-radius: 10px; }
+    .cmp-player .p-name { font-size: 13px; }
+  }
   .tabs {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -754,7 +822,7 @@
     .spark-wrap { display: flex; }
   }
   .spark { width: 52px; height: 22px; display: block; }
-  .spark-cap { font-size: 9px; color: var(--faint); font-weight: 600; white-space: nowrap; }
+  .spark-cap { font-size: 10px; color: var(--faint); font-weight: 600; white-space: nowrap; }
   .sup-pill {
     display: inline-block;
     font-size: 10px;
@@ -850,7 +918,7 @@
       <span>⚽ FC 모바일 트래커</span>
       <span class="live-pill"><span class="live-dot"></span>자동 업데이트</span>
     </div>
-    <button class="theme-btn" id="theme-toggle" type="button">🌙 다크</button>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙 다크</button>
   </header>
 
   <div class="pc-grid">
@@ -863,7 +931,7 @@
           <span>내 목표 선수</span>
           <span id="goal-pct">33.2%</span>
         </div>
-        <div class="hero-title" id="goal-name-view">디에고 밀리토 (146 · 5진)</div>
+        <div class="hero-title" id="goal-name-view">디에고 밀리토 (146 ST · 5진화)</div>
       </div>
     </div>
 
@@ -882,7 +950,7 @@
     <div class="goal-edit" id="goal-edit-box">
       <div class="goal-edit-row">
         <input class="hero-input" id="goal-name-input" type="text" placeholder="목표 선수 이름" style="width:100%">
-        <input class="hero-input" id="goal-mp-input" type="number" step="1" min="1" placeholder="목표 억" style="width:100%">
+        <input class="hero-input" id="goal-mp-input" type="number" step="1" min="1" placeholder="목표 금액(억 MP)" style="width:100%">
         <button class="hero-btn-solid" id="save-goal-btn" type="button">저장</button>
       </div>
     </div>
@@ -890,9 +958,9 @@
 
   <div class="kpi-strip">
     <div class="kpi-card">
-      <div class="kpi-lbl">1등 기대 수익</div>
-      <div class="kpi-val pos" id="kpi-top-roi">+78.4%</div>
-      <div class="kpi-sub" id="kpi-top-name">마리오 켐페스</div>
+      <div class="kpi-lbl">최고 기대 수익률</div>
+      <div class="kpi-val pos" id="kpi-top-roi">+12.0%</div>
+      <div class="kpi-sub" id="kpi-top-name">박지성 · 최대 +7.5억 MP</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">급락 저점 찬스</div>
@@ -900,14 +968,14 @@
       <div class="kpi-sub">20% 이상 하락</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-lbl">자동 관리</div>
+      <div class="kpi-lbl">자동 업데이트</div>
       <div class="kpi-val">2시간마다 · 목요일</div>
-      <div class="kpi-sub">피모북 · 넥슨 기준</div>
+      <div class="kpi-sub">피모북 시세 · 넥슨 공지 기준</div>
     </div>
   </div>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진 301억 MP</div>
+    <div class="notice-txt" id="notice-txt">🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진화 301억 MP</div>
     <div class="notice-date" id="notice-date">12.20 15:50</div>
   </div>
 
@@ -951,18 +1019,19 @@
   <div class="view on" id="view-rec">
     <section class="card">
       <div class="sec-head">
-        <h2 class="sec-title">돈 버는 TOP 10</h2>
+        <h2 class="sec-title">기대 수익 TOP 10</h2>
         <span class="sec-sub" id="updated-at">12.20 15:50 · 2시간마다 자동</span>
       </div>
 
       <div class="chips" id="filter-chips">
-        <button class="chip on" type="button" data-filter="all">제일 많이 남는 순</button>
+        <button class="chip on" type="button" data-filter="all">수익률 높은 순</button>
         <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익+확률)</button>
-        <button class="chip" type="button" data-filter="afford" id="chip-afford">내 돈(100억)으로 가능</button>
+        <button class="chip" type="button" data-filter="afford" id="chip-afford">내 자금(100억 MP)으로 가능</button>
         <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
       </div>
-      <div style="font-size:11px; color:var(--quiet); margin:-2px 0 10px;">
-        📈 오른쪽 표시: <b>예상 시세 방향</b> (0진화 기준 · 실제 차트가 아닌 방향 아이콘)
+      <div class="tab-hint">
+        💡 표시 가격은 <b>0진화 시세</b> 기준 · 오른쪽 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시)이에요.<br>
+        ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)
       </div>
 
       <div class="p-list" id="player-list"></div>
@@ -973,34 +1042,35 @@
     <section class="card" id="calc-card">
       <div class="sec-head">
         <h2 class="sec-title">얼마 남을까? (기본 수수료 30%)</h2>
-        <span class="sec-sub" id="calc-target">마리오 켐페스 · 페이백 제외</span>
+        <span class="sec-sub" id="calc-target">박지성 기준</span>
       </div>
 
       <div class="calc-grid">
         <div class="field-wrap">
-          <label for="buy-mp">사는 가격 (억)</label>
-          <input class="field" id="buy-mp" type="number" step="0.1" min="0" value="66.7">
+          <label for="buy-mp">사는 가격 (억 MP)</label>
+          <input class="field" id="buy-mp" type="number" step="0.1" min="0" value="62.5">
         </div>
         <div class="field-wrap">
-          <label for="sell-mp">파는 가격 (억)</label>
-          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="170">
+          <label for="sell-mp">파는 가격 (억 MP)</label>
+          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="100">
         </div>
       </div>
 
       <div class="res-box">
         <div class="res-row">
           <span class="lbl">이 가격 넘어야 본전</span>
-          <span class="val" id="res-be">95.3억 MP</span>
+          <span class="val" id="res-be">89.3억 MP</span>
         </div>
         <div class="res-row">
           <span class="lbl">수수료 빠지고 받는 돈</span>
-          <span class="val" id="res-net">119.0억 MP</span>
+          <span class="val" id="res-net">70.0억 MP</span>
         </div>
         <div class="res-row" style="padding-top:4px;">
           <span class="lbl">내 순수익</span>
-          <span class="res-big pos" id="res-profit">+52.3억 (+78.4%)</span>
+          <span class="res-big pos" id="res-profit">+7.5억 MP (+12.0%)</span>
         </div>
       </div>
+      <div class="calc-note">※ 기본 수수료 30% 기준이며 멤버십 페이백·쿠폰은 반영하지 않았어요.</div>
     </section>
   </div>
 
@@ -1008,7 +1078,7 @@
     <section class="card" id="compare-card">
       <div class="sec-head">
         <h2 class="sec-title">선수 1:1 비교</h2>
-        <span class="sec-sub">높은 스탯은 초록색으로 표시</span>
+        <span class="sec-sub">초록색 = 더 유리한 값 (스탯 높음 · 가격 낮음)</span>
       </div>
       <div class="calc-grid">
         <select class="field" id="cmp-a" aria-label="비교 선수 A"></select>
@@ -1027,10 +1097,10 @@
       <div class="res-box" style="margin-bottom:12px;">
         <div class="res-row">
           <span class="lbl">지금까지 몇 개 맞혔나?</span>
-          <span class="res-big" id="acc-rate">기다리는 중</span>
+          <span class="res-big pos" id="acc-rate">100% (1건 중 1건 적중 · 4건 진행중)</span>
         </div>
         <div class="res-row">
-          <span class="lbl">첫 채점 기준</span>
+          <span class="lbl">채점 기준</span>
           <span class="val" id="acc-next">다음 15:20 (+5% 이상 오르면 적중)</span>
         </div>
       </div>
@@ -1053,16 +1123,17 @@
       <div class="p-list" id="pack-list"></div>
       <div style="margin-top:12px;">
         <a class="btn-sub" href="https://fcbook.info/pack-opener" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">
-          돈 쓰기 전에 피모북 무료 팩깡으로 먼저 테스트해보기 ↗
+          돈 쓰기 전에 피모북 무료 팩 시뮬레이션으로 먼저 테스트해보기 ↗
         </a>
       </div>
+      <div class="calc-note">※ FV는 현금으로 충전하는 유료 재화예요. 결제 전에 보호자와 꼭 상의하고, 무리한 결제는 피해 주세요.</div>
     </section>
   </div>
 
   <div class="modal-bg" id="player-modal">
-    <div class="modal-box">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="sec-head" style="margin-bottom:10px;">
-        <h2 class="sec-title">선수 상세 정보</h2>
+        <h2 class="sec-title" id="modal-title">선수 상세 정보</h2>
         <button class="modal-close" id="close-modal-btn" type="button" aria-label="닫기">×</button>
       </div>
       <div id="detail-body"></div>
@@ -1073,8 +1144,9 @@
     </div>
   </div>
   <footer class="site-footer">
-    데이터 출처: 피모북 (fcbook.info) · 넥슨 FC 모바일 공식 확률표<br>
-    자동 업데이트: 2시간마다 시세 · 매일 15:20 채점 · 목요일 점검 직후 신규 팩
+    데이터 출처: 시세 피모북(fcbook.info) · 팩 구성·확률 넥슨 FC 모바일 공식 공지<br>
+    ※ 예상 가격·수익률·확률은 투자 참고용 추정치이며, 실제 거래 결과를 보장하지 않아요.<br>
+    자동 업데이트: 2시간마다 시세 · 매일 15:20 예측 채점 · 매주 목요일 점검 직후 신규 팩
   </footer>
   </div>
   </div>
@@ -1086,36 +1158,36 @@ const UPDATED_LABEL = "12.20 15:50 · 2시간마다 자동";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 67.7, lowTarget: 135.0, targetPrice: 155.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -24.7, supply: "mid",
-    reason: "오늘 25% 크게 떨어짐 · 다시 오르면 이득!",
-    probNote: "양발+5성 공격수라 저점 찾는 사람이 많아서 다시 오를 가능성이 높아요.",
+    price: 67.7, lowTarget: 90.0, targetPrice: 108.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -24.7, supply: "mid",
+    reason: "오늘 25% 떨어짐 · 90~108억선 단기 반등 노리기",
+    probNote: "양발+5성 공격수라 저점을 찾는 수요가 있지만, 급락 직후라 90~108억선 반등을 보수적으로 잡았어요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 66.7, lowTarget: 148.0, targetPrice: 170.0, prob: 65, horizon: "보통 3~6일 안팎", chg: -34.0, supply: "mid",
-    reason: "오늘 34% 떨어짐 · 싸게 사서 오르기 기다리기",
-    probNote: "스탯이 워낙 좋아서 반등할 수 있지만 짝발이라 뮐러보단 천천히 오를 수 있어요.",
+    price: 66.7, lowTarget: 88.0, targetPrice: 105.0, prob: 65, horizon: "보통 3~6일 안팎", chg: -34.0, supply: "mid",
+    reason: "오늘 34% 떨어짐 · 88~105억선 단기 반등 노리기",
+    probNote: "스탯은 좋지만 짝발이라 반등 속도가 느릴 수 있어요. 88~105억선 반등을 보수적으로 봤어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 76.9, lowTarget: 145.0, targetPrice: 170.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -25.3, supply: "hard",
+    price: 76.9, lowTarget: 100.0, targetPrice: 118.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -25.3, supply: "hard",
     reason: "오늘 25% 떨어짐 · 양발에 개인기 5성",
-    probNote: "양발 5성 윙어라 좋긴 한데 매물이 적어서 오르는 속도가 들쑥날쑥해요.",
+    probNote: "양발 5성 윙어라 수요는 있지만 매물이 적어 등락이 들쑥날쑥해요. 100~118억선 반등을 예상해요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
     stats: [272, 254, 251, 264, 148, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "두 번째 활력"]
   },
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 109.0, lowTarget: 105.0, targetPrice: 130.0, prob: 45, horizon: "1~2일 단기 승부", chg: 36.9, supply: "hard",
-    reason: "오늘 37% 급등 · 고수들도 많이 씀",
-    probNote: "오늘 이미 37%나 올라서 더 갈 수도 있지만, 갑자기 떨어질 위험도 있어서 조심!",
+    price: 109.0, lowTarget: 145.0, targetPrice: 165.0, prob: 45, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 36.9, supply: "hard",
+    reason: "오늘 37% 급등 · 고점 추격은 조심!",
+    probNote: "오늘 이미 37% 올라 추가 상승 여력과 급락 위험이 둘 다 커요. 145~165억선을 노리되 고점 추격은 조심하세요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [263, 257, 253, 258, 167, 249],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
@@ -1183,12 +1255,14 @@ let budget = Number(localStorage.getItem("budget_mp") || "100");
 if (isNaN(budget) || budget < 0) budget = 100;
 document.getElementById("budget-input").value = budget;
 
-let goalName = localStorage.getItem("goal_name") || "디에고 밀리토 (146 · 5진)";
+let goalName = localStorage.getItem("goal_name") || "디에고 밀리토 (146 ST · 5진화)";
 let goalMp = Number(localStorage.getItem("goal_mp") || "301");
 if (isNaN(goalMp) || goalMp <= 0) goalMp = 301;
 
 function renderGoal() {
   document.getElementById("goal-name-view").textContent = goalName;
+  const faceMatch = CMP_POOL.find(x => goalName.trim().startsWith(x.name));
+  if (faceMatch) document.getElementById("goal-face").src = `faces/${faceMatch.pid}.webp`;
   document.getElementById("goal-mp-view").textContent = goalMp;
   const pct = Math.min(100, (budget / goalMp) * 100);
   const left = Math.max(0, goalMp - budget);
@@ -1218,22 +1292,33 @@ document.getElementById("toggle-goal-btn").addEventListener("click", () => {
 });
 
 document.getElementById("save-goal-btn").addEventListener("click", () => {
-  const n = document.getElementById("goal-name-input").value.trim();
-  const m = Number(document.getElementById("goal-mp-input").value);
-  if (n) {
+  const nameInput = document.getElementById("goal-name-input");
+  const mpInput = document.getElementById("goal-mp-input");
+  const n = nameInput.value.trim();
+  const m = Number(mpInput.value);
+  const okName = Boolean(n);
+  const okMp = !isNaN(m) && m > 0;
+  if (!okName && !okMp) {
+    nameInput.focus();
+    return;
+  }
+  if (okName) {
     goalName = n;
     localStorage.setItem("goal_name", goalName);
   }
-  if (!isNaN(m) && m > 0) {
-    goalMp = m;
+  if (okMp) {
+    goalMp = Math.round(m);
     localStorage.setItem("goal_mp", String(goalMp));
   }
   document.getElementById("goal-edit-box").classList.remove("open");
   renderGoal();
+  const btn = document.getElementById("save-goal-btn");
+  btn.textContent = "저장됨 ✓";
+  setTimeout(() => { btn.textContent = "저장"; }, 1400);
 });
 
 let filter = "all";
-let pickedId = "muller";
+let pickedId = "park";
 
 document.getElementById("filter-chips").addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
@@ -1245,7 +1330,7 @@ document.getElementById("filter-chips").addEventListener("click", (e) => {
 
 function renderPlayers() {
   const affordChip = document.getElementById("chip-afford");
-  if (affordChip) affordChip.textContent = `내 돈(${budget}억)으로 가능`;
+  if (affordChip) affordChip.textContent = `내 자금(${budget}억 MP)으로 가능`;
 
   const enriched = PLAYERS.map(p => {
     const net = p.targetPrice * 0.7;
@@ -1273,14 +1358,14 @@ function renderPlayers() {
 
   const el = document.getElementById("player-list");
   if (list.length === 0) {
-    el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px;">내 자금(${budget}억)으로 바로 살 수 있는 TOP 10 선수가 없어요. 자금을 올리거나 <b>'제일 많이 남는 순'</b>을 눌러 보세요!</div>`;
+    el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px; line-height:1.6;">내 자금(${budget}억 MP)으로 바로 살 수 있는 선수가 없어요.<br>자금을 올리거나 <b>'수익률 높은 순'</b>을 눌러 보세요!</div>`;
     return;
   }
   el.innerHTML = list.map((p, idx) => {
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
     const sign = p.profit >= 0 ? "+" : "";
-    const fmtPct = (v) => `${v >= 0 ? "+" : ""}${Math.round(v)}%`;
+    const fmtPct = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
     const supBadge = p.supply === "easy"
       ? `<span class="sup-pill sup-easy">매물 많음</span>`
       : p.supply === "mid"
@@ -1292,18 +1377,18 @@ function renderPlayers() {
         ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">상승 탄력</span></div>`
         : `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,12 18,12 34,11 50,10"/><circle cx="50" cy="10" r="2.2" fill="#60A5FA"/></svg><span class="spark-cap">안정적</span></div>`;
     return `
-      <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}">
+      <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
         <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}위</span>
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
           <div class="p-name"><span class="p-name-txt">${p.name}</span></div>
-          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진 ${p.price}억 → ${p.lowTarget}~${p.targetPrice}억</b></div>
+          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 ${p.price}억 MP → ${p.lowTarget}~${p.targetPrice}억 MP</b></div>
           <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
         </div>
         ${sparkSvg}
         <div class="p-right">
-          <div class="p-price pos">최대 ${sign}${p.profit.toFixed(1)}억</div>
-          <div class="p-chg" style="color:var(--quiet)">${fmtPct(p.lowRoi)}~${fmtPct(p.roi)}</div>
+          <div class="p-price ${p.profit >= 0 ? 'pos' : 'neg'}">최대 ${sign}${p.profit.toFixed(1)}억 MP</div>
+          <div class="p-chg" style="color:var(--quiet)">수수료 후 ${fmtPct(p.lowRoi)}~${fmtPct(p.roi)}</div>
         </div>
       </div>
     `;
@@ -1313,6 +1398,11 @@ function renderPlayers() {
 function renderDetail() {
   const p = PLAYERS.find(x => x.id === pickedId) || PLAYERS[0];
   const labels = ["페이스", "슈팅", "패스", "민첩성", "수비", "피지컬"];
+  const net = p.targetPrice * 0.7;
+  const profit = net - p.price;
+  const roi = (profit / p.price) * 100;
+  const lowRoi = ((p.lowTarget * 0.7 - p.price) / p.price) * 100;
+  const sgn = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
   document.getElementById("detail-body").innerHTML = `
     <div class="det-head">
       <img class="det-face" src="faces/${p.pid}.webp" alt="">
@@ -1327,9 +1417,10 @@ function renderDetail() {
         <span style="color:var(--blue)">${p.prob}%</span>
       </div>
       <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${p.prob}%"></div></div>
-      <div class="pred-range">오르면 예상 가격: ${p.lowTarget}억 ~ ${p.targetPrice}억 MP</div>
+      <div class="pred-range">오르면 예상 가격: ${p.lowTarget}억 MP ~ ${p.targetPrice}억 MP</div>
+      <div class="pred-range" style="color:var(--text)">수수료 30% 반영하면 ${sgn(lowRoi)} ~ ${sgn(roi)} (최대 ${profit >= 0 ? "+" : ""}${profit.toFixed(1)}억 MP)</div>
       <div class="pred-range" style="color:var(--blue)">⏱️ 예상 기다리는 기간: ${p.horizon}</div>
-      <div class="pred-note">${p.probNote}<br><span style="color:var(--red); font-weight:600;">⚠️ 참고용 예상치예요. 안 오르고 제값에 팔면 수수료 때문에 -30% 손해가 나요.</span></div>
+      <div class="pred-note">${p.probNote}<br><span style="color:var(--red); font-weight:600;">⚠️ 참고용 추정치예요. 안 오르고 산 가격 그대로 팔면 수수료 30% 때문에 -30% 손해가 나요.</span></div>
     </div>
     <div class="info-grid">
       <div class="info-box">
@@ -1364,40 +1455,78 @@ function renderDetail() {
   `;
 }
 
+function fillCalcForPlayer(p) {
+  document.getElementById("calc-target").textContent = `${p.name} 기준`;
+  document.getElementById("buy-mp").value = p.price;
+  document.getElementById("sell-mp").value = p.targetPrice;
+  renderCalc();
+}
+
+const playerModal = document.getElementById("player-modal");
+let modalReturnFocus = null;
+
+function openModal() {
+  playerModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  renderDetail();
+  document.getElementById("close-modal-btn").focus();
+}
+
+function closeModal() {
+  if (!playerModal.classList.contains("open")) return;
+  playerModal.classList.remove("open");
+  document.body.style.overflow = "";
+  const back = document.querySelector(`#player-list [data-pick="${pickedId}"]`);
+  const target = (modalReturnFocus && modalReturnFocus.isConnected) ? modalReturnFocus : back;
+  if (target && typeof target.focus === "function") target.focus();
+}
+
+function openPlayer(p, itemEl) {
+  pickedId = p.id;
+  modalReturnFocus = itemEl || document.activeElement;
+  renderPlayers();
+  fillCalcForPlayer(p);
+  openModal();
+}
+
 document.getElementById("player-list").addEventListener("click", (e) => {
   const item = e.target.closest("[data-pick]");
   if (!item) return;
   const p = PLAYERS.find(x => x.id === item.dataset.pick);
   if (!p) return;
-  pickedId = p.id;
-  document.getElementById("calc-target").textContent = p.name;
-  document.getElementById("buy-mp").value = p.price;
-  document.getElementById("sell-mp").value = p.targetPrice;
-  renderPlayers();
-  renderDetail();
-  renderCalc();
-  document.getElementById("player-modal").classList.add("open");
+  openPlayer(p, item);
 });
 
-document.getElementById("close-modal-btn").addEventListener("click", () => {
-  document.getElementById("player-modal").classList.remove("open");
+document.getElementById("player-list").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const item = e.target.closest("[data-pick]");
+  if (!item) return;
+  e.preventDefault();
+  const p = PLAYERS.find(x => x.id === item.dataset.pick);
+  if (p) openPlayer(p, item);
 });
-document.getElementById("player-modal").addEventListener("click", (e) => {
-  if (e.target.id === "player-modal") {
-    document.getElementById("player-modal").classList.remove("open");
-  }
+
+document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+playerModal.addEventListener("click", (e) => {
+  if (e.target.id === "player-modal") closeModal();
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.getElementById("player-modal").classList.remove("open");
+  if (e.key === "Escape") closeModal();
 });
 
 function renderKpis() {
-  const best = [...PLAYERS].map(p => ({ ...p, roi: ((p.targetPrice * 0.7 - p.price) / p.price) * 100 }))
-    .sort((a, b) => b.roi - a.roi)[0];
+  const best = [...PLAYERS].map(p => {
+    const profit = p.targetPrice * 0.7 - p.price;
+    return { ...p, profit, roi: (profit / p.price) * 100 };
+  }).sort((a, b) => b.roi - a.roi)[0];
   if (best) {
-    document.getElementById("kpi-top-roi").textContent = `+${best.roi.toFixed(1)}%`;
-    document.getElementById("kpi-top-name").textContent = best.name;
+    const roiEl = document.getElementById("kpi-top-roi");
+    const sign = best.roi >= 0 ? "+" : "";
+    roiEl.textContent = `${sign}${best.roi.toFixed(1)}%`;
+    roiEl.className = "kpi-val " + (best.roi >= 0 ? "pos" : "neg");
+    document.getElementById("kpi-top-name").textContent =
+      `${best.name} · 최대 ${best.profit >= 0 ? "+" : ""}${best.profit.toFixed(1)}억 MP`;
   }
   const dips = PLAYERS.filter(p => p.chg <= -20).length;
   document.getElementById("kpi-dip-cnt").textContent = `${dips}명`;
@@ -1423,18 +1552,12 @@ function renderCalc() {
   document.getElementById("res-net").textContent = `${net.toFixed(1)}억 MP`;
 
   const sign = profit >= 0 ? "+" : "";
-  pEl.textContent = `${sign}${profit.toFixed(1)}억 (${sign}${roi.toFixed(1)}%)`;
+  pEl.textContent = `${sign}${profit.toFixed(1)}억 MP (${sign}${roi.toFixed(1)}%)`;
   pEl.className = "res-big " + (profit >= 0 ? "pos" : "neg");
 }
 
 document.getElementById("buy-mp").addEventListener("input", renderCalc);
 document.getElementById("sell-mp").addEventListener("input", renderCalc);
-
-renderKpis();
-renderGoal();
-renderPlayers();
-renderDetail();
-renderCalc();
 
 const MILITO_GOAL = {
   id: "milito", pid: "22902351", name: "디에고 밀리토", meta: "146 ST · HERO & UH24",
@@ -1447,12 +1570,12 @@ const cmpBSel = document.getElementById("cmp-b");
 CMP_POOL.forEach(p => {
   const o1 = document.createElement("option");
   o1.value = p.id;
-  o1.textContent = `${p.name} (${p.price}억)`;
+  o1.textContent = `${p.name} · 0진화 ${p.price}억 MP`;
   cmpASel.appendChild(o1);
 
   const o2 = document.createElement("option");
   o2.value = p.id;
-  o2.textContent = `${p.name} (${p.price}억)`;
+  o2.textContent = `${p.name} · 0진화 ${p.price}억 MP`;
   cmpBSel.appendChild(o2);
 });
 cmpASel.value = "muller";
@@ -1462,19 +1585,38 @@ function renderCompare() {
   const a = CMP_POOL.find(x => x.id === cmpASel.value) || CMP_POOL[0];
   const b = CMP_POOL.find(x => x.id === cmpBSel.value) || CMP_POOL[1];
   const statNames = ["페이스", "슈팅", "패스", "민첩성", "수비", "피지컬"];
-
+  const pct = (v, max) => Math.max(4, Math.min(100, Math.round((v / max) * 100)));
+  const statRow = (lbl, va, vb, max) => {
+    const aWin = va > vb, bWin = vb > va;
+    return `
+      <div class="cmp-stat">
+        <div class="cmp-stat-head">
+          <span class="cmp-stat-num a ${aWin ? 'cmp-win' : ''}">${va}</span>
+          <span class="cmp-stat-lbl">${lbl}</span>
+          <span class="cmp-stat-num b ${bWin ? 'cmp-win' : ''}">${vb}</span>
+        </div>
+        <div class="cmp-bars">
+          <div class="cmp-track a"><div class="cmp-fill ${aWin ? 'cmp-win' : ''}" style="width:${pct(va, max)}%"></div></div>
+          <div class="cmp-track b"><div class="cmp-fill ${bWin ? 'cmp-win' : ''}" style="width:${pct(vb, max)}%"></div></div>
+        </div>
+      </div>`;
+  };
+  const sumA = a.stats.reduce((s, v) => s + v, 0);
+  const sumB = b.stats.reduce((s, v) => s + v, 0);
+  const same = a.id === b.id;
   document.getElementById("cmp-body").innerHTML = `
+    ${same ? `<div class="cmp-tie-note">⚠️ 같은 선수를 비교하고 있어요. 다른 선수를 골라보세요.</div>` : ""}
     <div class="cmp-heads">
       <div class="cmp-player">
         <img class="cmp-face" src="faces/${a.pid}.webp" alt="">
-        <div style="min-width:0">
-          <div class="p-name" style="font-size:14px">${a.name}</div>
+        <div class="cmp-names">
+          <div class="p-name"><span class="p-name-txt">${a.name}</span></div>
           <div class="p-reason">${a.meta}</div>
         </div>
       </div>
       <div class="cmp-player" style="justify-content:flex-end; text-align:right">
-        <div style="min-width:0">
-          <div class="p-name" style="font-size:14px; justify-content:flex-end">${b.name}</div>
+        <div class="cmp-names">
+          <div class="p-name" style="justify-content:flex-end"><span class="p-name-txt">${b.name}</span></div>
           <div class="p-reason">${b.meta}</div>
         </div>
         <img class="cmp-face" src="faces/${b.pid}.webp" alt="">
@@ -1482,9 +1624,9 @@ function renderCompare() {
     </div>
     <div class="cmp-table">
       <div class="cmp-row">
-        <div class="cmp-val-a ${a.price < b.price ? 'win' : ''}">${a.price}억</div>
-        <div class="cmp-lbl">0진 가격</div>
-        <div class="cmp-val-b ${b.price < a.price ? 'win' : ''}">${b.price}억</div>
+        <div class="cmp-val-a ${a.price < b.price ? 'cmp-win' : ''}">${a.price}억 MP</div>
+        <div class="cmp-lbl">0진화 가격</div>
+        <div class="cmp-val-b ${b.price < a.price ? 'cmp-win' : ''}">${b.price}억 MP</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-val-a">${a.foot}</div>
@@ -1496,13 +1638,8 @@ function renderCompare() {
         <div class="cmp-lbl">개인기</div>
         <div class="cmp-val-b">${b.skill}</div>
       </div>
-      ${statNames.map((lbl, i) => `
-        <div class="cmp-row">
-          <div class="cmp-val-a ${a.stats[i] > b.stats[i] ? 'win' : ''}">${a.stats[i]}</div>
-          <div class="cmp-lbl">${lbl}</div>
-          <div class="cmp-val-b ${b.stats[i] > a.stats[i] ? 'win' : ''}">${b.stats[i]}</div>
-        </div>
-      `).join("")}
+      ${statNames.map((lbl, i) => statRow(lbl, a.stats[i], b.stats[i], 280)).join("")}
+      ${statRow("6개 스탯 합", sumA, sumB, 1680)}
     </div>
   `;
 }
@@ -1510,6 +1647,11 @@ function renderCompare() {
 cmpASel.addEventListener("change", renderCompare);
 cmpBSel.addEventListener("change", renderCompare);
 renderCompare();
+renderKpis();
+renderGoal();
+renderPlayers();
+renderDetail();
+fillCalcForPlayer(PLAYERS.find(x => x.id === pickedId) || PLAYERS[0]);
 
 function switchTab(tab) {
   document.querySelectorAll("#main-tabs .tab-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
@@ -1524,7 +1666,7 @@ document.getElementById("main-tabs").addEventListener("click", (e) => {
 });
 
 document.getElementById("go-calc-btn").addEventListener("click", () => {
-  document.getElementById("player-modal").classList.remove("open");
+  closeModal();
   switchTab("calc");
 });
 
@@ -1544,6 +1686,7 @@ function renderScorecard() {
   const rateEl = document.getElementById("acc-rate");
   if (done.length === 0) {
     rateEl.textContent = `집계 대기중 (${SCORECARD.length}건 진행중)`;
+    rateEl.className = "res-big";
   } else {
     const pct = ((hits / done.length) * 100).toFixed(0);
     const waitCnt = SCORECARD.length - done.length;
@@ -1562,16 +1705,16 @@ function renderScorecard() {
         ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">틀림 ❌</span>`
         : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">기다리는 중 ⏳</span>`;
     const priceText = s.to !== null
-      ? `${s.from}억 → ${s.to}억 (${diffStr})`
-      : `시작 ${s.from}억 → 현재 ${curPrice}억 (${diffStr})`;
+      ? `${s.from}억 MP → ${s.to}억 MP (${diffStr})`
+      : `시작 ${s.from}억 MP → 현재 ${curPrice}억 MP (${diffStr})`;
     return `
-      <div class="p-item" style="cursor:default">
+      <div class="p-item score-item">
         <div class="p-left">
           <div class="p-name">${s.name} ${badge}</div>
           <div class="p-reason">${s.date} · ${s.meta} · ${s.pred}</div>
         </div>
         <div class="p-right">
-          <div class="p-price" style="font-size:14px">${priceText}</div>
+          <div class="p-price" style="font-size:13px">${priceText}</div>
         </div>
       </div>
     `;
@@ -1628,7 +1771,7 @@ const PACKS = [
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
   date: "12.20 15:50",
-  text: "🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진 301억 MP"
+  text: "🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진화 301억 MP"
 };
 // NOTICES_DATA_END
 
@@ -1639,9 +1782,11 @@ let packFilter = "all";
 function renderPacks() {
   document.getElementById("packs-updated").textContent = PACKS_UPDATED;
   const list = PACKS.filter(p => packFilter === "all" || p.cat === packFilter);
-  document.getElementById("pack-list").innerHTML = list.map((p, idx) => `
-    <div class="p-item" style="cursor:default">
-      <span class="rank-num ${idx < 2 ? 'top3' : ''}">${idx + 1}</span>
+  document.getElementById("pack-list").innerHTML = list.map(p => {
+    const rank = PACKS.indexOf(p) + 1;
+    return `
+    <div class="p-item pack-item">
+      <span class="rank-num ${rank <= 2 ? 'top3' : ''}">${rank}</span>
       <div class="p-left">
         <div class="p-name">${p.name} <span class="badge">${p.tag}</span></div>
         <div class="p-reason">${p.deadline} · ${p.desc}</div>
@@ -1650,7 +1795,8 @@ function renderPacks() {
         <div class="p-price" style="font-size:14px">${p.cost}</div>
       </div>
     </div>
-  `).join("");
+  `;
+  }).join("");
 }
 renderPacks();
 
@@ -1663,7 +1809,7 @@ document.getElementById("pack-chips").addEventListener("click", (e) => {
 });
 
 document.getElementById("go-cmp-btn").addEventListener("click", () => {
-  document.getElementById("player-modal").classList.remove("open");
+  closeModal();
   cmpASel.value = pickedId;
   if (cmpBSel.value === pickedId) {
     const other = CMP_POOL.find(x => x.id !== pickedId);
@@ -1672,19 +1818,27 @@ document.getElementById("go-cmp-btn").addEventListener("click", () => {
   renderCompare();
   switchTab("cmp");
 });
+const themeBtn = document.getElementById("theme-toggle");
+function effectiveTheme() {
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "dark" || attr === "light") return attr;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function syncThemeBtn() {
+  const dark = effectiveTheme() === "dark";
+  themeBtn.textContent = dark ? "☀️ 라이트" : "🌙 다크";
+  themeBtn.setAttribute("aria-label", dark ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
+}
 (function initTheme() {
   const saved = localStorage.getItem("fc_theme");
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  document.getElementById("theme-toggle").textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+  if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+  syncThemeBtn();
 })();
-document.getElementById("theme-toggle").addEventListener("click", () => {
-  const root = document.documentElement;
-  const isDark = root.getAttribute("data-theme") === "dark";
-  const next = isDark ? "light" : "dark";
-  root.setAttribute("data-theme", next);
+themeBtn.addEventListener("click", () => {
+  const next = effectiveTheme() === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("fc_theme", next);
-  document.getElementById("theme-toggle").textContent = next === "dark" ? "☀️ 라이트" : "🌙 다크";
+  syncThemeBtn();
 });
 
 const TIMER_CLASSES = [
@@ -1705,8 +1859,10 @@ TIMER_CLASSES.forEach(c => {
   o.textContent = c.name;
   timerSel.appendChild(o);
 });
-timerSel.value = localStorage.getItem("fc_timer_cls") || "rvs27_icon";
-let timerLead = Number(localStorage.getItem("fc_timer_lead")) || 5;
+const savedCls = localStorage.getItem("fc_timer_cls");
+timerSel.value = TIMER_CLASSES.some(c => c.id === savedCls) ? savedCls : TIMER_CLASSES[0].id;
+let timerLead = Number(localStorage.getItem("fc_timer_lead"));
+if (![1, 3, 5, 10].includes(timerLead)) timerLead = 5;
 let timerSound = localStorage.getItem("fc_timer_sound") === "1";
 let lastBeepSlot = "";
 
@@ -1785,7 +1941,7 @@ function tickTimer() {
   document.getElementById("timer-at").textContent = `${pad2(nd.getUTCHours())}:${pad2(nd.getUTCMinutes())}:${pad2(nd.getUTCSeconds())} 갱신`;
   document.getElementById("timer-rule").textContent = `${c.parity === 1 ? "홀수시" : "짝수시"} ${c.m}분${c.s ? " " + c.s + "초" : ""}`;
 
-  if (timerSound && diffSec === timerLead * 60) {
+  if (timerSound && diffSec <= timerLead * 60 && diffSec > Math.max(0, timerLead * 60 - 30)) {
     const slot = `${c.id}_${nextMs}`;
     if (lastBeepSlot !== slot) {
       lastBeepSlot = slot;
