@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>FC 시세 · 목표 트래커</title>
+<title>⚽ FC 모바일 트래커</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
 <style>
   :root {
     --ground: #F6F7F9;
@@ -59,12 +60,14 @@
     -webkit-tap-highlight-color: transparent;
   }
   .wrap {
-    max-width: 760px;
+    max-width: 820px;
     margin: 0 auto;
     padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
+  .wrap > *, .view, .card { min-width: 0; }
   @media (min-width: 720px) {
     .grid-2 {
       display: grid;
@@ -489,11 +492,10 @@
   }
   .tab-btn {
     min-height: 44px;
-    padding: 0 4px;
+    padding: 0 2px;
     border-radius: 12px;
     background: transparent;
     white-space: nowrap;
-    font-size: 13px;
     color: var(--quiet);
     font-family: inherit;
     font-size: 13px;
@@ -501,6 +503,9 @@
     border: none;
     cursor: pointer;
     transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  @media (max-width: 440px) {
+    .tab-btn { font-size: 11px; letter-spacing: -0.02em; }
   }
   .tab-btn:active { transform: scale(.97); }
   .tab-btn.on {
@@ -814,12 +819,12 @@
 
       <div class="chips" id="filter-chips">
         <button class="chip on" type="button" data-filter="all">제일 많이 남는 순</button>
-        <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익)</button>
-        <button class="chip" type="button" data-filter="afford">내 돈(100억)으로 가능</button>
-        <button class="chip" type="button" data-filter="surge">오늘 많이 오른 순</button>
+        <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익+확률)</button>
+        <button class="chip" type="button" data-filter="afford" id="chip-afford">내 돈(100억)으로 가능</button>
+        <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
       </div>
       <div style="font-size:11px; color:var(--quiet); margin:-2px 0 10px;">
-        📈 오른쪽 작은 그래프: <b>어제→오늘 가격 흐름</b>과 <b style="color:var(--green)">초록 점(예상 오름 방향)</b>
+        📈 오른쪽 표시: <b>예상 시세 방향</b> (0진화 기준 · 실제 차트가 아닌 방향 아이콘)
       </div>
 
       <div class="p-list" id="player-list"></div>
@@ -829,8 +834,8 @@
   <div class="view" id="view-calc">
     <section class="card" id="calc-card">
       <div class="sec-head">
-        <h2 class="sec-title">얼마 남을까? (수수료 30%)</h2>
-        <span class="sec-sub" id="calc-target">게르트 뮐러</span>
+        <h2 class="sec-title">얼마 남을까? (기본 수수료 30%)</h2>
+        <span class="sec-sub" id="calc-target">게르트 뮐러 · 페이백 제외</span>
       </div>
 
       <div class="calc-grid">
@@ -840,7 +845,7 @@
         </div>
         <div class="field-wrap">
           <label for="sell-mp">파는 가격 (억)</label>
-          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="140">
+          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="155">
         </div>
       </div>
 
@@ -851,11 +856,11 @@
         </div>
         <div class="res-row">
           <span class="lbl">수수료 빠지고 받는 돈</span>
-          <span class="val" id="res-net">98.0억 MP</span>
+          <span class="val" id="res-net">108.5억 MP</span>
         </div>
         <div class="res-row" style="padding-top:4px;">
           <span class="lbl">내 순수익</span>
-          <span class="res-big pos" id="res-profit">+8.1억 (+9.0%)</span>
+          <span class="res-big pos" id="res-profit">+18.6억 (+20.7%)</span>
         </div>
       </div>
     </section>
@@ -887,8 +892,8 @@
           <span class="res-big" id="acc-rate">기다리는 중</span>
         </div>
         <div class="res-row">
-          <span class="lbl">첫 채점 날</span>
-          <span class="val" id="acc-next">오늘 15:20 (매일 자동 채점)</span>
+          <span class="lbl">첫 채점 기준</span>
+          <span class="val" id="acc-next">다음 15:20 (+5% 이상 오르면 적중)</span>
         </div>
       </div>
       <div class="p-list" id="score-list"></div>
@@ -1099,13 +1104,17 @@ document.getElementById("filter-chips").addEventListener("click", (e) => {
 });
 
 function renderPlayers() {
+  const affordChip = document.getElementById("chip-afford");
+  if (affordChip) affordChip.textContent = `내 돈(${budget}억)으로 가능`;
+
   const enriched = PLAYERS.map(p => {
     const net = p.targetPrice * 0.7;
     const profit = net - p.price;
     const roi = (profit / p.price) * 100;
+    const lowRoi = ((p.lowTarget * 0.7 - p.price) / p.price) * 100;
     const supW = p.supply === "easy" ? 1.0 : p.supply === "mid" ? 0.72 : 0.45;
     const effScore = roi * supW * (p.prob / 100);
-    return { ...p, profit, roi, effScore };
+    return { ...p, profit, roi, lowRoi, effScore };
   });
 
   let list = enriched.filter(p => {
@@ -1123,6 +1132,10 @@ function renderPlayers() {
   list = list.slice(0, 10);
 
   const el = document.getElementById("player-list");
+  if (list.length === 0) {
+    el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px;">내 자금(${budget}억)으로 바로 살 수 있는 TOP 10 선수가 없어요. 자금을 올리거나 <b>'제일 많이 남는 순'</b>을 눌러 보세요!</div>`;
+    return;
+  }
   el.innerHTML = list.map((p, idx) => {
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
@@ -1135,20 +1148,20 @@ function renderPlayers() {
     const sparkSvg = p.chg < 0
       ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 16,6 28,17 40,14 50,8"/><circle cx="50" cy="8" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">급락→반등</span></div>`
       : p.chg > 0
-        ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">상승중</span></div>`
-        : `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,13 18,12 32,10 50,7"/><circle cx="50" cy="7" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">완만 상승</span></div>`;
+        ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">상승 탄력</span></div>`
+        : `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,12 18,12 34,11 50,10"/><circle cx="50" cy="10" r="2.2" fill="#60A5FA"/></svg><span class="spark-cap">안정적</span></div>`;
     return `
       <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}">
         <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}위</span>
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
-          <div class="p-name">${p.name} <span class="badge">지금 ${p.price}억 → 팔 때 ${p.targetPrice}억</span>${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
+          <div class="p-name">${p.name} <span class="badge">0진 ${p.price}억 → ${p.lowTarget}~${p.targetPrice}억</span>${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
           <div class="p-reason">${p.meta} · ${chgStr} · ${p.reason}</div>
         </div>
         ${sparkSvg}
         <div class="p-right">
-          <div class="p-price pos">${sign}${p.profit.toFixed(1)}억 벌기</div>
-          <div class="p-chg" style="color:var(--quiet)">수수료 빼고 ${sign}${Math.round(p.roi)}%</div>
+          <div class="p-price pos">최대 ${sign}${p.profit.toFixed(1)}억</div>
+          <div class="p-chg" style="color:var(--quiet)">+${Math.round(p.lowRoi)}%~+${Math.round(p.roi)}%</div>
         </div>
       </div>
     `;
@@ -1173,7 +1186,7 @@ function renderDetail() {
       </div>
       <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${p.prob}%"></div></div>
       <div class="pred-range">오르면 예상 가격: ${p.lowTarget}억 ~ ${p.targetPrice}억 MP</div>
-      <div class="pred-note">${p.probNote}</div>
+      <div class="pred-note">${p.probNote}<br><span style="color:var(--red); font-weight:600;">⚠️ 참고용 예상치예요. 안 오르고 제값에 팔면 수수료 때문에 -30% 손해가 나요.</span></div>
     </div>
     <div class="info-grid">
       <div class="info-box">
@@ -1232,18 +1245,40 @@ document.getElementById("player-modal").addEventListener("click", (e) => {
   }
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.getElementById("player-modal").classList.remove("open");
+});
+
+function renderKpis() {
+  const best = [...PLAYERS].map(p => ({ ...p, roi: ((p.targetPrice * 0.7 - p.price) / p.price) * 100 }))
+    .sort((a, b) => b.roi - a.roi)[0];
+  if (best) {
+    document.getElementById("kpi-top-roi").textContent = `+${best.roi.toFixed(1)}%`;
+    document.getElementById("kpi-top-name").textContent = best.name;
+  }
+  const dips = PLAYERS.filter(p => p.chg <= -40).length;
+  document.getElementById("kpi-dip-cnt").textContent = `${dips}명`;
+}
+
 function renderCalc() {
   const buy = Number(document.getElementById("buy-mp").value) || 0;
   const sell = Number(document.getElementById("sell-mp").value) || 0;
+  const pEl = document.getElementById("res-profit");
+  if (buy <= 0) {
+    document.getElementById("res-be").textContent = "-";
+    document.getElementById("res-net").textContent = `${(sell * 0.7).toFixed(1)}억 MP`;
+    pEl.textContent = "사는 가격을 입력하세요";
+    pEl.className = "res-big";
+    return;
+  }
   const be = buy / 0.7;
   const net = sell * 0.7;
   const profit = net - buy;
-  const roi = buy > 0 ? (profit / buy) * 100 : 0;
+  const roi = (profit / buy) * 100;
 
   document.getElementById("res-be").textContent = `${be.toFixed(1)}억 MP`;
   document.getElementById("res-net").textContent = `${net.toFixed(1)}억 MP`;
 
-  const pEl = document.getElementById("res-profit");
   const sign = profit >= 0 ? "+" : "";
   pEl.textContent = `${sign}${profit.toFixed(1)}억 (${sign}${roi.toFixed(1)}%)`;
   pEl.className = "res-big " + (profit >= 0 ? "pos" : "neg");
@@ -1252,6 +1287,7 @@ function renderCalc() {
 document.getElementById("buy-mp").addEventListener("input", renderCalc);
 document.getElementById("sell-mp").addEventListener("input", renderCalc);
 
+renderKpis();
 renderGoal();
 renderPlayers();
 renderDetail();
@@ -1335,6 +1371,7 @@ renderCompare();
 function switchTab(tab) {
   document.querySelectorAll("#main-tabs .tab-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + tab));
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 document.getElementById("main-tabs").addEventListener("click", (e) => {
@@ -1362,7 +1399,7 @@ function renderScorecard() {
   const hits = done.filter(x => x.status === "hit").length;
   const rateEl = document.getElementById("acc-rate");
   if (done.length === 0) {
-    rateEl.textContent = "집계 대기중 (4건 진행중)";
+    rateEl.textContent = `집계 대기중 (${SCORECARD.length}건 진행중)`;
   } else {
     const pct = ((hits / done.length) * 100).toFixed(0);
     rateEl.textContent = `${pct}% (${done.length}건 중 ${hits}건 적중)`;
@@ -1477,14 +1514,26 @@ document.getElementById("pack-chips").addEventListener("click", (e) => {
 document.getElementById("go-cmp-btn").addEventListener("click", () => {
   document.getElementById("player-modal").classList.remove("open");
   cmpASel.value = pickedId;
+  if (cmpBSel.value === pickedId) {
+    const other = CMP_POOL.find(x => x.id !== pickedId);
+    if (other) cmpBSel.value = other.id;
+  }
   renderCompare();
   switchTab("cmp");
 });
+(function initTheme() {
+  const saved = localStorage.getItem("fc_theme");
+  if (saved) document.documentElement.setAttribute("data-theme", saved);
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.getElementById("theme-toggle").textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+})();
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const root = document.documentElement;
   const isDark = root.getAttribute("data-theme") === "dark";
-  root.setAttribute("data-theme", isDark ? "light" : "dark");
-  document.getElementById("theme-toggle").textContent = isDark ? "🌙 다크" : "☀️ 라이트";
+  const next = isDark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("fc_theme", next);
+  document.getElementById("theme-toggle").textContent = next === "dark" ? "☀️ 라이트" : "🌙 다크";
 });
 </script>
 </body>
