@@ -68,6 +68,23 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
+  .pc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-width: 0;
+  }
+  .pc-left, .pc-right {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    .wrap { max-width: 1180px; padding: 22px 24px 44px; }
+    .pc-grid { grid-template-columns: 400px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .pc-left { position: sticky; top: 18px; }
+  }
   .wrap > *, .view, .card { min-width: 0; }
   @media (min-width: 720px) {
     .grid-2 {
@@ -766,6 +783,8 @@
     <button class="theme-btn" id="theme-toggle" type="button">🌙 다크</button>
   </header>
 
+  <div class="pc-grid">
+  <div class="pc-left">
   <section class="hero">
     <div class="hero-head">
       <img class="hero-face" id="goal-face" src="faces/22902351.webp" alt="">
@@ -821,7 +840,9 @@
     <div class="notice-txt" id="notice-txt">🔔 오늘 알림: 게르트 뮐러 47% 급락 · 밀리토 5진 301억</div>
     <div class="notice-date" id="notice-date">12.20 14:40</div>
   </div>
+  </div>
 
+  <div class="pc-right">
   <nav class="tabs" id="main-tabs">
     <button class="tab-btn on" type="button" data-tab="rec">TOP 10</button>
     <button class="tab-btn" type="button" data-tab="calc">계산기</button>
@@ -958,6 +979,8 @@
     데이터 출처: 피모북 (fcbook.info) · 넥슨 FC 모바일 공식 확률표<br>
     자동 업데이트: 매일 15:20 시세 &amp; 채점 · 목요일 점검 직후 신규 팩
   </footer>
+  </div>
+  </div>
 </div>
 
 <script>
