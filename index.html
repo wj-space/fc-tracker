@@ -574,6 +574,7 @@
     <button class="tab-btn" type="button" data-tab="calc">계산기</button>
     <button class="tab-btn" type="button" data-tab="cmp">1:1 비교</button>
     <button class="tab-btn" type="button" data-tab="score">예측 성적표</button>
+    <button class="tab-btn" type="button" data-tab="packs">팩 추천</button>
   </nav>
 
   <div class="view on" id="view-rec">
@@ -664,15 +665,36 @@
       </div>
       <div class="res-box" style="margin-bottom:12px;">
         <div class="res-row">
-          <span class="lbl">누적 예측 적중률</span>
-          <span class="res-big" id="acc-rate">집계 대기중</span>
+          <span class="lbl">지금까지 몇 개 맞혔나?</span>
+          <span class="res-big" id="acc-rate">기다리는 중</span>
         </div>
         <div class="res-row">
-          <span class="lbl">첫 채점 예정</span>
+          <span class="lbl">첫 채점 날</span>
           <span class="val" id="acc-next">12.21(월) 15:20</span>
         </div>
       </div>
       <div class="p-list" id="score-list"></div>
+    </section>
+  </div>
+
+  <div class="view" id="view-packs">
+    <section class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">뭘 까야 잘 나올까? 팩 추천</h2>
+        <span class="sec-sub" id="packs-updated">12.20 기준 · 매주 목요일 10:15 업데이트</span>
+      </div>
+      <div class="chips" id="pack-chips">
+        <button class="chip on" type="button" data-pfilter="all">전체 팩</button>
+        <button class="chip" type="button" data-pfilter="free">공짜·이벤트</button>
+        <button class="chip" type="button" data-pfilter="low">소액 (40~350 FV)</button>
+        <button class="chip" type="button" data-pfilter="high">대박 노리기 (950 FV+)</button>
+      </div>
+      <div class="p-list" id="pack-list"></div>
+      <div style="margin-top:12px;">
+        <a class="btn-sub" href="https://fcbook.info/pack-opener" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">
+          돈 쓰기 전에 피모북 무료 팩깡으로 먼저 테스트해보기 ↗
+        </a>
+      </div>
     </section>
   </div>
 </div>
@@ -1057,11 +1079,11 @@ function renderScorecard() {
 
   document.getElementById("score-list").innerHTML = SCORECARD.map(s => {
     const badge = s.status === "hit"
-      ? `<span class="badge">적중 ✅</span>`
+      ? `<span class="badge">맞힘! ✅</span>`
       : s.status === "miss"
-        ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">빗나감 ❌</span>`
-        : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">채점 대기 ⏳</span>`;
-    const priceText = s.to !== null ? `${s.from}억 → ${s.to}억` : `예측가 ${s.from}억`;
+        ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">틀림 ❌</span>`
+        : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">기다리는 중 ⏳</span>`;
+    const priceText = s.to !== null ? `${s.from}억 → ${s.to}억` : `예상 시작 ${s.from}억`;
     return `
       <div class="p-item" style="cursor:default">
         <div class="p-left">
@@ -1076,6 +1098,79 @@ function renderScorecard() {
   }).join("");
 }
 renderScorecard();
+
+// PACKS_DATA_START
+const PACKS_UPDATED = "12.20 기준 · 매주 목요일 10:15 업데이트";
+const PACKS = [
+  {
+    cat: "free", tag: "공짜 1순위", name: "나 혼자만 SSS (SSS1~SSS3)", cost: "무료",
+    deadline: "~ 12.31(목) 10:00",
+    desc: "돈 안 쓰고 공짜로 OVR 144~150 선수나 최대 33억 MP까지 노릴 수 있음!"
+  },
+  {
+    cat: "free", tag: "공짜 2순위", name: "미스터리 에그 · 치킨 진화 교환", cost: "에그 무료",
+    deadline: "~ 01.28(목) 10:00",
+    desc: "이벤트로 모은 에그를 레전더리 치킨까지 키워서 바꾸면 개이득!"
+  },
+  {
+    cat: "low", tag: "소액 가성비", name: "[ICEBREAK] 선수/MP팩 1 · 2", cost: "40~80 FV",
+    deadline: "~ 01.07(목) 10:00",
+    desc: "부담 없이 가볍게 1~2번씩 까보기 딱 좋은 겨울 이벤트 팩"
+  },
+  {
+    cat: "low", tag: "곧 마감", name: "[December] 선수/MP팩 1", cost: "260 FV",
+    deadline: "~ 12.24(목) 10:00",
+    desc: "이번 주 목요일 오전 끝나기 전에 소액으로 노려볼 만함"
+  },
+  {
+    cat: "low", tag: "인기", name: "[EVOLVING] 선수/MP팩 1", cost: "350 FV",
+    deadline: "~ 12.31(목) 10:00",
+    desc: "적당한 FV로 선수랑 MP 둘 다 노릴 수 있어서 무난함"
+  },
+  {
+    cat: "high", tag: "고진화 추천", name: "[7-10진화][SH27] 선수 138-150", cost: "950 FV",
+    deadline: "~ 12.31(목) 10:00",
+    desc: "처음부터 7~10진화로 나와서 바로 쓰거나 팔아서 MP 챙기기 좋음!"
+  },
+  {
+    cat: "high", tag: "곧 마감", name: "[7진화 선수/MP팩] 연쇄 01", cost: "1,700 FV",
+    deadline: "~ 12.24(목) 10:00",
+    desc: "이번 주 목요일 마감! 7진화 선수/MP 노리는 사람들용"
+  },
+  {
+    cat: "high", tag: "대박 한방", name: "[0-3진화][SH27] 선수 144-150", cost: "2,000 FV",
+    deadline: "~ 12.31(목) 10:00",
+    desc: "무조건 144 이상 높은 오버롤 선수 나와서 큰 거 한 방 노릴 때!"
+  }
+];
+// PACKS_DATA_END
+
+let packFilter = "all";
+function renderPacks() {
+  document.getElementById("packs-updated").textContent = PACKS_UPDATED;
+  const list = PACKS.filter(p => packFilter === "all" || p.cat === packFilter);
+  document.getElementById("pack-list").innerHTML = list.map((p, idx) => `
+    <div class="p-item" style="cursor:default">
+      <span class="rank-num ${idx < 2 ? 'top3' : ''}">${idx + 1}</span>
+      <div class="p-left">
+        <div class="p-name">${p.name} <span class="badge">${p.tag}</span></div>
+        <div class="p-reason">${p.deadline} · ${p.desc}</div>
+      </div>
+      <div class="p-right">
+        <div class="p-price" style="font-size:14px">${p.cost}</div>
+      </div>
+    </div>
+  `).join("");
+}
+renderPacks();
+
+document.getElementById("pack-chips").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-pfilter]");
+  if (!btn) return;
+  packFilter = btn.dataset.pfilter;
+  document.querySelectorAll("#pack-chips .chip").forEach(c => c.classList.toggle("on", c === btn));
+  renderPacks();
+});
 
 document.getElementById("go-cmp-btn").addEventListener("click", () => {
   cmpASel.value = pickedId;
