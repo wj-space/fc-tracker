@@ -639,7 +639,20 @@
   .kpi-lbl { font-size: 11px; color: var(--quiet); font-weight: 600; margin-bottom: 4px; }
   .kpi-val { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
   .kpi-sub { font-size: 11px; color: var(--faint); margin-top: 2px; }
-  .spark { width: 52px; height: 22px; flex-shrink: 0; }
+  .spark-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
+  .spark { width: 52px; height: 22px; display: block; }
+  .spark-cap { font-size: 9px; color: var(--faint); font-weight: 600; white-space: nowrap; }
+  .sup-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+  }
+  .sup-easy { background: rgb(22 163 74 / .14); color: var(--green); }
+  .sup-mid { background: rgb(245 158 11 / .15); color: #D97706; }
+  .sup-hard { background: rgb(229 57 53 / .14); color: var(--red); }
   .stat-bar-track {
     height: 5px;
     border-radius: 999px;
@@ -759,8 +772,12 @@
 
       <div class="chips" id="filter-chips">
         <button class="chip on" type="button" data-filter="all">제일 많이 남는 순</button>
+        <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익)</button>
         <button class="chip" type="button" data-filter="afford">내 돈(100억)으로 가능</button>
         <button class="chip" type="button" data-filter="surge">오늘 많이 오른 순</button>
+      </div>
+      <div style="font-size:11px; color:var(--quiet); margin:-2px 0 10px;">
+        📈 오른쪽 작은 그래프: <b>어제→오늘 가격 흐름</b>과 <b style="color:var(--green)">초록 점(예상 오름 방향)</b>
       </div>
 
       <div class="p-list" id="player-list"></div>
@@ -882,70 +899,70 @@ const UPDATED_LABEL = "12.20 업데이트 · 월수금 15:20";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 89.9, targetPrice: 155.0, chg: -47.7, reason: "오늘 47% 크게 떨어짐 · 다시 오르면 이득!",
+    price: 89.9, targetPrice: 155.0, chg: -47.7, supply: "mid", reason: "오늘 47% 크게 떨어짐 · 다시 오르면 이득!",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 101.0, targetPrice: 170.0, chg: -45.7, reason: "오늘 45% 떨어짐 · 싸게 사서 오르기 기다리기",
+    price: 101.0, targetPrice: 170.0, chg: -45.7, supply: "mid", reason: "오늘 45% 떨어짐 · 싸게 사서 오르기 기다리기",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 103.0, targetPrice: 170.0, chg: -42.1, reason: "오늘 42% 떨어짐 · 양발에 개인기 5성",
+    price: 103.0, targetPrice: 170.0, chg: -42.1, supply: "hard", reason: "오늘 42% 떨어짐 · 양발에 개인기 5성",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
     stats: [272, 254, 251, 264, 148, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "두 번째 활력"]
   },
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 79.6, targetPrice: 130.0, chg: 65.8, reason: "오늘 제일 많이 오름 · 고수들도 많이 씀",
+    price: 79.6, targetPrice: 130.0, chg: 65.8, supply: "hard", reason: "오늘 제일 많이 오름 · 고수들도 많이 씀",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [263, 257, 253, 258, 167, 249],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
   },
   {
     id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
-    price: 62.5, targetPrice: 100.0, chg: 0, reason: "인기 많음 · 5진화 115억 정도",
+    price: 62.5, targetPrice: 100.0, chg: 0, supply: "easy", reason: "인기 많음 · 5진화 115억 정도",
     foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
     stats: [259, 252, 257, 260, 240, 244],
     traits: ["화려한 개인기", "중거리 슛 선호", "플레이메이커", "두 번째 활력"]
   },
   {
     id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
-    price: 112.0, targetPrice: 175.0, chg: 0, reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
+    price: 112.0, targetPrice: 175.0, chg: 0, supply: "mid", reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
     stats: [259, 259, 247, 259, 159, 229],
     traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
-    price: 36.7, targetPrice: 58.0, chg: 0, reason: "가격 적당하고 찾는 사람이 계속 있음",
+    price: 36.7, targetPrice: 58.0, chg: 0, supply: "easy", reason: "가격 적당하고 찾는 사람이 계속 있음",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
     stats: [257, 255, 253, 257, 160, 222],
     traits: ["예리한 감아차기", "긴 패스 선호", "플레이메이커", "아웃사이드 슈팅"]
   },
   {
     id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
-    price: 24.7, targetPrice: 39.0, chg: 0, reason: "20억대라 부담 적음 · 5진화 50억대",
+    price: 24.7, targetPrice: 39.0, chg: 0, supply: "easy", reason: "20억대라 부담 적음 · 5진화 50억대",
     foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
     stats: [265, 260, 260, 263, 167, 217],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "긴 패스 선호"]
   },
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
-    price: 26.9, targetPrice: 42.0, chg: 0, reason: "별점 8.8점 · 가성비 공격수",
+    price: 26.9, targetPrice: 42.0, chg: 0, supply: "easy", reason: "별점 8.8점 · 가성비 공격수",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
     stats: [258, 260, 229, 251, 149, 245],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
   },
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
-    price: 10.7, targetPrice: 17.0, chg: 0, reason: "10억대라 여러 장 사서 굴리기 좋음",
+    price: 10.7, targetPrice: 17.0, chg: 0, supply: "easy", reason: "10억대라 여러 장 사서 굴리기 좋음",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
     stats: [255, 252, 263, 252, 235, 247],
     traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
@@ -1024,7 +1041,9 @@ function renderPlayers() {
     const net = p.targetPrice * 0.7;
     const profit = net - p.price;
     const roi = (profit / p.price) * 100;
-    return { ...p, profit, roi };
+    const supW = p.supply === "easy" ? 1.0 : p.supply === "mid" ? 0.72 : 0.45;
+    const effScore = roi * supW;
+    return { ...p, profit, roi, effScore };
   });
 
   let list = enriched.filter(p => {
@@ -1034,6 +1053,8 @@ function renderPlayers() {
 
   if (filter === "surge") {
     list.sort((a, b) => b.chg - a.chg || b.roi - a.roi);
+  } else if (filter === "eff") {
+    list.sort((a, b) => b.effScore - a.effScore);
   } else {
     list.sort((a, b) => b.roi - a.roi);
   }
@@ -1044,17 +1065,22 @@ function renderPlayers() {
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
     const sign = p.profit >= 0 ? "+" : "";
+    const supBadge = p.supply === "easy"
+      ? `<span class="sup-pill sup-easy">매물 많음</span>`
+      : p.supply === "mid"
+        ? `<span class="sup-pill sup-mid">매물 보통</span>`
+        : `<span class="sup-pill sup-hard">구하기 어려움</span>`;
     const sparkSvg = p.chg < 0
-      ? `<svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 16,6 28,17 40,14 50,8"/><circle cx="50" cy="8" r="2.2" fill="#16A34A"/></svg>`
+      ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 16,6 28,17 40,14 50,8"/><circle cx="50" cy="8" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">급락→반등</span></div>`
       : p.chg > 0
-        ? `<svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg>`
-        : `<svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,13 18,12 32,10 50,7"/><circle cx="50" cy="7" r="2.2" fill="#60A5FA"/></svg>`;
+        ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">상승중</span></div>`
+        : `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,13 18,12 32,10 50,7"/><circle cx="50" cy="7" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">완만 상승</span></div>`;
     return `
       <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}">
         <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}위</span>
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
-          <div class="p-name">${p.name} <span class="badge">지금 ${p.price}억 → 팔 때 ${p.targetPrice}억</span></div>
+          <div class="p-name">${p.name} <span class="badge">지금 ${p.price}억 → 팔 때 ${p.targetPrice}억</span>${supBadge}</div>
           <div class="p-reason">${p.meta} · ${chgStr} · ${p.reason}</div>
         </div>
         ${sparkSvg}
