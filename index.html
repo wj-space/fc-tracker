@@ -1569,6 +1569,109 @@
   .buy-msg.on { display: block; }
   .buy-msg.ok { color: var(--green); }
   .buy-msg.err { color: var(--red); }
+  /* === ↕️ 카드 접기·펼치기 === */
+  .collapse-body[hidden] { display: none !important; }
+  .collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .collapse-btn:hover { filter: brightness(0.97); }
+  .collapse-btn:active { transform: scale(.97); }
+  .collapse-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .collapse-btn:hover { filter: brightness(1.14); }
+  }
+  :root[data-theme="dark"] .collapse-btn:hover { filter: brightness(1.14); }
+  .head-right,
+  .sec-head-right,
+  .timer-head-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sec-head-right { flex: 1 1 120px; gap: 4px 8px; }
+  .card .sec-head { align-items: center; flex-wrap: wrap; }
+  .card.is-collapsed > .sec-head { margin-bottom: 0; }
+  .hero-head .collapse-btn {
+    background: rgb(255 255 255 / .16);
+    color: #FFFFFF;
+  }
+  .hero-head .collapse-btn:hover { background: rgb(255 255 255 / .26); filter: none; }
+  .hero .collapse-body { min-width: 0; }
+
+  /* 📊 오늘 시장 요약 */
+  .kpi-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .04);
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .kpi-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .kpi-head-title { font-size: 14px; font-weight: 800; min-width: 0; }
+  .kpi-section .kpi-strip { margin-bottom: 0; }
+  .kpi-section .kpi-card { background: var(--fill); box-shadow: none; }
+  @media (max-width: 440px) {
+    .kpi-section { padding: 13px 13px; }
+    .kpi-section .kpi-strip { gap: 6px; }
+  }
+
+  /* ⏰ 접었을 때도 핵심 요약 유지 */
+  .timer-mini {
+    display: none;
+    align-items: center;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    line-height: 1.4;
+    min-width: 0;
+  }
+  .timer-mini .timer-mini-cd {
+    font-variant-numeric: tabular-nums;
+    color: var(--blue);
+    font-weight: 800;
+  }
+  .timer-mini .timer-mini-cd.soon { color: var(--red); }
+  .timer-card.is-collapsed .timer-mini { display: flex; }
+  .timer-card .collapse-body,
+  .holdings-card .collapse-body,
+  .news-card .collapse-body {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .holdings-head,
+  .news-head { flex-wrap: wrap; }
+  .holdings-head > :first-child,
+  .news-head > :first-child { min-width: 0; }
 </style>
 </head>
 <body>
@@ -1588,7 +1691,7 @@
 
   <div class="pc-grid">
   <div class="pc-left">
-  <section class="hero">
+  <section class="hero" data-collapse-card="hero">
     <div class="hero-head">
       <img class="hero-face" id="goal-face" src="faces/22902351.webp" alt="">
       <div style="flex:1; min-width:0;">
@@ -1598,8 +1701,10 @@
         </div>
         <div class="hero-title" id="goal-name-view">디에고 밀리토 (146 ST · 5진화)</div>
       </div>
+      <button class="collapse-btn" type="button" data-collapse-btn="hero" aria-expanded="true" aria-controls="collapse-hero">접기 ▴</button>
     </div>
 
+    <div class="collapse-body" id="collapse-hero" data-collapse-body>
     <div class="hero-fig"><span id="cur-budget-view">100.0</span><span class="hero-unit">/ <span id="goal-mp-view">301</span>억 MP</span></div>
     <div class="bar-track"><div class="bar-fill" id="goal-bar" style="width:33.2%"></div></div>
     <div class="hero-top" style="margin:0; color:rgb(255 255 255 / .82);">
@@ -1621,41 +1726,59 @@
       </div>
       <div class="goal-msg" id="goal-msg" role="alert" aria-live="polite"></div>
     </div>
+    </div>
   </section>
 
-  <div class="kpi-strip">
-    <div class="kpi-card kpi-click" id="kpi-best" data-kpi-action="best" role="button" tabindex="0" aria-label="최고 기대 수익률 선수 상세 보기">
-      <div class="kpi-lbl kpi-lbl-row"><span>최고 기대 수익률</span><span class="kpi-go">눌러서 보기 ›</span></div>
-      <div class="kpi-val pos" id="kpi-top-roi">+12.0%</div>
-      <div class="kpi-sub" id="kpi-top-name">박지성 · +7.5억 MP</div>
+  <section class="kpi-section" data-collapse-card="kpi" aria-label="오늘 시장 요약">
+    <div class="kpi-head">
+      <div class="kpi-head-title">📊 오늘 시장 요약</div>
+      <button class="collapse-btn" type="button" data-collapse-btn="kpi" aria-expanded="true" aria-controls="collapse-kpi">접기 ▴</button>
     </div>
-    <div class="kpi-card kpi-click" id="kpi-dip" data-kpi-action="dip" role="button" tabindex="0" aria-label="급락 저점 찬스 선수 목록 보기">
-      <div class="kpi-lbl kpi-lbl-row"><span>급락 저점 찬스</span><span class="kpi-go">눌러서 보기 ›</span></div>
-      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">12명</div>
-      <div class="kpi-sub">20% 이상 하락</div>
+    <div class="collapse-body" id="collapse-kpi" data-collapse-body>
+    <div class="kpi-strip">
+      <div class="kpi-card kpi-click" id="kpi-best" data-kpi-action="best" role="button" tabindex="0" aria-label="최고 기대 수익률 선수 상세 보기">
+        <div class="kpi-lbl kpi-lbl-row"><span>최고 기대 수익률</span><span class="kpi-go">눌러서 보기 ›</span></div>
+        <div class="kpi-val pos" id="kpi-top-roi">+12.0%</div>
+        <div class="kpi-sub" id="kpi-top-name">박지성 · +7.5억 MP</div>
+      </div>
+      <div class="kpi-card kpi-click" id="kpi-dip" data-kpi-action="dip" role="button" tabindex="0" aria-label="급락 저점 찬스 선수 목록 보기">
+        <div class="kpi-lbl kpi-lbl-row"><span>급락 저점 찬스</span><span class="kpi-go">눌러서 보기 ›</span></div>
+        <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">12명</div>
+        <div class="kpi-sub">20% 이상 하락</div>
+      </div>
+      <div class="kpi-card kpi-click" id="kpi-count" data-kpi-action="all" role="button" tabindex="0" aria-label="분석 선수 전체 목록 보기">
+        <div class="kpi-lbl kpi-lbl-row"><span>분석 선수</span><span class="kpi-go">눌러서 보기 ›</span></div>
+        <div class="kpi-val" id="kpi-player-cnt">21명</div>
+        <div class="kpi-sub">피모북 0진화 시세 기준</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">자동 업데이트</div>
+        <div class="kpi-val">2시간마다 · 목요일</div>
+        <div class="kpi-sub">피모북 시세 · 넥슨 공지 기준</div>
+      </div>
     </div>
-    <div class="kpi-card kpi-click" id="kpi-count" data-kpi-action="all" role="button" tabindex="0" aria-label="분석 선수 전체 목록 보기">
-      <div class="kpi-lbl kpi-lbl-row"><span>분석 선수</span><span class="kpi-go">눌러서 보기 ›</span></div>
-      <div class="kpi-val" id="kpi-player-cnt">21명</div>
-      <div class="kpi-sub">피모북 0진화 시세 기준</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-lbl">자동 업데이트</div>
-      <div class="kpi-val">2시간마다 · 목요일</div>
-      <div class="kpi-sub">피모북 시세 · 넥슨 공지 기준</div>
-    </div>
-  </div>
+  </section>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">💼 내 보유 선수 &amp; 매도 타이밍 알림 연동 추가 — 상세 창에서 산 선수를 담고, 좌측 카드에서 수수료 30% 제외 순수익·매도 타이밍 배지·피클 알림 문구 복사까지</div>
-    <div class="notice-date" id="notice-date">12.20 23:00</div>
+    <div class="notice-txt" id="notice-txt">↕️ 모든 창 접기·펼치기 버튼 추가 — 각 카드 헤더 우측에서 접기/펼치기, 접은 상태는 새로고침해도 유지</div>
+    <div class="notice-date" id="notice-date">12.20 23:12</div>
   </div>
 
-  <section class="timer-card" aria-label="실시간 선수 갱신 타이머">
+  <section class="timer-card" aria-label="실시간 선수 갱신 타이머" data-collapse-card="timer">
     <div class="timer-top">
       <div class="timer-title">⏰ 실시간 선수 갱신 타이머</div>
-      <div class="timer-kst" id="timer-kst">KST --:--:--</div>
+      <div class="timer-head-right">
+        <div class="timer-kst" id="timer-kst">KST --:--:--</div>
+        <button class="collapse-btn" type="button" data-collapse-btn="timer" aria-expanded="true" aria-controls="collapse-timer">접기 ▴</button>
+      </div>
     </div>
+    <div class="timer-mini" id="timer-mini">
+      <span>⏳ <span class="timer-mini-cd" id="timer-mini-cd">--:--:--</span></span>
+      <span id="timer-mini-cls">--</span>
+      <span id="timer-mini-at">--:--:-- 갱신</span>
+    </div>
+    <div class="collapse-body" id="collapse-timer" data-collapse-body>
     <select class="timer-sel" id="timer-cls" aria-label="갱신 클래스 선택"></select>
     <div class="timer-box">
       <div>
@@ -1676,24 +1799,35 @@
       </div>
       <button class="lead-btn" id="timer-sound" type="button">🔕 소리 끔</button>
     </div>
+    </div>
   </section>
 
-  <section class="holdings-card" id="holdings-card" aria-label="내 보유 선수">
+  <section class="holdings-card" id="holdings-card" aria-label="내 보유 선수" data-collapse-card="holdings">
     <div class="holdings-head">
       <div class="holdings-title">💼 내 보유 선수</div>
-      <span class="holdings-count" id="holdings-count">0명</span>
+      <div class="head-right">
+        <span class="holdings-count" id="holdings-count">0명</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="holdings" aria-expanded="true" aria-controls="collapse-holdings">접기 ▴</button>
+      </div>
     </div>
-    <div class="holdings-list" id="holdings-list"></div>
-    <div class="holdings-toast" id="holdings-toast" role="status" aria-live="polite" hidden></div>
+    <div class="collapse-body" id="collapse-holdings" data-collapse-body>
+      <div class="holdings-list" id="holdings-list"></div>
+      <div class="holdings-toast" id="holdings-toast" role="status" aria-live="polite" hidden></div>
+    </div>
   </section>
 
-  <section class="news-card" id="news-card" aria-label="유튜버·커뮤니티 새 소식">
+  <section class="news-card" id="news-card" aria-label="유튜버·커뮤니티 새 소식" data-collapse-card="news">
     <div class="news-head">
       <div class="news-title">📢 유튜버·커뮤니티 새 소식</div>
-      <span class="news-count" id="news-count">0건</span>
+      <div class="head-right">
+        <span class="news-count" id="news-count">0건</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="news" aria-expanded="true" aria-controls="collapse-news">접기 ▴</button>
+      </div>
     </div>
-    <div class="news-list" id="news-list"></div>
-    <button class="news-more" id="news-more" type="button" hidden></button>
+    <div class="collapse-body" id="collapse-news" data-collapse-body>
+      <div class="news-list" id="news-list"></div>
+      <button class="news-more" id="news-more" type="button" hidden></button>
+    </div>
   </section>
   </div>
 
@@ -1707,11 +1841,15 @@
   </nav>
 
   <div class="view on" id="view-rec">
-    <section class="card">
+    <section class="card" id="rec-card" data-collapse-card="rec">
       <div class="sec-head">
         <h2 class="sec-title" id="list-title">기대 수익 TOP 10</h2>
-        <span class="sec-sub" id="updated-at">12.20 21:45 확인 · 2시간마다 자동</span>
+        <div class="sec-head-right">
+          <span class="sec-sub" id="updated-at">12.20 21:45 확인 · 2시간마다 자동</span>
+          <button class="collapse-btn" type="button" data-collapse-btn="rec" aria-expanded="true" aria-controls="collapse-rec">접기 ▴</button>
+        </div>
       </div>
+      <div class="collapse-body" id="collapse-rec" data-collapse-body>
       <div class="list-sub" id="list-sub">피모북 21명 분석 중 · 지금 돈 버는 TOP 10</div>
 
       <div class="chips" id="filter-chips">
@@ -1729,16 +1867,20 @@
       </div>
 
       <div class="p-list" id="player-list"></div>
+      </div>
     </section>
   </div>
 
   <div class="view" id="view-calc">
-    <section class="card" id="calc-card">
+    <section class="card" id="calc-card" data-collapse-card="calc">
       <div class="sec-head">
         <h2 class="sec-title">얼마 남을까? (기본 수수료 30%)</h2>
-        <span class="sec-sub" id="calc-target">박지성 기준</span>
+        <div class="sec-head-right">
+          <span class="sec-sub" id="calc-target">박지성 기준</span>
+          <button class="collapse-btn" type="button" data-collapse-btn="calc" aria-expanded="true" aria-controls="collapse-calc">접기 ▴</button>
+        </div>
       </div>
-
+      <div class="collapse-body" id="collapse-calc" data-collapse-body>
       <div class="calc-grid">
         <div class="field-wrap">
           <label for="buy-mp">사는 가격 (억 MP)</label>
@@ -1765,29 +1907,39 @@
         </div>
       </div>
       <div class="calc-note">※ 기본 수수료 30% 기준이며 멤버십 페이백·쿠폰은 반영하지 않았어요.</div>
+      </div>
     </section>
   </div>
 
   <div class="view" id="view-cmp">
-    <section class="card" id="compare-card">
+    <section class="card" id="compare-card" data-collapse-card="cmp">
       <div class="sec-head">
         <h2 class="sec-title">선수 1:1 비교</h2>
-        <span class="sec-sub">초록색 = 더 유리한 값 (스탯 높음 · 가격 낮음)</span>
+        <div class="sec-head-right">
+          <span class="sec-sub">초록색 = 더 유리한 값 (스탯 높음 · 가격 낮음)</span>
+          <button class="collapse-btn" type="button" data-collapse-btn="cmp" aria-expanded="true" aria-controls="collapse-cmp">접기 ▴</button>
+        </div>
       </div>
+      <div class="collapse-body" id="collapse-cmp" data-collapse-body>
       <div class="calc-grid">
         <select class="field" id="cmp-a" aria-label="비교 선수 A"></select>
         <select class="field" id="cmp-b" aria-label="비교 선수 B"></select>
       </div>
       <div id="cmp-body"></div>
+      </div>
     </section>
   </div>
 
   <div class="view" id="view-score">
-    <section class="card">
+    <section class="card" id="score-card" data-collapse-card="score">
       <div class="sec-head">
         <h2 class="sec-title">예측 성적표</h2>
-        <span class="sec-sub">매일 자동 채점</span>
+        <div class="sec-head-right">
+          <span class="sec-sub">매일 자동 채점</span>
+          <button class="collapse-btn" type="button" data-collapse-btn="score" aria-expanded="true" aria-controls="collapse-score">접기 ▴</button>
+        </div>
       </div>
+      <div class="collapse-body" id="collapse-score" data-collapse-body>
       <div class="acc-box" id="score-summary" role="status" aria-live="polite">
         <div class="acc-lbl">지금까지 적중률</div>
         <div class="acc-rate" id="acc-rate">100%</div>
@@ -1795,15 +1947,20 @@
         <div class="acc-sub" id="acc-next">채점 기준: 예측가보다 <b>+5% 이상</b> 오르면 적중 · 매일 <b>15:20</b> 자동 채점</div>
       </div>
       <div class="p-list" id="score-list"></div>
+      </div>
     </section>
   </div>
 
   <div class="view" id="view-packs">
-    <section class="card">
+    <section class="card" id="packs-card" data-collapse-card="packs">
       <div class="sec-head">
         <h2 class="sec-title">뭘 까야 잘 나올까? 팩 추천</h2>
-        <span class="sec-sub" id="packs-updated">12.20 기준 · 목요일 점검 직후 업데이트</span>
+        <div class="sec-head-right">
+          <span class="sec-sub" id="packs-updated">12.20 기준 · 목요일 점검 직후 업데이트</span>
+          <button class="collapse-btn" type="button" data-collapse-btn="packs" aria-expanded="true" aria-controls="collapse-packs">접기 ▴</button>
+        </div>
       </div>
+      <div class="collapse-body" id="collapse-packs" data-collapse-body>
       <div class="chips" id="pack-chips">
         <button class="chip on" type="button" data-pfilter="all">전체 팩</button>
         <button class="chip" type="button" data-pfilter="free">공짜·이벤트</button>
@@ -1817,6 +1974,7 @@
         </a>
       </div>
       <div class="calc-note">※ FV는 현금으로 충전하는 유료 재화예요. 결제 전에 보호자와 꼭 상의하고, 무리한 결제는 피해 주세요.</div>
+      </div>
     </section>
   </div>
 
@@ -3449,14 +3607,22 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.20 23:00",
-  text: "💼 내 보유 선수 & 매도 타이밍 알림 연동 추가 — 상세 창에서 산 선수를 담고, 좌측 카드에서 수수료 30% 제외 순수익·매도 타이밍 배지·피클 알림 문구 복사까지"
+  date: "12.20 23:12",
+  text: "↕️ 모든 창 접기·펼치기 버튼 추가 — 각 카드 헤더 우측에서 접기/펼치기, 접은 상태는 새로고침해도 유지"
 };
 // NOTICES_DATA_END
 
 // NEWS_FEED_START
 // 최신순 유지 · 최대 12건
 const NEWS_FEED = [
+  {
+    time: "12.20 23:12",
+    source: "사이트",
+    badge: "업데이트",
+    headline: "↕️ 모든 창 접기·펼치기 버튼 추가",
+    summary: "좌측 목표·오늘 시장 요약·실시간 타이머·내 보유 선수·새 소식 카드와 우측 메인 창 헤더에 접기/펼치기 버튼 추가 · 접은 상태는 새로고침해도 유지(기본 모두 펼침) · 타이머는 접어도 다음 갱신까지가 헤더에 표시",
+    url: ""
+  },
   {
     time: "12.20 23:00",
     source: "사이트",
@@ -3855,10 +4021,20 @@ function tickTimer() {
   const ss = diffSec % 60;
   const cdEl = document.getElementById("timer-cd");
   cdEl.textContent = `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
-  cdEl.classList.toggle("soon", diffSec <= timerLead * 60);
+  const soon = diffSec <= timerLead * 60;
+  cdEl.classList.toggle("soon", soon);
+  const miniCdEl = document.getElementById("timer-mini-cd");
+  if (miniCdEl) {
+    miniCdEl.textContent = `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
+    miniCdEl.classList.toggle("soon", soon);
+  }
+  const miniClsEl = document.getElementById("timer-mini-cls");
+  if (miniClsEl) miniClsEl.textContent = timerShortName(c);
 
   const nd = new Date(nextMs + 9 * 3600 * 1000);
   document.getElementById("timer-at").textContent = `${pad2(nd.getUTCHours())}:${pad2(nd.getUTCMinutes())}:${pad2(nd.getUTCSeconds())} 갱신`;
+  const miniAtEl = document.getElementById("timer-mini-at");
+  if (miniAtEl) miniAtEl.textContent = `${pad2(nd.getUTCHours())}:${pad2(nd.getUTCMinutes())} 갱신`;
   document.getElementById("timer-rule").textContent = ruleText(c);
 
   if (timerSound && diffSec <= timerLead * 60 && diffSec > Math.max(0, timerLead * 60 - 30)) {
@@ -3870,6 +4046,55 @@ function tickTimer() {
   }
   updateModalRefresh(now);
 }
+
+// === ↕️ 카드 접기·펼치기 ===
+// 접힌 카드 id만 true로 저장 (기본값: 모두 펼침)
+const COLLAPSED_CARDS_KEY = "fc_collapsed_cards_v1";
+function loadCollapsedCards() {
+  try {
+    const raw = localStorage.getItem(COLLAPSED_CARDS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out = {};
+    Object.keys(parsed).forEach(k => { if (parsed[k] === true) out[k] = true; });
+    return out;
+  } catch (e) {
+    return {};
+  }
+}
+let collapsedCards = loadCollapsedCards();
+function saveCollapsedCards() {
+  try { localStorage.setItem(COLLAPSED_CARDS_KEY, JSON.stringify(collapsedCards)); } catch (e) {}
+}
+function applyCardCollapse(id, collapsed) {
+  const btn = document.querySelector(`.collapse-btn[data-collapse-btn="${id}"]`);
+  if (!btn) return;
+  const card = btn.closest("[data-collapse-card]");
+  const body = document.getElementById(btn.getAttribute("aria-controls") || "") ||
+    (card && card.querySelector("[data-collapse-body]"));
+  if (!body) return;
+  body.hidden = collapsed;
+  if (card) card.classList.toggle("is-collapsed", collapsed);
+  btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  btn.textContent = collapsed ? "펼치기 ▾" : "접기 ▴";
+}
+function initCardCollapses() {
+  document.querySelectorAll(".collapse-btn[data-collapse-btn]").forEach(btn => {
+    const id = btn.dataset.collapseBtn;
+    if (!id) return;
+    applyCardCollapse(id, collapsedCards[id] === true);
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const next = !(collapsedCards[id] === true);
+      if (next) collapsedCards[id] = true; else delete collapsedCards[id];
+      saveCollapsedCards();
+      applyCardCollapse(id, next);
+    });
+  });
+}
+initCardCollapses();
+
 renderDetail();
 tickTimer();
 setInterval(tickTimer, 1000);
