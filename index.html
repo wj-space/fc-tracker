@@ -1598,7 +1598,6 @@
   }
   :root[data-theme="dark"] .collapse-btn:hover { filter: brightness(1.14); }
   .head-right,
-  .sec-head-right,
   .timer-head-right {
     display: flex;
     align-items: center;
@@ -1607,9 +1606,19 @@
     flex-wrap: wrap;
     min-width: 0;
   }
-  .sec-head-right { flex: 1 1 120px; gap: 4px 8px; }
   .card .sec-head { align-items: center; flex-wrap: wrap; }
+  .card .sec-head .sec-sub { margin-left: auto; min-width: 0; }
   .card.is-collapsed > .sec-head { margin-bottom: 0; }
+  @media (max-width: 560px) {
+    .card .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 8px;
+    }
+    .card .sec-head .sec-title { grid-column: 1; grid-row: 1; }
+    .card .sec-head .sec-sub { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
+    .card .sec-head .collapse-btn { grid-column: 2; grid-row: 1; }
+  }
   .hero-head .collapse-btn {
     background: rgb(255 255 255 / .16);
     color: #FFFFFF;
@@ -1640,6 +1649,8 @@
   @media (max-width: 440px) {
     .kpi-section { padding: 13px 13px; }
     .kpi-section .kpi-strip { gap: 6px; }
+    .timer-card { padding: 13px 13px; }
+    .timer-top { gap: 4px 6px; }
   }
 
   /* ⏰ 접었을 때도 핵심 요약 유지 */
@@ -1844,10 +1855,8 @@
     <section class="card" id="rec-card" data-collapse-card="rec">
       <div class="sec-head">
         <h2 class="sec-title" id="list-title">기대 수익 TOP 10</h2>
-        <div class="sec-head-right">
-          <span class="sec-sub" id="updated-at">12.20 21:45 확인 · 2시간마다 자동</span>
-          <button class="collapse-btn" type="button" data-collapse-btn="rec" aria-expanded="true" aria-controls="collapse-rec">접기 ▴</button>
-        </div>
+        <span class="sec-sub" id="updated-at">12.20 21:45 확인 · 2시간마다 자동</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="rec" aria-expanded="true" aria-controls="collapse-rec">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-rec" data-collapse-body>
       <div class="list-sub" id="list-sub">피모북 21명 분석 중 · 지금 돈 버는 TOP 10</div>
@@ -1875,10 +1884,8 @@
     <section class="card" id="calc-card" data-collapse-card="calc">
       <div class="sec-head">
         <h2 class="sec-title">얼마 남을까? (기본 수수료 30%)</h2>
-        <div class="sec-head-right">
-          <span class="sec-sub" id="calc-target">박지성 기준</span>
-          <button class="collapse-btn" type="button" data-collapse-btn="calc" aria-expanded="true" aria-controls="collapse-calc">접기 ▴</button>
-        </div>
+        <span class="sec-sub" id="calc-target">박지성 기준</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="calc" aria-expanded="true" aria-controls="collapse-calc">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-calc" data-collapse-body>
       <div class="calc-grid">
@@ -1915,10 +1922,8 @@
     <section class="card" id="compare-card" data-collapse-card="cmp">
       <div class="sec-head">
         <h2 class="sec-title">선수 1:1 비교</h2>
-        <div class="sec-head-right">
-          <span class="sec-sub">초록색 = 더 유리한 값 (스탯 높음 · 가격 낮음)</span>
-          <button class="collapse-btn" type="button" data-collapse-btn="cmp" aria-expanded="true" aria-controls="collapse-cmp">접기 ▴</button>
-        </div>
+        <span class="sec-sub">초록색 = 더 유리한 값 (스탯 높음 · 가격 낮음)</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="cmp" aria-expanded="true" aria-controls="collapse-cmp">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-cmp" data-collapse-body>
       <div class="calc-grid">
@@ -1934,10 +1939,8 @@
     <section class="card" id="score-card" data-collapse-card="score">
       <div class="sec-head">
         <h2 class="sec-title">예측 성적표</h2>
-        <div class="sec-head-right">
-          <span class="sec-sub">매일 자동 채점</span>
-          <button class="collapse-btn" type="button" data-collapse-btn="score" aria-expanded="true" aria-controls="collapse-score">접기 ▴</button>
-        </div>
+        <span class="sec-sub">매일 자동 채점</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="score" aria-expanded="true" aria-controls="collapse-score">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-score" data-collapse-body>
       <div class="acc-box" id="score-summary" role="status" aria-live="polite">
@@ -1955,10 +1958,8 @@
     <section class="card" id="packs-card" data-collapse-card="packs">
       <div class="sec-head">
         <h2 class="sec-title">뭘 까야 잘 나올까? 팩 추천</h2>
-        <div class="sec-head-right">
-          <span class="sec-sub" id="packs-updated">12.20 기준 · 목요일 점검 직후 업데이트</span>
-          <button class="collapse-btn" type="button" data-collapse-btn="packs" aria-expanded="true" aria-controls="collapse-packs">접기 ▴</button>
-        </div>
+        <span class="sec-sub" id="packs-updated">12.20 기준 · 목요일 점검 직후 업데이트</span>
+        <button class="collapse-btn" type="button" data-collapse-btn="packs" aria-expanded="true" aria-controls="collapse-packs">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-packs" data-collapse-body>
       <div class="chips" id="pack-chips">
