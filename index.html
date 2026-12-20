@@ -1029,7 +1029,7 @@
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">분석 선수</div>
-      <div class="kpi-val" id="kpi-player-cnt">20명</div>
+      <div class="kpi-val" id="kpi-player-cnt">21명</div>
       <div class="kpi-sub">피모북 0진화 시세 기준</div>
     </div>
     <div class="kpi-card">
@@ -1087,11 +1087,11 @@
         <h2 class="sec-title" id="list-title">기대 수익 TOP 10</h2>
         <span class="sec-sub" id="updated-at">12.20 19:00 · 2시간마다 자동</span>
       </div>
-      <div class="list-sub" id="list-sub">피모북 20명 분석 중 · 지금 돈 버는 TOP 10</div>
+      <div class="list-sub" id="list-sub">피모북 21명 분석 중 · 지금 돈 버는 TOP 10</div>
 
       <div class="chips" id="filter-chips">
         <button class="chip on" type="button" data-filter="all">수익률 높은 순</button>
-        <button class="chip" type="button" data-filter="all20" id="chip-all20">전체 20명</button>
+        <button class="chip" type="button" data-filter="all20" id="chip-all20">전체 21명</button>
         <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익+확률)</button>
         <button class="chip" type="button" data-filter="afford" id="chip-afford">내 자금(100억 MP)으로 가능</button>
         <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
@@ -1404,6 +1404,15 @@ const PLAYERS = [
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "178cm · 67kg",
     stats: [267, 259, 252, 266, 175, 224],
     traits: ["예리한 감아차기", "화려한 개인기"]
+  },
+  {
+    id: "hazard", pid: "22902353", name: "에덴 아자르", meta: "145 LM · SS26 ICON",
+    price: 47.0, lowTarget: 62.0, targetPrice: 74.0, prob: 72, horizon: "보통 4~7일 안팎", chg: 2.0, supply: "mid",
+    reason: "서머 스페셜 26 아이콘 · 양발 5/5 드리블형 LM",
+    probNote: "서머 스페셜 26 ICON 145 아자르예요. 양발 5/5에 개인기 5성 라 크로케타, 속도·민첩 262라 드리블과 마무리가 좋고 패스·특성도 잘 갖춰 수요가 꾸준해요. 오늘 2% 소폭 올라 47억인데 62~74억선까지 천천히 오르는 흐름을 봤어요.",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "175cm · 74kg",
+    stats: [262, 252, 251, 262, 142, 217],
+    traits: ["화려한 개인기", "플레이메이커", "패스 마스터", "화려한 패스"]
   }
 ];
 // PLAYERS_DATA_END
@@ -1430,7 +1439,8 @@ const PLAYER_TIMER_BY_PID = {
   "22902958": "rvs27_icon",  // 이니에스타 · RVS27 ICON
   "22513700": "rvs27_icon",  // 로드리 · RVS27 147
   "22902975": "rvs27_icon",  // 마이클 캐릭 · HERO & UH24 → RVS27 ICON (27 아이콘)
-  "22513507": "bld26_live"   // 우스만 뎀벨레 · Ballon d'Or26 LIVE
+  "22513507": "bld26_live",  // 우스만 뎀벨레 · Ballon d'Or26 LIVE
+  "22902353": "ss26_icon"    // 에덴 아자르 · Summer Special 26 ICON (SS26 ICON, 카드 아트 summerspecial26_icon + 갱신시간표 45분 50초)
 };
 
 document.getElementById("updated-at").textContent = UPDATED_LABEL;
@@ -1520,6 +1530,8 @@ document.getElementById("filter-chips").addEventListener("click", (e) => {
 function renderPlayers() {
   const affordChip = document.getElementById("chip-afford");
   if (affordChip) affordChip.textContent = `내 자금(${budget}억 MP)으로 가능`;
+  const allChip = document.getElementById("chip-all20");
+  if (allChip) allChip.textContent = `전체 ${PLAYERS.length}명`;
 
   const enriched = PLAYERS.map(p => {
     const net = p.targetPrice * 0.7;
@@ -2079,7 +2091,7 @@ themeBtn.addEventListener("click", () => {
 });
 
 const TIMER_CLASSES = [
-  // 20명 분석 선수 클래스
+  // 분석 중인 선수 클래스 (PLAYERS 기준)
   { id: "rvs27_icon", g: "p", name: "RVS27 ICON (뮐러·게히)", parity: 1, m: 56, s: 0 },
   { id: "rvs27_live", g: "p", name: "RVS27 LIVE (무시알라)", parity: 1, m: 48, s: 0 },
   { id: "cmp26_icon", g: "p", name: "Champions 26 ICON (반스·라울)", parity: 1, m: 48, s: 0 },
@@ -2089,12 +2101,12 @@ const TIMER_CLASSES = [
   { id: "gc27_live", g: "p", name: "GC27 LIVE (베론)", parity: 1, m: 43, s: 0 },
   { id: "cl26_icon", g: "p", name: "CL26 아이콘 (크루이프)", parity: 1, m: 31, s: 15 },
   { id: "cl26_live", g: "p", name: "CL26 현역", parity: 1, m: 58, s: 0 },
+  { id: "ss26_icon", g: "p", name: "SS26 ICON (아자르)", parity: 1, m: 45, s: 50 },
 
   // 26~27 시즌 클래스
   { id: "tots26", g: "g2", name: "26TOTS 일반", parity: 1, m: 31, s: 0 },
   { id: "26utots", g: "g2", name: "26UTOTS", parity: 1, m: 33, s: 0 },
-  { id: "ss26_live", g: "g2", name: "Summer Special 26 LIVE", parity: 1, m: 35, s: 0 },
-  { id: "ss26_icon", g: "g2", name: "Summer Special 26 ICON", parity: 1, m: 45, s: 50 },
+  { id: "ss26_live", g: "g2", name: "SS26 LIVE", parity: 1, m: 35, s: 0 },
   { id: "td26_icon", g: "g2", name: "Top Duo 26 ICON", parity: 1, m: 40, s: 0 },
   { id: "td26_live", g: "g2", name: "Top Duo 26 LIVE", parity: 0, m: 35, s: 0 },
   { id: "fca27_live", g: "g2", name: "FCA27 LIVE", parity: 1, m: 42, s: 0 },
@@ -2153,7 +2165,7 @@ const TIMER_CLASSES = [
 ];
 
 const TIMER_GROUPS = [
-  { key: "p", label: "⭐ 분석 중인 20명 클래스" },
+  { key: "p", label: `⭐ 분석 중인 ${PLAYERS.length}명 클래스` },
   { key: "g2", label: "📅 26~27 시즌 클래스" },
   { key: "g3", label: "🗂 24~25 시즌 주요 클래스" }
 ];
