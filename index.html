@@ -891,6 +891,50 @@
   }
   .pred-range { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
   .pred-note { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .refresh-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--key);
+    display: grid;
+    gap: 6px;
+  }
+  .refresh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .refresh-title { font-size: 13px; font-weight: 800; }
+  .refresh-rule { font-size: 13px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+  .refresh-mid {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .refresh-mid b { color: var(--text); font-weight: 800; }
+  .refresh-cd { font-size: 13px; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .refresh-cd b { color: var(--blue); font-size: 18px; font-weight: 900; letter-spacing: -0.01em; }
+  .refresh-pick {
+    justify-self: start;
+    min-height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
   .stat-bar-track {
     height: 5px;
     border-radius: 999px;
@@ -1005,7 +1049,7 @@
       <div class="timer-title">⏰ 실시간 선수 갱신 타이머</div>
       <div class="timer-kst" id="timer-kst">KST --:--:--</div>
     </div>
-    <select class="timer-sel" id="timer-cls"></select>
+    <select class="timer-sel" id="timer-cls" aria-label="갱신 클래스 선택"></select>
     <div class="timer-box">
       <div>
         <div style="font-size:11px; color:var(--quiet); font-weight:600;">다음 갱신까지</div>
@@ -1054,7 +1098,8 @@
       </div>
       <div class="tab-hint">
         💡 표시 가격은 <b>0진화 시세</b> 기준 · 오른쪽은 수수료 30% 반영 시 <b>최대 순수익</b>과 <b>최소~최대 수익률</b>이에요.<br>
-        📈 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시) · ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)
+        📈 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시) · ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)<br>
+        ⏰ 선수 카드를 누르면 그 선수의 <b>시세 갱신시간</b>과 다음 갱신까지 남은 시간도 팝업에 보여줘요.
       </div>
 
       <div class="p-list" id="player-list"></div>
@@ -1167,9 +1212,10 @@
     </div>
   </div>
   <footer class="site-footer">
-    데이터 출처: 시세 피모북(fcbook.info) · 팩 구성·확률 넥슨 FC 모바일 공식 공지<br>
+    데이터 출처: 시세 피모북(fcbook.info) · 팩 구성·확률 넥슨 FC 모바일 공식 공지 · 갱신시간 피모북 갱신시간표 기준<br>
     ※ 예상 가격·수익률·확률은 투자 참고용 추정치이며, 실제 거래 결과를 보장하지 않아요.<br>
-    자동 업데이트: 2시간마다 시세 · 매일 15:20 예측 채점 · 매주 목요일 점검 직후 신규 팩
+    자동 업데이트: 2시간마다 시세 · 매일 15:20 예측 채점 · 매주 목요일 점검 직후 신규 팩<br>
+    ※ 시세 갱신은 클래스 기준 시각이며 실제 게임 반영은 몇 분 차이가 날 수 있어요.
   </footer>
   </div>
   </div>
@@ -1362,6 +1408,31 @@ const PLAYERS = [
 ];
 // PLAYERS_DATA_END
 
+// 선수별 시세 갱신 클래스 (pid → TIMER_CLASSES id)
+// 피모북 선수 페이지의 클래스·카드 프로그램(live/icon)과 피모북 갱신시간표, fcplayer 카드별 갱신시간으로 확인
+const PLAYER_TIMER_BY_PID = {
+  "22902952": "rvs27_icon",  // 게르트 뮐러 · RVS27 ICON
+  "22902956": "rvs27_icon",  // 마리오 켐페스 · RVS27 ICON
+  "22902953": "rvs27_icon",  // 울리 회네스 · HERO & UH24 → RVS27 ICON (27 아이콘)
+  "22902466": "cmp26_icon",  // 존 반스 · Champions 26 ICON
+  "22902905": "ub27_live",   // 박지성 · HERO & UH24 → UB27 (언브레이커블 27)
+  "22902463": "cmp26_icon",  // 라울 · Champions 26 ICON
+  "22901501": "cl26_icon",   // 요한 크루이프 · CL26 아이콘
+  "22902455": "cmp26_icon",  // 카카 · Champions 26 ICON
+  "22902465": "cmp26_icon",  // 이언 러시 · Champions 26 ICON
+  "22902716": "gc27_live",   // 베론 · GC27
+  "22513705": "rvs27_icon",  // 마크 게히 · RVS27 147
+  "22902969": "rvs27_icon",  // 잔루카 비알리 · HERO & UH24 → RVS27 ICON (27 아이콘)
+  "22902965": "rvs27_icon",  // 파블로 아이마르 · HERO & UH24 → RVS27 ICON (27 아이콘)
+  "22902976": "rvs27_icon",  // 둥가 · RVS27 ICON
+  "22902804": "bld26_live",  // 파팽 · HERO & UH24 → Ballon d'Or 27 (BLD26 LIVE)
+  "22902957": "rvs27_icon",  // D. 마라도나 · RVS27 ICON
+  "22902958": "rvs27_icon",  // 이니에스타 · RVS27 ICON
+  "22513700": "rvs27_icon",  // 로드리 · RVS27 147
+  "22902975": "rvs27_icon",  // 마이클 캐릭 · HERO & UH24 → RVS27 ICON (27 아이콘)
+  "22513507": "bld26_live"   // 우스만 뎀벨레 · Ballon d'Or26 LIVE
+};
+
 document.getElementById("updated-at").textContent = UPDATED_LABEL;
 
 let budget = Number(localStorage.getItem("budget_mp") || "100");
@@ -1546,6 +1617,23 @@ function renderDetail() {
         <div class="det-meta">${p.meta} · 현재 ${p.price}억 MP</div>
       </div>
     </div>
+    ${(() => {
+      const tc = timerClassForPlayer(p);
+      if (!tc) return "";
+      return `
+    <div class="refresh-box" id="modal-refresh">
+      <div class="refresh-top">
+        <span class="refresh-title">⏰ 시세 갱신 시간</span>
+        <span class="refresh-rule">${ruleText(tc)}</span>
+      </div>
+      <div class="refresh-mid">
+        <span>클래스 <b>${timerShortName(tc)}</b> 기준</span>
+        <span id="modal-refresh-at"></span>
+      </div>
+      <div class="refresh-cd">다음 갱신까지 <b id="modal-refresh-cd">--:--:--</b></div>
+      <button class="refresh-pick" id="modal-refresh-pick" type="button">⏱ 이 클래스 타이머에서 보기</button>
+    </div>`;
+    })()}
     <div class="pred-box">
       <div class="pred-top">
         <span>📈 오를 확률 (예상)</span>
@@ -1604,6 +1692,7 @@ function openModal() {
   playerModal.classList.add("open");
   document.body.style.overflow = "hidden";
   renderDetail();
+  updateModalRefresh(Date.now());
   document.getElementById("close-modal-btn").focus();
 }
 
@@ -1642,6 +1731,18 @@ document.getElementById("player-list").addEventListener("keydown", (e) => {
 });
 
 document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+document.getElementById("detail-body").addEventListener("click", (e) => {
+  if (!e.target.closest("#modal-refresh-pick")) return;
+  const p = PLAYERS.find(x => x.id === pickedId);
+  const tc = timerClassForPlayer(p);
+  if (!tc) return;
+  timerSel.value = tc.id;
+  localStorage.setItem("fc_timer_cls", tc.id);
+  tickTimer();
+  closeModal();
+  const card = document.querySelector(".timer-card");
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+});
 playerModal.addEventListener("click", (e) => {
   if (e.target.id === "player-modal") closeModal();
 });
@@ -1979,22 +2080,108 @@ themeBtn.addEventListener("click", () => {
 });
 
 const TIMER_CLASSES = [
-  { id: "rvs27_icon", name: "RVS27 ICON (뮐러·켐페스)", parity: 1, m: 56, s: 0 },
-  { id: "rvs27_live", name: "RVS27 LIVE", parity: 1, m: 48, s: 0 },
-  { id: "cmp26_icon", name: "CMP26 ICON (라울·카카·러시)", parity: 1, m: 48, s: 0 },
-  { id: "gc27_live", name: "GC27 LIVE (베론)", parity: 1, m: 43, s: 0 },
-  { id: "cl26_icon", name: "CL26 아이콘 (크루이프)", parity: 1, m: 31, s: 15 },
-  { id: "fca27_icon", name: "FCA27 ICON", parity: 1, m: 49, s: 40 },
-  { id: "bld26_live", name: "BLD26 LIVE", parity: 1, m: 45, s: 0 },
-  { id: "26utots", name: "26UTOTS", parity: 1, m: 33, s: 0 },
-  { id: "ucl26_live", name: "UCL26 현역", parity: 0, m: 14, s: 0 }
+  // 20명 분석 선수 클래스
+  { id: "rvs27_icon", g: "p", name: "RVS27 ICON (뮐러·게히·로드리·마라도나)", parity: 1, m: 56, s: 0 },
+  { id: "rvs27_live", g: "p", name: "RVS27 LIVE (무시알라·바르콜라·에스테방)", parity: 1, m: 48, s: 0 },
+  { id: "cmp26_icon", g: "p", name: "Champions 26 ICON (존 반스·라울·카카·러시)", parity: 1, m: 48, s: 0 },
+  { id: "cmp26_live", g: "p", name: "Champions 26 LIVE", parity: 1, m: 37, s: 0 },
+  { id: "ub27_live", g: "p", name: "UB27 LIVE (박지성)", parity: 1, m: 46, s: 0 },
+  { id: "bld26_live", g: "p", name: "Ballon d'Or26 LIVE (뎀벨레·파팽)", parity: 1, m: 45, s: 0 },
+  { id: "gc27_live", g: "p", name: "GC27 LIVE (베론)", parity: 1, m: 43, s: 0 },
+  { id: "cl26_icon", g: "p", name: "CL26 아이콘 (크루이프)", parity: 1, m: 31, s: 15 },
+  { id: "cl26_live", g: "p", name: "CL26 현역", parity: 1, m: 58, s: 0 },
+
+  // 26~27 시즌 클래스
+  { id: "tots26", g: "g2", name: "26TOTS 일반", parity: 1, m: 31, s: 0 },
+  { id: "26utots", g: "g2", name: "26UTOTS", parity: 1, m: 33, s: 0 },
+  { id: "ss26_live", g: "g2", name: "Summer Special 26 LIVE", parity: 1, m: 35, s: 0 },
+  { id: "ss26_icon", g: "g2", name: "Summer Special 26 ICON", parity: 1, m: 45, s: 50 },
+  { id: "td26_icon", g: "g2", name: "Top Duo 26 ICON", parity: 1, m: 40, s: 0 },
+  { id: "td26_live", g: "g2", name: "Top Duo 26 LIVE", parity: 0, m: 35, s: 0 },
+  { id: "fca27_live", g: "g2", name: "FCA27 LIVE", parity: 1, m: 42, s: 0 },
+  { id: "fca27_icon", g: "g2", name: "FCA27 ICON", parity: 1, m: 49, s: 40 },
+  { id: "kl26_live", g: "g2", name: "KL26 현역", parity: 1, m: 39, s: 0 },
+  { id: "kl26_icon", g: "g2", name: "KL26 아이콘", parity: 1, m: 49, s: 0 },
+  { id: "heroes26", g: "g2", name: "HEROES (26 히어로)", parity: 1, m: 25, s: 40 },
+  { id: "youngwoong", g: "g2", name: "영웅 (한국 히어로)", parity: 1, m: 26, s: 10 },
+  { id: "toty26_nominee", g: "g2", name: "TOTY26 Nominee", parity: 1, m: 51, s: 40 },
+  { id: "toty26_icon", g: "g2", name: "TOTY26 아이콘", parity: 1, m: 28, s: 15 },
+  { id: "utoty26", g: "g2", name: "UTOTY26", parity: 1, m: 52, s: 16 },
+  { id: "ucl26_live", g: "g2", name: "UCL26 현역", parity: 0, m: 14, s: 0 },
+  { id: "tr26", g: "g2", name: "TR26 (범 내려온다)", parity: 1, m: 34, s: 0 },
+  { id: "wg26_base", g: "g2", name: "WG26 BASE", parity: 1, m: 3, s: 0 },
+  { id: "wg26_star", g: "g2", name: "WG26 STAR", parity: 1, m: 23, s: 0 },
+  { id: "wg26_final", g: "g2", name: "WG26 FINAL", parity: 1, m: 35, s: 0 },
+  { id: "mls26_live", g: "g2", name: "MLS26 현역", parity: 1, m: 52, s: 0 },
+  { id: "mls26_icon", g: "g2", name: "MLS26 아이콘/히어로", parity: 1, m: 29, s: 0 },
+  { id: "rh26_live", g: "g2", name: "RH26 현역", parity: 1, m: 52, s: 50 },
+  { id: "rh26_icon", g: "g2", name: "RH26 아이콘", parity: 1, m: 29, s: 0 },
+  { id: "fs26_live", g: "g2", name: "FS26 현역", parity: 1, m: 54, s: 0 },
+  { id: "fs26_icon", g: "g2", name: "FS26 아이콘", parity: 1, m: 54, s: 0 },
+  { id: "fvs26_live", g: "g2", name: "FVS26 현역", parity: 1, m: 40, s: 30 },
+  { id: "fvs26_icon", g: "g2", name: "FVS26 아이콘", parity: 1, m: 23, s: 45 },
+  { id: "cap26_live", g: "g2", name: "CAP26 현역", parity: 1, m: 42, s: 30 },
+  { id: "cap26_icon", g: "g2", name: "CAP26 아이콘", parity: 1, m: 24, s: 10 },
+  { id: "ge26_live", g: "g2", name: "GE26 현역", parity: 1, m: 44, s: 30 },
+  { id: "ge26_icon", g: "g2", name: "GE26 아이콘", parity: 1, m: 24, s: 40 },
+  { id: "epl26_live", g: "g2", name: "EPL26 현역", parity: 1, m: 45, s: 50 },
+  { id: "epl26_icon", g: "g2", name: "EPL26 아이콘", parity: 1, m: 26, s: 20 },
+
+  // 24~25 시즌 주요 클래스
+  { id: "toty24_nominee", g: "g3", name: "TOTY24 Nominee", parity: 1, m: 36, s: 20 },
+  { id: "toty24_hm", g: "g3", name: "TOTY24 HM", parity: 1, m: 37, s: 40 },
+  { id: "toty24_nyi", g: "g3", name: "TOTY24 NYI", parity: 1, m: 24, s: 50 },
+  { id: "utoty24", g: "g3", name: "UTOTY24", parity: 1, m: 37, s: 30 },
+  { id: "hero24", g: "g3", name: "Hero24 (히어로24)", parity: 0, m: 2, s: 0 },
+  { id: "uh24", g: "g3", name: "Unsung Hero24 (언성히어로24)", parity: 1, m: 38, s: 0 },
+  { id: "bld24_live", g: "g3", name: "Ballon d'Or24 현역", parity: 0, m: 51, s: 35 },
+  { id: "bld24_icon", g: "g3", name: "Ballon d'Or24 아이콘 (B24 ICON)", parity: 1, m: 11, s: 15 },
+  { id: "toty25_nominee", g: "g3", name: "TOTY25 Nominee", parity: 0, m: 59, s: 30 },
+  { id: "toty25_hm", g: "g3", name: "TOTY25 HM", parity: 1, m: 0, s: 0 },
+  { id: "toty25_icon", g: "g3", name: "TOTY25 아이콘", parity: 1, m: 13, s: 20 },
+  { id: "utoty25", g: "g3", name: "UTOTY25", parity: 1, m: 1, s: 10 },
+  { id: "tots25_nominee", g: "g3", name: "TOTS25 노미니", parity: 1, m: 15, s: 0 },
+  { id: "tots25_moment", g: "g3", name: "TOTS25 모먼트", parity: 1, m: 18, s: 10 },
+  { id: "tots25_utots", g: "g3", name: "TOTS25 UTOTS", parity: 1, m: 19, s: 0 },
+  { id: "fca26_live", g: "g3", name: "FCA26 현역", parity: 1, m: 35, s: 0 },
+  { id: "fca26_icon", g: "g3", name: "FCA26 아이콘", parity: 1, m: 22, s: 50 },
+  { id: "bld25_live", g: "g3", name: "Ballon d'Or25 현역", parity: 1, m: 38, s: 0 },
+  { id: "bld25_icon", g: "g3", name: "Ballon d'Or25 아이콘", parity: 1, m: 23, s: 15 },
+  { id: "tots24_live", g: "g3", name: "TOTS24 현역", parity: 1, m: 28, s: 0 },
+  { id: "tots24_utots", g: "g3", name: "TOTS24 UTOTS", parity: 1, m: 31, s: 50 },
+  { id: "ucl25_xi", g: "g3", name: "UCL25 BEST XI", parity: 1, m: 13, s: 55 },
+  { id: "ucl25_star", g: "g3", name: "UCL25 STAR", parity: 1, m: 14, s: 5 },
 ];
+
+const TIMER_GROUPS = [
+  { key: "p", label: "⭐ 분석 중인 20명 클래스" },
+  { key: "g2", label: "📅 26~27 시즌 클래스" },
+  { key: "g3", label: "🗂 24~25 시즌 주요 클래스" }
+];
+function ruleText(c) {
+  return `${c.parity === 1 ? "홀수시" : "짝수시"} ${c.m}분${c.s ? " " + c.s + "초" : ""}`;
+}
+function timerShortName(c) {
+  return c.name.replace(/\s*\([^)]*\)\s*$/, "");
+}
+function timerClassForPlayer(p) {
+  if (!p) return null;
+  const tid = PLAYER_TIMER_BY_PID[p.pid];
+  return TIMER_CLASSES.find(c => c.id === tid) || null;
+}
 const timerSel = document.getElementById("timer-cls");
-TIMER_CLASSES.forEach(c => {
-  const o = document.createElement("option");
-  o.value = c.id;
-  o.textContent = c.name;
-  timerSel.appendChild(o);
+TIMER_GROUPS.forEach(grp => {
+  const items = TIMER_CLASSES.filter(c => c.g === grp.key);
+  if (!items.length) return;
+  const og = document.createElement("optgroup");
+  og.label = grp.label;
+  items.forEach(c => {
+    const o = document.createElement("option");
+    o.value = c.id;
+    o.textContent = `${c.name} · ${ruleText(c)}`;
+    og.appendChild(o);
+  });
+  timerSel.appendChild(og);
 });
 const savedCls = localStorage.getItem("fc_timer_cls");
 timerSel.value = TIMER_CLASSES.some(c => c.id === savedCls) ? savedCls : TIMER_CLASSES[0].id;
@@ -2044,21 +2231,41 @@ function playBeep() {
   } catch (e) {}
 }
 
+// FC모바일 시세 갱신은 홀수시(1·7~23시) / 짝수시(0·2·8~22시) — 새벽 3~6시는 거래소 점검 시간이라 제외
+const TIMER_ODD_HOURS = [1, 7, 9, 11, 13, 15, 17, 19, 21, 23];
+const TIMER_EVEN_HOURS = [0, 2, 8, 10, 12, 14, 16, 18, 20, 22];
 function getNextRefreshMs(nowMs, c) {
-  const kstMs = nowMs + 9 * 3600 * 1000;
-  const d = new Date(kstMs);
-  const baseUtc = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 0, 0, 0) - 9 * 3600 * 1000;
-  const h0 = d.getUTCHours();
-  for (let dh = 0; dh <= 4; dh++) {
-    const h = h0 + dh;
-    if ((h % 2) !== c.parity) continue;
-    const cand = baseUtc + h * 3600 * 1000 + c.m * 60 * 1000 + c.s * 1000;
-    if (cand > nowMs) return cand;
+  const kst = new Date(nowMs + 9 * 3600 * 1000);
+  const dayStartUtc = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()) - 9 * 3600 * 1000;
+  const hrs = c.parity === 1 ? TIMER_ODD_HOURS : TIMER_EVEN_HOURS;
+  for (let dayOff = 0; dayOff <= 2; dayOff++) {
+    for (const h of hrs) {
+      const cand = dayStartUtc + dayOff * 86400000 + h * 3600000 + c.m * 60000 + c.s * 1000;
+      if (cand > nowMs) return cand;
+    }
   }
   return nowMs + 7200 * 1000;
 }
 
 function pad2(n) { return String(n).padStart(2, "0"); }
+
+function updateModalRefresh(now) {
+  if (!playerModal.classList.contains("open")) return;
+  const cdEl = document.getElementById("modal-refresh-cd");
+  if (!cdEl) return;
+  const p = PLAYERS.find(x => x.id === pickedId);
+  const tc = timerClassForPlayer(p);
+  if (!tc) return;
+  const nextMs = getNextRefreshMs(now, tc);
+  const diffSec = Math.max(0, Math.floor((nextMs - now) / 1000));
+  const hh = Math.floor(diffSec / 3600);
+  const mm = Math.floor((diffSec % 3600) / 60);
+  const ss = diffSec % 60;
+  cdEl.textContent = `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
+  const nd = new Date(nextMs + 9 * 3600 * 1000);
+  const atEl = document.getElementById("modal-refresh-at");
+  if (atEl) atEl.textContent = `${pad2(nd.getUTCHours())}:${pad2(nd.getUTCMinutes())}:${pad2(nd.getUTCSeconds())} 갱신`;
+}
 
 function tickTimer() {
   const now = Date.now();
@@ -2076,7 +2283,7 @@ function tickTimer() {
 
   const nd = new Date(nextMs + 9 * 3600 * 1000);
   document.getElementById("timer-at").textContent = `${pad2(nd.getUTCHours())}:${pad2(nd.getUTCMinutes())}:${pad2(nd.getUTCSeconds())} 갱신`;
-  document.getElementById("timer-rule").textContent = `${c.parity === 1 ? "홀수시" : "짝수시"} ${c.m}분${c.s ? " " + c.s + "초" : ""}`;
+  document.getElementById("timer-rule").textContent = ruleText(c);
 
   if (timerSound && diffSec <= timerLead * 60 && diffSec > Math.max(0, timerLead * 60 - 30)) {
     const slot = `${c.id}_${nextMs}`;
@@ -2085,6 +2292,7 @@ function tickTimer() {
       playBeep();
     }
   }
+  updateModalRefresh(now);
 }
 tickTimer();
 setInterval(tickTimer, 1000);
