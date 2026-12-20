@@ -653,6 +653,45 @@
   .sup-easy { background: rgb(22 163 74 / .14); color: var(--green); }
   .sup-mid { background: rgb(245 158 11 / .15); color: #D97706; }
   .sup-hard { background: rgb(229 57 53 / .14); color: var(--red); }
+  .prob-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    background: rgb(37 99 235 / .12);
+    color: var(--blue);
+  }
+  .pred-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--blue);
+  }
+  .pred-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .pred-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--card);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .pred-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3B82F6, #16A34A);
+  }
+  .pred-range { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .pred-note { font-size: 12px; color: var(--quiet); line-height: 1.45; }
   .stat-bar-track {
     height: 5px;
     border-radius: 999px;
@@ -846,7 +885,7 @@
         </div>
         <div class="res-row">
           <span class="lbl">첫 채점 날</span>
-          <span class="val" id="acc-next">12.21(월) 15:20</span>
+          <span class="val" id="acc-next">오늘 15:20 (매일 자동 채점)</span>
         </div>
       </div>
       <div class="p-list" id="score-list"></div>
@@ -899,70 +938,90 @@ const UPDATED_LABEL = "12.20 업데이트 · 매일 15:20";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 89.9, targetPrice: 155.0, chg: -47.7, supply: "mid", reason: "오늘 47% 크게 떨어짐 · 다시 오르면 이득!",
+    price: 89.9, lowTarget: 135.0, targetPrice: 155.0, prob: 75, chg: -47.7, supply: "mid",
+    reason: "오늘 47% 크게 떨어짐 · 다시 오르면 이득!",
+    probNote: "양발+5성 공격수라 저점 찾는 사람이 많아서 다시 오를 가능성이 높아요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 101.0, targetPrice: 170.0, chg: -45.7, supply: "mid", reason: "오늘 45% 떨어짐 · 싸게 사서 오르기 기다리기",
+    price: 101.0, lowTarget: 148.0, targetPrice: 170.0, prob: 65, chg: -45.7, supply: "mid",
+    reason: "오늘 45% 떨어짐 · 싸게 사서 오르기 기다리기",
+    probNote: "스탯이 워낙 좋아서 반등할 수 있지만 짝발이라 뮐러보단 천천히 오를 수 있어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 103.0, targetPrice: 170.0, chg: -42.1, supply: "hard", reason: "오늘 42% 떨어짐 · 양발에 개인기 5성",
+    price: 103.0, lowTarget: 145.0, targetPrice: 170.0, prob: 60, chg: -42.1, supply: "hard",
+    reason: "오늘 42% 떨어짐 · 양발에 개인기 5성",
+    probNote: "양발 5성 윙어라 좋긴 한데 매물이 적어서 오르는 속도가 들쑥날쑥해요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
     stats: [272, 254, 251, 264, 148, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "두 번째 활력"]
   },
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 79.6, targetPrice: 130.0, chg: 65.8, supply: "hard", reason: "오늘 제일 많이 오름 · 고수들도 많이 씀",
+    price: 79.6, lowTarget: 105.0, targetPrice: 130.0, prob: 45, chg: 65.8, supply: "hard",
+    reason: "오늘 제일 많이 오름 · 고수들도 많이 씀",
+    probNote: "오늘 이미 65%나 올라서 더 갈 수도 있지만, 갑자기 떨어질 위험도 있어서 조심!",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [263, 257, 253, 258, 167, 249],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
   },
   {
     id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
-    price: 62.5, targetPrice: 100.0, chg: 0, supply: "easy", reason: "인기 많음 · 5진화 115억 정도",
+    price: 62.5, lowTarget: 88.0, targetPrice: 100.0, prob: 72, chg: 0, supply: "easy",
+    reason: "인기 많음 · 5진화 115억 정도",
+    probNote: "실제로 쓰는 사람이 많아서 가격이 잘 안 무너지고 천천히 오르기 좋아요.",
     foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
     stats: [259, 252, 257, 260, 240, 244],
     traits: ["화려한 개인기", "중거리 슛 선호", "플레이메이커", "두 번째 활력"]
   },
   {
     id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
-    price: 112.0, targetPrice: 175.0, chg: 0, supply: "mid", reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
+    price: 112.0, lowTarget: 150.0, targetPrice: 175.0, prob: 78, chg: 0, supply: "mid",
+    reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
+    probNote: "리뷰 평점 9.8점이라 인기가 꾸준해서 안정적으로 오를 확률이 높아요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
     stats: [259, 259, 247, 259, 159, 229],
     traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
-    price: 36.7, targetPrice: 58.0, chg: 0, supply: "easy", reason: "가격 적당하고 찾는 사람이 계속 있음",
+    price: 36.7, lowTarget: 50.0, targetPrice: 58.0, prob: 74, chg: 0, supply: "easy",
+    reason: "가격 적당하고 찾는 사람이 계속 있음",
+    probNote: "찾는 사람이 계속 있어서 크게 안 떨어지고 조금씩 오르기 좋은 카드예요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
     stats: [257, 255, 253, 257, 160, 222],
     traits: ["예리한 감아차기", "긴 패스 선호", "플레이메이커", "아웃사이드 슈팅"]
   },
   {
     id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
-    price: 24.7, targetPrice: 39.0, chg: 0, supply: "easy", reason: "20억대라 부담 적음 · 5진화 50억대",
+    price: 24.7, lowTarget: 34.0, targetPrice: 39.0, prob: 76, chg: 0, supply: "easy",
+    reason: "20억대라 부담 적음 · 5진화 50억대",
+    probNote: "20억대라 부담 없이 사는 사람이 많아서 회전이 빠르고 잘 올라요.",
     foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
     stats: [265, 260, 260, 263, 167, 217],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "긴 패스 선호"]
   },
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
-    price: 26.9, targetPrice: 42.0, chg: 0, supply: "easy", reason: "별점 8.8점 · 가성비 공격수",
+    price: 26.9, lowTarget: 36.0, targetPrice: 42.0, prob: 70, chg: 0, supply: "easy",
+    reason: "별점 8.8점 · 가성비 공격수",
+    probNote: "가성비 양발 공격수라 소액 유저들 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
     stats: [258, 260, 229, 251, 149, 245],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
   },
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
-    price: 10.7, targetPrice: 17.0, chg: 0, supply: "easy", reason: "10억대라 여러 장 사서 굴리기 좋음",
+    price: 10.7, lowTarget: 14.5, targetPrice: 17.0, prob: 80, chg: 0, supply: "easy",
+    reason: "10억대라 여러 장 사서 굴리기 좋음",
+    probNote: "10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 제일 좋아요.",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
     stats: [255, 252, 263, 252, 235, 247],
     traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
@@ -1042,7 +1101,7 @@ function renderPlayers() {
     const profit = net - p.price;
     const roi = (profit / p.price) * 100;
     const supW = p.supply === "easy" ? 1.0 : p.supply === "mid" ? 0.72 : 0.45;
-    const effScore = roi * supW;
+    const effScore = roi * supW * (p.prob / 100);
     return { ...p, profit, roi, effScore };
   });
 
@@ -1080,7 +1139,7 @@ function renderPlayers() {
         <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}위</span>
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
-          <div class="p-name">${p.name} <span class="badge">지금 ${p.price}억 → 팔 때 ${p.targetPrice}억</span>${supBadge}</div>
+          <div class="p-name">${p.name} <span class="badge">지금 ${p.price}억 → 팔 때 ${p.targetPrice}억</span>${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
           <div class="p-reason">${p.meta} · ${chgStr} · ${p.reason}</div>
         </div>
         ${sparkSvg}
@@ -1103,6 +1162,15 @@ function renderDetail() {
         <div class="det-name">${p.name}</div>
         <div class="det-meta">${p.meta} · 현재 ${p.price}억 MP</div>
       </div>
+    </div>
+    <div class="pred-box">
+      <div class="pred-top">
+        <span>📈 오를 확률 (예상)</span>
+        <span style="color:var(--blue)">${p.prob}%</span>
+      </div>
+      <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${p.prob}%"></div></div>
+      <div class="pred-range">오르면 예상 가격: ${p.lowTarget}억 ~ ${p.targetPrice}억 MP</div>
+      <div class="pred-note">${p.probNote}</div>
     </div>
     <div class="info-grid">
       <div class="info-box">
