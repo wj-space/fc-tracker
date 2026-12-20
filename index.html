@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FC 시세 · 목표 트래커</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --red: #E53935;
+    --blue: #2563EB;
+    --green: #16A34A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #F87171;
+      --blue: #60A5FA;
+      --green: #4ADE80;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      align-items: start;
+    }
+  }
+  .col {
+    display: grid;
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #14181F 0%, #1E293B 55%, #172554 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px 18px;
+    overflow: hidden;
+  }
+  .hero-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-face {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / .12);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgb(255 255 255 / .72);
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: 19px;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .hero-fig {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 12px 0 4px;
+  }
+  .hero-unit {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgb(255 255 255 / .72);
+    margin-left: 4px;
+  }
+  .bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .2);
+    overflow: hidden;
+    margin: 10px 0 10px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #FFFFFF;
+    transition: width 200ms ease-out;
+  }
+  .hero-row {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hero-input {
+    min-height: 44px;
+    width: 108px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / .15);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    outline: none;
+  }
+  .hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF; }
+  .hero-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / .16);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .hero-btn:active { transform: scale(.97); }
+  .goal-edit {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / .12);
+    display: none;
+    gap: 8px;
+  }
+  .goal-edit.open { display: grid; }
+  .goal-edit-row {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr auto;
+    gap: 8px;
+  }
+  @media (max-width: 460px) {
+    .goal-edit-row { grid-template-columns: 1fr; }
+  }
+  .hero-btn-solid {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #111214;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .sec-sub {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    min-width: 0;
+  }
+  .chip {
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.on { background: var(--key); color: var(--on-key); }
+
+  .p-list {
+    display: grid;
+    gap: 8px;
+  }
+  .p-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--fill);
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .p-item:active { transform: scale(.98); }
+  .p-item.picked { box-shadow: 0 0 0 2px var(--key); }
+  .p-face {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--card);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .p-left { min-width: 0; flex: 1; }
+  .p-name {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(22 163 74 / .15);
+    color: var(--green);
+  }
+  .p-reason {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 3px;
+  }
+  .p-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .p-price {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .p-chg {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .up { color: var(--red); }
+  .down { color: var(--blue); }
+
+  .det-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .det-face {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--fill);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .det-name {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .det-meta {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .info-box {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .info-lbl {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-bottom: 2px;
+  }
+  .info-val {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .trait {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .field-wrap label {
+    display: block;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 5px;
+  }
+  .field {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    outline: none;
+  }
+  .field:focus { box-shadow: 0 0 0 2px var(--key); }
+
+  .res-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .res-row .lbl { color: var(--quiet); }
+  .res-row .val { font-weight: 700; }
+  .res-big {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+
+  .cmp-heads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cmp-player {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .cmp-face {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--card);
+    flex-shrink: 0;
+  }
+  .cmp-table {
+    display: grid;
+    gap: 6px;
+  }
+  .cmp-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    font-size: 14px;
+  }
+  .cmp-val-a { text-align: left; font-weight: 700; }
+  .cmp-lbl { text-align: center; font-size: 12px; color: var(--quiet); }
+  .cmp-val-b { text-align: right; font-weight: 700; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .tab-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.97); }
+  .tab-btn.on {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .view { display: none; }
+  .view.on { display: grid; gap: 14px; }
+  .quick-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-sub {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn-sub:active { transform: scale(.97); }
+
+  .win { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-head">
+      <img class="hero-face" id="goal-face" src="faces/22902351.webp" alt="">
+      <div style="flex:1; min-width:0;">
+        <div class="hero-top">
+          <span>내 목표 선수</span>
+          <span id="goal-pct">33.2%</span>
+        </div>
+        <div class="hero-title" id="goal-name-view">디에고 밀리토 (146 · 5진)</div>
+      </div>
+    </div>
+
+    <div class="hero-fig"><span id="cur-budget-view">100.0</span><span class="hero-unit">/ <span id="goal-mp-view">301</span>억 MP</span></div>
+    <div class="bar-track"><div class="bar-fill" id="goal-bar" style="width:33.2%"></div></div>
+    <div class="hero-top" style="margin:0; color:rgb(255 255 255 / .82);">
+      <span id="goal-left">앞으로 201.0억 MP 남음</span>
+    </div>
+
+    <div class="hero-row">
+      <input class="hero-input" id="budget-input" type="number" step="1" min="0" value="100" aria-label="내 자금 (억 MP)">
+      <span style="font-size:13px; color:rgb(255 255 255 / .82)">억 MP 있음</span>
+      <button class="hero-btn" id="toggle-goal-btn" type="button">목표 바꾸기</button>
+    </div>
+
+    <div class="goal-edit" id="goal-edit-box">
+      <div class="goal-edit-row">
+        <input class="hero-input" id="goal-name-input" type="text" placeholder="목표 선수 이름" style="width:100%">
+        <input class="hero-input" id="goal-mp-input" type="number" step="1" min="1" placeholder="목표 억" style="width:100%">
+        <button class="hero-btn-solid" id="save-goal-btn" type="button">저장</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="main-tabs">
+    <button class="tab-btn on" type="button" data-tab="rec">추천 선수</button>
+    <button class="tab-btn" type="button" data-tab="calc">수수료 계산기</button>
+    <button class="tab-btn" type="button" data-tab="cmp">1:1 비교</button>
+  </nav>
+
+  <div class="view on" id="view-rec">
+    <div class="grid-2">
+      <section class="card">
+        <div class="sec-head">
+          <h2 class="sec-title">살 만한 선수 추천</h2>
+          <span class="sec-sub" id="updated-at">12.20 업데이트 · 월수금 15:20</span>
+        </div>
+
+        <div class="chips" id="filter-chips">
+          <button class="chip on" type="button" data-filter="all">전체</button>
+          <button class="chip" type="button" data-filter="afford">내 돈으로 가능</button>
+          <button class="chip" type="button" data-filter="rebound">많이 떨어진 선수</button>
+        </div>
+
+        <div class="p-list" id="player-list"></div>
+      </section>
+
+      <section class="card" id="detail-card">
+        <div class="sec-head">
+          <h2 class="sec-title">선수 상세 정보</h2>
+          <span class="sec-sub">피모북 기준</span>
+        </div>
+        <div id="detail-body"></div>
+        <div class="quick-btns">
+          <button class="btn-sub" id="go-calc-btn" type="button">수수료 계산하기</button>
+          <button class="btn-sub" id="go-cmp-btn" type="button">1:1 비교하기</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="view" id="view-calc">
+    <section class="card" id="calc-card">
+      <div class="sec-head">
+        <h2 class="sec-title">얼마 남을까? (수수료 30%)</h2>
+        <span class="sec-sub" id="calc-target">게르트 뮐러</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field-wrap">
+          <label for="buy-mp">사는 가격 (억)</label>
+          <input class="field" id="buy-mp" type="number" step="0.1" min="0" value="89.9">
+        </div>
+        <div class="field-wrap">
+          <label for="sell-mp">파는 가격 (억)</label>
+          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="140">
+        </div>
+      </div>
+
+      <div class="res-box">
+        <div class="res-row">
+          <span class="lbl">이 가격 넘어야 본전</span>
+          <span class="val" id="res-be">128.4억 MP</span>
+        </div>
+        <div class="res-row">
+          <span class="lbl">수수료 빠지고 받는 돈</span>
+          <span class="val" id="res-net">98.0억 MP</span>
+        </div>
+        <div class="res-row" style="padding-top:4px;">
+          <span class="lbl">내 순수익</span>
+          <span class="res-big pos" id="res-profit">+8.1억 (+9.0%)</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="view" id="view-cmp">
+    <section class="card" id="compare-card">
+      <div class="sec-head">
+        <h2 class="sec-title">선수 1:1 비교</h2>
+        <span class="sec-sub">높은 스탯은 초록색으로 표시</span>
+      </div>
+      <div class="calc-grid">
+        <select class="field" id="cmp-a" aria-label="비교 선수 A"></select>
+        <select class="field" id="cmp-b" aria-label="비교 선수 B"></select>
+      </div>
+      <div id="cmp-body"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+// PLAYERS_DATA_START
+const UPDATED_LABEL = "12.20 업데이트 · 월수금 15:20";
+const PLAYERS = [
+  {
+    id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
+    price: 89.9, chg: -47.7, badge: "추천", reason: "하루 만에 47% 급락 · 반등 노리기 좋음",
+    foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
+    stats: [266, 265, 236, 259, 158, 233],
+    traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
+  },
+  {
+    id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
+    price: 79.6, chg: 65.8, badge: "상승중", reason: "오늘 급등 1위 · 랭커 12.6% 사용",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
+    stats: [263, 257, 253, 258, 167, 249],
+    traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
+  },
+  {
+    id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
+    price: 62.5, chg: 0, badge: "인기", reason: "랭커 사용 많음 · 5진화 115억대",
+    foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
+    stats: [259, 252, 257, 260, 240, 244],
+    traits: ["화려한 개인기", "중거리 슛 선호", "플레이메이커", "두 번째 활력"]
+  },
+  {
+    id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
+    price: 101.0, chg: -45.7, badge: "추천", reason: "크게 떨어져서 100억 언저리 저점 후보",
+    foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
+    stats: [269, 270, 248, 264, 180, 256],
+    traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
+  },
+  {
+    id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
+    price: 103.0, chg: -42.1, badge: "관심", reason: "급락 TOP 5 · 양발 5성 윙어",
+    foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
+    stats: [272, 254, 251, 264, 148, 230],
+    traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "두 번째 활력"]
+  },
+  {
+    id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
+    price: 36.7, chg: 0, badge: "인기", reason: "부담 적은 가격 · 랭커 3.5% 사용",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
+    stats: [257, 255, 253, 257, 160, 222],
+    traits: ["예리한 감아차기", "긴 패스 선호", "플레이메이커", "아웃사이드 슈팅"]
+  },
+  {
+    id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
+    price: 24.7, chg: 0, badge: "", reason: "20억대 가성비 · 5진화 50억대",
+    foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
+    stats: [265, 260, 260, 263, 167, 217],
+    traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "긴 패스 선호"]
+  },
+  {
+    id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
+    price: 26.9, chg: 0, badge: "", reason: "리뷰 평점 8.8 · 8진화 93.7억",
+    foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
+    stats: [258, 260, 229, 251, 149, 245],
+    traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
+  },
+  {
+    id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
+    price: 10.7, chg: 0, badge: "", reason: "10억대 소액으로 여러 장 굴리기 좋음",
+    foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
+    stats: [255, 252, 263, 252, 235, 247],
+    traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
+  }
+];
+// PLAYERS_DATA_END
+
+document.getElementById("updated-at").textContent = UPDATED_LABEL;
+
+let budget = Number(localStorage.getItem("budget_mp") || "100");
+if (isNaN(budget) || budget < 0) budget = 100;
+document.getElementById("budget-input").value = budget;
+
+let goalName = localStorage.getItem("goal_name") || "디에고 밀리토 (146 · 5진)";
+let goalMp = Number(localStorage.getItem("goal_mp") || "301");
+if (isNaN(goalMp) || goalMp <= 0) goalMp = 301;
+
+function renderGoal() {
+  document.getElementById("goal-name-view").textContent = goalName;
+  document.getElementById("goal-mp-view").textContent = goalMp;
+  const pct = Math.min(100, (budget / goalMp) * 100);
+  const left = Math.max(0, goalMp - budget);
+  document.getElementById("cur-budget-view").textContent = budget.toFixed(1);
+  document.getElementById("goal-pct").textContent = `${pct.toFixed(1)}%`;
+  document.getElementById("goal-bar").style.width = `${pct}%`;
+  document.getElementById("goal-left").textContent = left > 0
+    ? `앞으로 ${left.toFixed(1)}억 MP 남음`
+    : `목표 달성! 영입할 수 있어요`;
+}
+
+document.getElementById("budget-input").addEventListener("input", (e) => {
+  const v = Number(e.target.value);
+  budget = isNaN(v) || v < 0 ? 0 : v;
+  localStorage.setItem("budget_mp", String(budget));
+  renderGoal();
+  renderPlayers();
+});
+
+document.getElementById("toggle-goal-btn").addEventListener("click", () => {
+  const box = document.getElementById("goal-edit-box");
+  box.classList.toggle("open");
+  if (box.classList.contains("open")) {
+    document.getElementById("goal-name-input").value = goalName;
+    document.getElementById("goal-mp-input").value = goalMp;
+  }
+});
+
+document.getElementById("save-goal-btn").addEventListener("click", () => {
+  const n = document.getElementById("goal-name-input").value.trim();
+  const m = Number(document.getElementById("goal-mp-input").value);
+  if (n) {
+    goalName = n;
+    localStorage.setItem("goal_name", goalName);
+  }
+  if (!isNaN(m) && m > 0) {
+    goalMp = m;
+    localStorage.setItem("goal_mp", String(goalMp));
+  }
+  document.getElementById("goal-edit-box").classList.remove("open");
+  renderGoal();
+});
+
+let filter = "all";
+let pickedId = "muller";
+
+document.getElementById("filter-chips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  filter = btn.dataset.filter;
+  document.querySelectorAll("#filter-chips .chip").forEach(c => c.classList.toggle("on", c === btn));
+  renderPlayers();
+});
+
+function renderPlayers() {
+  const list = PLAYERS.filter(p => {
+    if (filter === "afford" && p.price > budget) return false;
+    if (filter === "rebound" && p.chg >= 0) return false;
+    return true;
+  });
+
+  const el = document.getElementById("player-list");
+  el.innerHTML = list.map(p => {
+    const chgHtml = p.chg > 0
+      ? `<div class="p-chg up">▲ ${p.chg}%</div>`
+      : p.chg < 0
+        ? `<div class="p-chg down">▼ ${Math.abs(p.chg)}%</div>`
+        : `<div class="p-chg" style="color:var(--quiet)">보합</div>`;
+    const badgeHtml = p.badge ? `<span class="badge">${p.badge}</span>` : "";
+    return `
+      <div class="p-item ${p.id === pickedId ? 'picked' : ''}" data-pick="${p.id}">
+        <img class="p-face" src="faces/${p.pid}.webp" alt="">
+        <div class="p-left">
+          <div class="p-name">${p.name} ${badgeHtml}</div>
+          <div class="p-reason">${p.meta} · ${p.reason}</div>
+        </div>
+        <div class="p-right">
+          <div class="p-price">${p.price}억</div>
+          ${chgHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDetail() {
+  const p = PLAYERS.find(x => x.id === pickedId) || PLAYERS[0];
+  const labels = ["페이스", "슈팅", "패스", "민첩성", "수비", "피지컬"];
+  document.getElementById("detail-body").innerHTML = `
+    <div class="det-head">
+      <img class="det-face" src="faces/${p.pid}.webp" alt="">
+      <div>
+        <div class="det-name">${p.name}</div>
+        <div class="det-meta">${p.meta} · 현재 ${p.price}억 MP</div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="info-lbl">발 (왼/오른)</div>
+        <div class="info-val">${p.foot}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-lbl">개인기</div>
+        <div class="info-val">${p.skill}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-lbl">활동량 (공/수)</div>
+        <div class="info-val">${p.work}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-lbl">신체 조건</div>
+        <div class="info-val">${p.body}</div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      ${labels.map((lbl, i) => `
+        <div class="stat-box">
+          <div class="stat-num">${p.stats[i]}</div>
+          <div class="stat-lbl">${lbl}</div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="traits">
+      ${p.traits.map(t => `<span class="trait">${t}</span>`).join("")}
+    </div>
+  `;
+}
+
+document.getElementById("player-list").addEventListener("click", (e) => {
+  const item = e.target.closest("[data-pick]");
+  if (!item) return;
+  const p = PLAYERS.find(x => x.id === item.dataset.pick);
+  if (!p) return;
+  pickedId = p.id;
+  document.getElementById("calc-target").textContent = p.name;
+  document.getElementById("buy-mp").value = p.price;
+  document.getElementById("sell-mp").value = Number((p.price * 1.55).toFixed(1));
+  renderPlayers();
+  renderDetail();
+  renderCalc();
+});
+
+function renderCalc() {
+  const buy = Number(document.getElementById("buy-mp").value) || 0;
+  const sell = Number(document.getElementById("sell-mp").value) || 0;
+  const be = buy / 0.7;
+  const net = sell * 0.7;
+  const profit = net - buy;
+  const roi = buy > 0 ? (profit / buy) * 100 : 0;
+
+  document.getElementById("res-be").textContent = `${be.toFixed(1)}억 MP`;
+  document.getElementById("res-net").textContent = `${net.toFixed(1)}억 MP`;
+
+  const pEl = document.getElementById("res-profit");
+  const sign = profit >= 0 ? "+" : "";
+  pEl.textContent = `${sign}${profit.toFixed(1)}억 (${sign}${roi.toFixed(1)}%)`;
+  pEl.className = "res-big " + (profit >= 0 ? "pos" : "neg");
+}
+
+document.getElementById("buy-mp").addEventListener("input", renderCalc);
+document.getElementById("sell-mp").addEventListener("input", renderCalc);
+
+renderGoal();
+renderPlayers();
+renderDetail();
+renderCalc();
+
+const MILITO_GOAL = {
+  id: "milito", pid: "22902351", name: "디에고 밀리토", meta: "146 ST · HERO & UH24",
+  price: 222.0, foot: "5 / 5 (양발)", skill: "5성 라 크로케타",
+  stats: [260, 258, 235, 252, 153, 244]
+};
+const CMP_POOL = [...PLAYERS, MILITO_GOAL];
+const cmpASel = document.getElementById("cmp-a");
+const cmpBSel = document.getElementById("cmp-b");
+CMP_POOL.forEach(p => {
+  const o1 = document.createElement("option");
+  o1.value = p.id;
+  o1.textContent = `${p.name} (${p.price}억)`;
+  cmpASel.appendChild(o1);
+
+  const o2 = document.createElement("option");
+  o2.value = p.id;
+  o2.textContent = `${p.name} (${p.price}억)`;
+  cmpBSel.appendChild(o2);
+});
+cmpASel.value = "muller";
+cmpBSel.value = "kempes";
+
+function renderCompare() {
+  const a = CMP_POOL.find(x => x.id === cmpASel.value) || CMP_POOL[0];
+  const b = CMP_POOL.find(x => x.id === cmpBSel.value) || CMP_POOL[1];
+  const statNames = ["페이스", "슈팅", "패스", "민첩성", "수비", "피지컬"];
+
+  document.getElementById("cmp-body").innerHTML = `
+    <div class="cmp-heads">
+      <div class="cmp-player">
+        <img class="cmp-face" src="faces/${a.pid}.webp" alt="">
+        <div style="min-width:0">
+          <div class="p-name" style="font-size:14px">${a.name}</div>
+          <div class="p-reason">${a.meta}</div>
+        </div>
+      </div>
+      <div class="cmp-player" style="justify-content:flex-end; text-align:right">
+        <div style="min-width:0">
+          <div class="p-name" style="font-size:14px; justify-content:flex-end">${b.name}</div>
+          <div class="p-reason">${b.meta}</div>
+        </div>
+        <img class="cmp-face" src="faces/${b.pid}.webp" alt="">
+      </div>
+    </div>
+    <div class="cmp-table">
+      <div class="cmp-row">
+        <div class="cmp-val-a ${a.price < b.price ? 'win' : ''}">${a.price}억</div>
+        <div class="cmp-lbl">0진 가격</div>
+        <div class="cmp-val-b ${b.price < a.price ? 'win' : ''}">${b.price}억</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-val-a">${a.foot}</div>
+        <div class="cmp-lbl">발</div>
+        <div class="cmp-val-b">${b.foot}</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-val-a">${a.skill}</div>
+        <div class="cmp-lbl">개인기</div>
+        <div class="cmp-val-b">${b.skill}</div>
+      </div>
+      ${statNames.map((lbl, i) => `
+        <div class="cmp-row">
+          <div class="cmp-val-a ${a.stats[i] > b.stats[i] ? 'win' : ''}">${a.stats[i]}</div>
+          <div class="cmp-lbl">${lbl}</div>
+          <div class="cmp-val-b ${b.stats[i] > a.stats[i] ? 'win' : ''}">${b.stats[i]}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+cmpASel.addEventListener("change", renderCompare);
+cmpBSel.addEventListener("change", renderCompare);
+renderCompare();
+
+function switchTab(tab) {
+  document.querySelectorAll("#main-tabs .tab-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + tab));
+}
+
+document.getElementById("main-tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  switchTab(btn.dataset.tab);
+});
+
+document.getElementById("go-calc-btn").addEventListener("click", () => {
+  switchTab("calc");
+});
+
+document.getElementById("go-cmp-btn").addEventListener("click", () => {
+  cmpASel.value = pickedId;
+  renderCompare();
+  switchTab("cmp");
+});
+</script>
+</body>
+</html>
