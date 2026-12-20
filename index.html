@@ -1114,6 +1114,161 @@
     align-items: center;
     justify-content: center;
   }
+
+  /* === 1단계: 데이터 상태 배지 · 이상치 경고 · 예측 근거 === */
+  :root { --amber: #B45309; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --amber: #FBBF24; }
+  }
+  :root[data-theme="dark"] { --amber: #FBBF24; }
+  .data-status {
+    display: flex;
+    align-items: center;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .05);
+    border-left: 4px solid var(--green);
+    min-width: 0;
+  }
+  .data-status.ds-warn { border-left-color: #F59E0B; }
+  .data-status.ds-bad { border-left-color: var(--red); }
+  .data-status-main {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .data-status.ds-ok .data-status-main { color: var(--green); }
+  .data-status.ds-warn .data-status-main { color: var(--amber); }
+  .data-status.ds-bad .data-status-main { color: var(--red); }
+  .data-status-meta {
+    font-size: 11px;
+    color: var(--quiet);
+    font-weight: 600;
+    margin-left: auto;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .hero-src {
+    margin-top: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: rgb(255 255 255 / .8);
+    overflow-wrap: anywhere;
+  }
+  .goal-msg {
+    display: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #FCA5A5;
+  }
+  .goal-msg.on { display: block; }
+  .src-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .warn-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgb(229 57 53 / .14);
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .p-item.p-invalid { box-shadow: inset 0 0 0 1.5px rgb(229 57 53 / .45); }
+  .prob-pill.unknown {
+    background: var(--card);
+    color: var(--quiet);
+    box-shadow: inset 0 0 0 1px rgb(107 112 120 / .3);
+  }
+  .pred-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .pred-title { font-size: 13px; font-weight: 800; }
+  .pred-flag {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(245 158 11 / .16);
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  .pred-sec {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgb(107 112 120 / .3);
+  }
+  .pred-sub {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--quiet);
+    margin-bottom: 4px;
+  }
+  .pred-line {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .pred-line b { color: var(--text); font-weight: 700; }
+  .pred-warn {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    line-height: 1.5;
+  }
+  .pred-prob-unknown {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--quiet);
+  }
+  .acc-box {
+    background: var(--fill);
+    border-radius: 16px;
+    padding: 16px 14px;
+    margin-bottom: 12px;
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    text-align: center;
+  }
+  .acc-lbl { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .acc-rate {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--green);
+  }
+  .acc-rate.mid { color: var(--amber); }
+  .acc-rate.low { color: var(--red); }
+  .acc-rate.none { color: var(--quiet); font-size: 24px; }
+  .acc-detail { font-size: 14px; font-weight: 800; color: var(--text); }
+  .acc-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+  .acc-sub b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -1125,6 +1280,11 @@
     </div>
     <button class="theme-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙 다크</button>
   </header>
+
+  <div class="data-status ds-ok" id="data-status" role="status" aria-live="polite">
+    <span class="data-status-main" id="data-status-main">🟢 정상 · 확인 중 (피모북 0진화)</span>
+    <span class="data-status-meta" id="data-status-meta">기준 12.20 15:00 · 출처 피모북(fcbook.info) 0진화 실시간</span>
+  </div>
 
   <div class="pc-grid">
   <div class="pc-left">
@@ -1145,19 +1305,21 @@
     <div class="hero-top" style="margin:0; color:rgb(255 255 255 / .82);">
       <span id="goal-left">앞으로 201.0억 MP 남음</span>
     </div>
+    <div class="hero-src" id="goal-src">출처 피모북(fcbook.info) · 0진화 시세 222억 MP · 5진화 목표 301억 MP</div>
 
     <div class="hero-row">
-      <input class="hero-input" id="budget-input" type="number" step="1" min="0" value="100" aria-label="내 자금 (억 MP)">
+      <input class="hero-input" id="budget-input" type="number" step="1" min="0" max="100000" value="100" aria-label="내 자금 (억 MP)">
       <span style="font-size:13px; color:rgb(255 255 255 / .82)">억 MP 있음</span>
       <button class="hero-btn" id="toggle-goal-btn" type="button">목표 바꾸기</button>
     </div>
 
     <div class="goal-edit" id="goal-edit-box">
       <div class="goal-edit-row">
-        <input class="hero-input" id="goal-name-input" type="text" placeholder="목표 선수 이름" style="width:100%">
-        <input class="hero-input" id="goal-mp-input" type="number" step="1" min="1" placeholder="목표 금액(억 MP)" style="width:100%">
+        <input class="hero-input" id="goal-name-input" type="text" maxlength="40" placeholder="목표 선수 이름" style="width:100%">
+        <input class="hero-input" id="goal-mp-input" type="number" step="1" min="1" max="100000" placeholder="목표 금액(억 MP)" style="width:100%">
         <button class="hero-btn-solid" id="save-goal-btn" type="button">저장</button>
       </div>
+      <div class="goal-msg" id="goal-msg" role="alert" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1185,8 +1347,8 @@
   </div>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">🔔 존 반스 +36.9% 급등 · 마크 게히 -42.1% 급락 · 밀리토 5진화 301억 MP</div>
-    <div class="notice-date" id="notice-date">12.20 19:00</div>
+    <div class="notice-txt" id="notice-txt">🛡️ 1단계 신뢰성·예측 검증 업데이트 — 데이터 상태 배지·이상치 자동 검증·예측 근거 공개·성적표 적중률 추가</div>
+    <div class="notice-date" id="notice-date">12.20 21:32</div>
   </div>
 
   <section class="timer-card" aria-label="실시간 선수 갱신 타이머">
@@ -1239,7 +1401,7 @@
     <section class="card">
       <div class="sec-head">
         <h2 class="sec-title" id="list-title">기대 수익 TOP 10</h2>
-        <span class="sec-sub" id="updated-at">12.20 19:00 · 2시간마다 자동</span>
+        <span class="sec-sub" id="updated-at">12.20 15:00 · 2시간마다 자동</span>
       </div>
       <div class="list-sub" id="list-sub">피모북 21명 분석 중 · 지금 돈 버는 TOP 10</div>
 
@@ -1252,7 +1414,7 @@
         <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
       </div>
       <div class="tab-hint">
-        💡 표시 가격은 <b>0진화 시세</b> 기준 · 오른쪽은 수수료 30% 반영 시 <b>최대 순수익</b>과 <b>최소~최대 수익률</b>이에요.<br>
+        💡 표시 가격은 <b>피모북(fcbook.info) 0진화 시세</b> 기준 · 오른쪽은 수수료 30% 반영 시 <b>최대 순수익</b>과 <b>최소~최대 수익률</b>이에요.<br>
         📈 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시) · ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)<br>
         ⏰ 선수 카드를 누르면 그 선수의 <b>시세 갱신시간</b>과 다음 갱신까지 남은 시간도 팝업에 보여줘요.
       </div>
@@ -1317,15 +1479,11 @@
         <h2 class="sec-title">예측 성적표</h2>
         <span class="sec-sub">매일 자동 채점</span>
       </div>
-      <div class="res-box" style="margin-bottom:12px;">
-        <div class="res-row">
-          <span class="lbl">지금까지 몇 개 맞혔나?</span>
-          <span class="res-big pos" id="acc-rate">100% (1건 중 1건 적중 · 4건 진행중)</span>
-        </div>
-        <div class="res-row">
-          <span class="lbl">채점 기준</span>
-          <span class="val" id="acc-next">다음 15:20 (+5% 이상 오르면 적중)</span>
-        </div>
+      <div class="acc-box" id="score-summary" role="status" aria-live="polite">
+        <div class="acc-lbl">지금까지 적중률</div>
+        <div class="acc-rate" id="acc-rate">100%</div>
+        <div class="acc-detail" id="acc-detail">1/1 맞힘 (1승 0패) · 4건 대기</div>
+        <div class="acc-sub" id="acc-next">채점 기준: 예측가보다 <b>+5% 이상</b> 오르면 적중 · 매일 <b>15:20</b> 자동 채점</div>
       </div>
       <div class="p-list" id="score-list"></div>
     </section>
@@ -1378,7 +1536,15 @@
 
 <script>
 // PLAYERS_DATA_START
-const UPDATED_LABEL = "12.20 19:00 · 2시간마다 자동";
+// 이 구간(PLAYERS_DATA_START~END)은 2시간마다 자동 업데이트 스케줄이 갱신합니다.
+// DATA_META.lastUpdatedAt: 마지막 피모북 0진화 시세 확인 시각(ISO 8601, KST +09:00). 상단 데이터 상태 배지가 현재 시각과 비교합니다.
+// DATA_META.status: "ok" 가 아니면 배지에 🔴 지연/확인 필요(이전 스냅샷 표시 중)를 표시합니다.
+const DATA_META = {
+  source: "피모북(fcbook.info) 0진화 실시간",
+  lastUpdatedAt: "2026-12-20T15:00:00+09:00",
+  status: "ok"
+};
+const UPDATED_LABEL = "12.20 15:00 · 2시간마다 자동";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
@@ -1572,6 +1738,70 @@ const PLAYERS = [
 ];
 // PLAYERS_DATA_END
 
+// === 데이터 신뢰성: 이상치 자동 검증 + 예측 확률 방어 로직 ===
+// price <= 0 · NaN · 비정상 급등(chg > 300) · 비정상 급락(chg < -95) 데이터는
+// 순위·계산에서 제외하거나 '⚠️ 데이터 확인 필요' 배지를 띄워 TOP 10이 왜곡되지 않게 합니다.
+const MAX_UP_CHG = 300;
+const MIN_DOWN_CHG = -95;
+function validatePlayerData(p) {
+  const issues = [];
+  if (!p || typeof p !== "object") return { valid: false, issues: ["데이터 없음"] };
+  const num = (v) => typeof v === "number" && Number.isFinite(v);
+  if (!num(p.price) || p.price <= 0) issues.push("가격 오류(0 이하/숫자 아님)");
+  if (!num(p.chg)) issues.push("변동률 숫자 아님");
+  else if (p.chg > MAX_UP_CHG) issues.push(`비정상 급등(+${p.chg}% · ${MAX_UP_CHG}% 초과)`);
+  else if (p.chg < MIN_DOWN_CHG) issues.push(`비정상 급락(${p.chg}% · ${MIN_DOWN_CHG}% 미만)`);
+  if (!num(p.lowTarget) || p.lowTarget <= 0) issues.push("최저 예상가 오류");
+  if (!num(p.targetPrice) || p.targetPrice <= 0) issues.push("최고 예상가 오류");
+  return { valid: issues.length === 0, issues };
+}
+
+// prob가 null/NaN/범위 밖이거나 근거(probNote)가 충분하지 않으면 % 대신 '근거 수집 중'을 표시합니다.
+function probDisplay(p) {
+  const hasProb = p && typeof p.prob === "number" && Number.isFinite(p.prob) && p.prob > 0 && p.prob <= 100;
+  const note = p && typeof p.probNote === "string" ? p.probNote.trim() : "";
+  const known = hasProb && note.length >= 10;
+  return { known, pct: known ? Math.round(p.prob) : null, note };
+}
+
+// 상단 데이터 상태 배지: 4시간 이내 🟢 정상 / 4~12시간 🟡 지연 / 12시간 초과 또는 status !== "ok" 🔴 지연/확인 필요
+const DATA_FRESH_MIN = 4 * 60;
+const DATA_STALE_MIN = 12 * 60;
+function dataStatusInfo(nowMs) {
+  const ts = DATA_META ? Date.parse(DATA_META.lastUpdatedAt) : NaN;
+  const statusOk = !DATA_META || DATA_META.status === "ok";
+  if (!Number.isFinite(ts) || !statusOk) {
+    return { level: "bad", main: "🔴 지연/확인 필요 (이전 스냅샷 표시 중)", ageMin: null };
+  }
+  const ageMin = Math.max(0, Math.floor((nowMs - ts) / 60000));
+  const ago = ageMin < 60 ? `${ageMin}분 전` : `${Math.floor(ageMin / 60)}시간 전`;
+  if (ageMin <= DATA_FRESH_MIN) return { level: "ok", main: `🟢 정상 · ${ago} (피모북 0진화)`, ageMin };
+  if (ageMin <= DATA_STALE_MIN) return { level: "warn", main: `🟡 지연 · ${ago} (오래된 데이터 주의)`, ageMin };
+  return { level: "bad", main: "🔴 지연/확인 필요 (이전 스냅샷 표시 중)", ageMin };
+}
+function kstShortStamp(ms) {
+  const d = new Date(ms + 9 * 3600 * 1000);
+  return `${pad2(d.getUTCMonth() + 1)}.${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
+}
+function renderDataStatus() {
+  const box = document.getElementById("data-status");
+  const main = document.getElementById("data-status-main");
+  const meta = document.getElementById("data-status-meta");
+  if (!box || !main) return;
+  const info = dataStatusInfo(Date.now());
+  box.classList.remove("ds-ok", "ds-warn", "ds-bad");
+  box.classList.add("ds-" + info.level);
+  main.textContent = info.main;
+  if (meta) {
+    const ts = DATA_META ? Date.parse(DATA_META.lastUpdatedAt) : NaN;
+    const stamp = Number.isFinite(ts) ? kstShortStamp(ts) : "확인 불가";
+    const statusNote = DATA_META && DATA_META.status !== "ok" ? ` · 상태값 ${DATA_META.status}` : "";
+    const src = DATA_META && DATA_META.source ? DATA_META.source : "출처 확인 필요";
+    meta.textContent = `기준 ${stamp}${statusNote} · 출처 ${src}`;
+  }
+  box.setAttribute("aria-label", `데이터 상태: ${info.main}`);
+}
+
 // 선수별 시세 갱신 클래스 (pid → TIMER_CLASSES id)
 // 피모북 선수 페이지의 클래스·카드 프로그램(live/icon)과 피모북 갱신시간표, fcplayer 카드별 갱신시간으로 확인
 const PLAYER_TIMER_BY_PID = {
@@ -1600,8 +1830,11 @@ const PLAYER_TIMER_BY_PID = {
 
 document.getElementById("updated-at").textContent = UPDATED_LABEL;
 
+// 입력값 검증 상수 (억 MP) — 빈칸·음수·비정상 큰 숫자 차단
+const MAX_MP_INPUT = 100000;
+const DEFAULT_GOAL_MP = 301;
 let budget = Number(localStorage.getItem("budget_mp") || "100");
-if (isNaN(budget) || budget < 0) budget = 100;
+if (!Number.isFinite(budget) || budget < 0 || budget > MAX_MP_INPUT) budget = 100;
 document.getElementById("budget-input").value = budget;
 
 let goalName = localStorage.getItem("goal_name") || "디에고 밀리토 (146 ST · 5진화)";
@@ -1610,8 +1843,8 @@ if (migratedGoal !== goalName) {
   goalName = migratedGoal;
   localStorage.setItem("goal_name", goalName);
 }
-let goalMp = Number(localStorage.getItem("goal_mp") || "301");
-if (isNaN(goalMp) || goalMp <= 0) goalMp = 301;
+let goalMp = Number(localStorage.getItem("goal_mp") || String(DEFAULT_GOAL_MP));
+if (!Number.isFinite(goalMp) || goalMp <= 0 || goalMp > MAX_MP_INPUT) goalMp = DEFAULT_GOAL_MP;
 
 function renderGoal() {
   document.getElementById("goal-name-view").textContent = goalName;
@@ -1626,11 +1859,23 @@ function renderGoal() {
   document.getElementById("goal-left").textContent = left > 0
     ? `앞으로 ${left.toFixed(1)}억 MP 남음`
     : `목표 달성! 영입할 수 있어요`;
+  const goalSrc = document.getElementById("goal-src");
+  if (goalSrc) {
+    const evo = /5\s*진화/.test(goalName) ? "5진화 목표" : "목표";
+    goalSrc.textContent = faceMatch
+      ? `출처 피모북(fcbook.info) · 0진화 시세 ${faceMatch.price}억 MP · ${evo} ${goalMp}억 MP`
+      : `출처 피모북(fcbook.info) · ${evo} ${goalMp}억 MP`;
+  }
 }
 
 document.getElementById("budget-input").addEventListener("input", (e) => {
-  const v = Number(e.target.value);
-  budget = isNaN(v) || v < 0 ? 0 : v;
+  let v = Number(e.target.value);
+  if (e.target.value === "" || !Number.isFinite(v) || v < 0) v = 0;
+  if (v > MAX_MP_INPUT) {
+    v = MAX_MP_INPUT;
+    e.target.value = String(v);
+  }
+  budget = v;
   localStorage.setItem("budget_mp", String(budget));
   renderGoal();
   renderPlayers();
@@ -1639,6 +1884,8 @@ document.getElementById("budget-input").addEventListener("input", (e) => {
 document.getElementById("toggle-goal-btn").addEventListener("click", () => {
   const box = document.getElementById("goal-edit-box");
   box.classList.toggle("open");
+  const msgEl = document.getElementById("goal-msg");
+  if (msgEl) { msgEl.textContent = ""; msgEl.classList.remove("on"); }
   if (box.classList.contains("open")) {
     document.getElementById("goal-name-input").value = goalName;
     document.getElementById("goal-mp-input").value = goalMp;
@@ -1648,22 +1895,27 @@ document.getElementById("toggle-goal-btn").addEventListener("click", () => {
 document.getElementById("save-goal-btn").addEventListener("click", () => {
   const nameInput = document.getElementById("goal-name-input");
   const mpInput = document.getElementById("goal-mp-input");
+  const msgEl = document.getElementById("goal-msg");
   const n = nameInput.value.trim();
-  const m = Number(mpInput.value);
-  const okName = Boolean(n);
-  const okMp = !isNaN(m) && m > 0;
-  if (!okName && !okMp) {
-    nameInput.focus();
+  const mpRaw = mpInput.value.trim();
+  const m = Number(mpRaw);
+  const errors = [];
+  if (!n) errors.push("목표 선수 이름을 입력해 주세요.");
+  else if (n.length > 40) errors.push("목표 선수 이름은 40자 이하로 입력해 주세요.");
+  if (mpRaw === "") errors.push("목표 금액을 입력해 주세요.");
+  else if (!Number.isFinite(m) || m <= 0) errors.push("목표 금액은 1 이상의 숫자로 입력해 주세요.");
+  else if (m < 1) errors.push("목표 금액은 1억 MP 이상으로 입력해 주세요.");
+  else if (m > MAX_MP_INPUT) errors.push(`목표 금액은 ${MAX_MP_INPUT.toLocaleString()}억 MP 이하로 입력해 주세요.`);
+  if (errors.length) {
+    if (msgEl) { msgEl.textContent = "⚠️ " + errors[0]; msgEl.classList.add("on"); }
+    if (!n) nameInput.focus(); else mpInput.focus();
     return;
   }
-  if (okName) {
-    goalName = n;
-    localStorage.setItem("goal_name", goalName);
-  }
-  if (okMp) {
-    goalMp = Math.round(m);
-    localStorage.setItem("goal_mp", String(goalMp));
-  }
+  if (msgEl) { msgEl.textContent = ""; msgEl.classList.remove("on"); }
+  goalName = n;
+  localStorage.setItem("goal_name", goalName);
+  goalMp = Math.max(1, Math.round(m));
+  localStorage.setItem("goal_mp", String(goalMp));
   document.getElementById("goal-edit-box").classList.remove("open");
   renderGoal();
   const btn = document.getElementById("save-goal-btn");
@@ -1676,7 +1928,7 @@ let pickedId = "park";
 let bestRoiId = null;
 const DIP_THRESHOLD = -20;
 function dipCount() {
-  return PLAYERS.filter(p => p.chg <= DIP_THRESHOLD).length;
+  return PLAYERS.filter(p => validatePlayerData(p).valid && p.chg <= DIP_THRESHOLD).length;
 }
 function syncFilterChips() {
   document.querySelectorAll("#filter-chips .chip").forEach(c => c.classList.toggle("on", c.dataset.filter === filter));
@@ -1711,13 +1963,19 @@ function renderPlayers() {
   const dipChip = document.getElementById("chip-dip");
   if (dipChip) dipChip.textContent = `📉 급락 저점 (${dips}명)`;
 
-  const enriched = PLAYERS.map(p => {
+  const validated = PLAYERS.map(p => ({ ...p, ...validatePlayerData(p) }));
+  const validPlayers = validated.filter(p => p.valid);
+  const invalidPlayers = validated.filter(p => !p.valid);
+  const invalidCount = invalidPlayers.length;
+  const enriched = validPlayers.map(p => {
     const net = p.targetPrice * 0.7;
     const profit = net - p.price;
     const roi = (profit / p.price) * 100;
     const lowRoi = ((p.lowTarget * 0.7 - p.price) / p.price) * 100;
     const supW = p.supply === "easy" ? 1.0 : p.supply === "mid" ? 0.72 : 0.45;
-    const effScore = roi * supW * (p.prob / 100);
+    const pr = probDisplay(p);
+    const probW = pr.known ? pr.pct / 100 : 0.5; // 근거 수집 중이면 중립 가중치
+    const effScore = roi * supW * probW;
     return { ...p, profit, roi, lowRoi, effScore };
   });
 
@@ -1737,21 +1995,28 @@ function renderPlayers() {
     list.sort((a, b) => b.roi - a.roi);
   }
   const showAll = filter === "all20" || filter === "dip";
-  list = list.slice(0, showAll ? PLAYERS.length : 10);
+  list = showAll ? list : list.slice(0, 10);
+  // '전체' 보기에만 이상치로 제외된 선수를 순위 없이 맨 아래에 경고 배지로 표시 (TOP 10·계산에는 넣지 않음)
+  if (filter === "all20" && invalidPlayers.length) {
+    list = list.concat(invalidPlayers.map(p => ({ ...p, profit: null, roi: null, lowRoi: null, effScore: -Infinity })));
+  }
 
+  const warnSuffix = invalidCount
+    ? (filter === "all20" ? ` · ⚠️ 데이터 확인 필요 ${invalidCount}명 포함` : ` · ⚠️ 데이터 확인 ${invalidCount}명 제외`)
+    : "";
   const subEl = document.getElementById("list-sub");
   if (subEl) {
-    subEl.textContent = filter === "dip"
-      ? `피모북 ${PLAYERS.length}명 분석 중 · 📉 20% 이상 급락 ${dips}명 (하락폭 큰 순)`
+    subEl.textContent = (filter === "dip"
+      ? `피모북 ${validPlayers.length}명 분석 중 · 📉 20% 이상 급락 ${dips}명 (하락폭 큰 순)`
       : showAll
-        ? `피모북 ${PLAYERS.length}명 분석 중 · 전체 ${PLAYERS.length}명 표시`
+        ? `피모북 ${validPlayers.length}명 분석 중 · 전체 ${PLAYERS.length}명 표시`
         : filter === "eff"
-          ? `피모북 ${PLAYERS.length}명 분석 중 · 실전 효율 상위 10명`
+          ? `피모북 ${validPlayers.length}명 분석 중 · 실전 효율 상위 10명`
           : filter === "afford"
-            ? `피모북 ${PLAYERS.length}명 분석 중 · 내 자금으로 가능한 상위 10명`
+            ? `피모북 ${validPlayers.length}명 분석 중 · 내 자금으로 가능한 상위 10명`
             : filter === "surge"
-              ? `피모북 ${PLAYERS.length}명 분석 중 · 오늘 변동 상위 10명`
-              : `피모북 ${PLAYERS.length}명 분석 중 · 지금 돈 버는 TOP 10`;
+              ? `피모북 ${validPlayers.length}명 분석 중 · 오늘 변동 상위 10명`
+              : `피모북 ${validPlayers.length}명 분석 중 · 지금 돈 버는 TOP 10`) + warnSuffix;
   }
   const titleEl = document.getElementById("list-title");
   if (titleEl) titleEl.textContent = filter === "dip"
@@ -1767,6 +2032,22 @@ function renderPlayers() {
     return;
   }
   el.innerHTML = list.map((p, idx) => {
+    if (!p.valid) {
+      return `
+        <div class="p-item p-invalid" data-pick="${p.id}" role="button" tabindex="0" aria-label="${p.name} 데이터 확인 필요 상세 보기">
+          <span class="rank-num">⚠️</span>
+          <img class="p-face" src="faces/${p.pid}.webp" alt="">
+          <div class="p-left">
+            <div class="p-name"><span class="p-name-txt">${p.name}</span></div>
+            <div class="p-reason">${p.meta} · ${p.issues.join(" · ")}</div>
+            <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span class="warn-pill">⚠️ 데이터 확인 필요 · 순위·계산 제외</span></div>
+          </div>
+          <div class="p-right">
+            <div class="p-price" style="color:var(--red); font-size:13px">확인 필요</div>
+          </div>
+        </div>
+      `;
+    }
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
     const sign = p.profit >= 0 ? "+" : "";
@@ -1777,6 +2058,10 @@ function renderPlayers() {
       : p.supply === "mid"
         ? `<span class="sup-pill sup-mid">매물 보통</span>`
         : `<span class="sup-pill sup-hard">구하기 어려움</span>`;
+    const pr = probDisplay(p);
+    const probPill = pr.known
+      ? `<span class="prob-pill">오를 확률 ${pr.pct}%</span>`
+      : `<span class="prob-pill unknown">오를 확률 근거 수집 중</span>`;
     const sparkSvg = p.chg < 0
       ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 16,6 28,17 40,14 50,8"/><circle cx="50" cy="8" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">급락→반등</span></div>`
       : p.chg > 0
@@ -1788,8 +2073,8 @@ function renderPlayers() {
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
           <div class="p-name"><span class="p-name-txt">${p.name}</span></div>
-          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 <span style="white-space:nowrap">${p.price}억 MP</span> → <span style="white-space:nowrap">${p.lowTarget}~${p.targetPrice}억 MP</span></b></div>
-          <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
+          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 <span style="white-space:nowrap">${p.price}억 MP</span> → <span style="white-space:nowrap">${p.lowTarget}~${p.targetPrice}억 MP</span></b> <span class="src-tag">피모북</span></div>
+          <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}${probPill}</div>
         </div>
         ${sparkSvg}
         <div class="p-right">
@@ -1804,19 +2089,28 @@ function renderPlayers() {
 function renderDetail() {
   const p = PLAYERS.find(x => x.id === pickedId) || PLAYERS[0];
   const labels = ["페이스", "슈팅", "패스", "민첩성", "수비", "피지컬"];
-  const net = p.targetPrice * 0.7;
-  const profit = net - p.price;
-  const roi = (profit / p.price) * 100;
-  const lowRoi = ((p.lowTarget * 0.7 - p.price) / p.price) * 100;
+  const val = validatePlayerData(p);
+  const numOk = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
+  const rangeOk = numOk(p.price) && numOk(p.lowTarget) && numOk(p.targetPrice);
+  const priceText = numOk(p.price) ? `${p.price}억 MP` : "확인 필요";
+  const net = rangeOk ? p.targetPrice * 0.7 : null;
+  const profit = rangeOk ? net - p.price : null;
+  const roi = rangeOk ? (profit / p.price) * 100 : null;
+  const lowRoi = rangeOk ? ((p.lowTarget * 0.7 - p.price) / p.price) * 100 : null;
   const sgn = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
+  const pr = probDisplay(p);
+  const probText = pr.known ? `${pr.pct}%` : "근거 수집 중";
+  const chgText = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : "오늘 변동 없음";
+  const supplyText = p.supply === "easy" ? "매물 많음 (거래 활발)" : p.supply === "mid" ? "매물 보통" : "매물 적음 (구하기 어려움)";
   document.getElementById("detail-body").innerHTML = `
     <div class="det-head">
       <img class="det-face" src="faces/${p.pid}.webp" alt="">
       <div>
         <div class="det-name">${p.name}</div>
-        <div class="det-meta">${p.meta} · 현재 ${p.price}억 MP</div>
+        <div class="det-meta">${p.meta} · 0진화 ${priceText} · 출처 피모북</div>
       </div>
     </div>
+    ${val.valid ? "" : `<div class="pred-warn" style="margin:0 0 10px;">⚠️ 데이터 확인 필요 — ${val.issues.join(", ")}. 이 선수는 순위·계산에서 제외했어요.</div>`}
     ${(() => {
       const tc = timerClassForPlayer(p);
       if (!tc) return "";
@@ -1835,17 +2129,41 @@ function renderDetail() {
     </div>`;
     })()}
     <div class="pred-box">
-      <div class="pred-top">
-        <span>📈 오를 확률 (예상)</span>
-        <span style="color:var(--blue)">${p.prob}%</span>
+      <div class="pred-head">
+        <span class="pred-title">📈 오를 확률 · 예상 가격</span>
+        <span class="pred-flag">참고용 예측치 · 실제 보장 아님</span>
       </div>
-      <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${p.prob}%"></div></div>
-      <div class="pred-range">오르면 예상 가격: ${p.lowTarget}억 MP ~ ${p.targetPrice}억 MP</div>
-      <div class="pred-range" style="color:var(--text)">수수료 30% 반영하면 ${sgn(lowRoi)} ~ ${sgn(roi)} (최대 ${profit >= 0 ? "+" : ""}${profit.toFixed(1)}억 MP)</div>
-      <div class="pred-range" style="color:var(--blue)">⏱️ 예상 기다리는 기간: ${p.horizon}</div>
-      <div class="pred-note">${p.probNote}<br><span style="color:var(--red); font-weight:600;">⚠️ 참고용 추정치예요. 안 오르고 산 가격 그대로 팔면 수수료 30% 때문에 -30% 손해가 나요.</span></div>
+      <div class="pred-top">
+        <span>오를 확률 (예상)</span>
+        <span${pr.known ? ' style="color:var(--blue)"' : ' class="pred-prob-unknown"'}>${probText}</span>
+      </div>
+      <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${pr.known ? pr.pct : 0}%"></div></div>
+      <div class="pred-sec">
+        <div class="pred-sub">예상 범위 (최저~최고) · 0진화 기준</div>
+        ${rangeOk ? `
+        <div class="pred-range">${p.lowTarget}억 MP ~ ${p.targetPrice}억 MP</div>
+        <div class="pred-range" style="color:var(--text)">수수료 30% 반영하면 ${sgn(lowRoi)} ~ ${sgn(roi)} (최대 ${profit >= 0 ? "+" : ""}${profit.toFixed(1)}억 MP)</div>
+        <div class="pred-range" style="color:var(--blue)">⏱️ 예상 기다리는 기간: ${p.horizon}</div>` : `
+        <div class="pred-line">예상 범위 근거 수집 중 (데이터 확인 필요)</div>`}
+      </div>
+      <div class="pred-sec">
+        <div class="pred-sub">판단 근거 (최근 시세 변화 · 수급 요인)</div>
+        <div class="pred-line">최근 시세 변화: <b>${priceText}</b> (${chgText})</div>
+        <div class="pred-line">수급 요인: <b>${supplyText}</b></div>
+        <div class="pred-line">패키지(팩) 영향: 별도 확인된 데이터 없음</div>
+        <div class="pred-line" style="margin-top:4px;">${pr.note ? pr.note : "근거 수집 중 — 확률을 표시할 만큼의 시세 근거가 아직 충분하지 않아요."}</div>
+      </div>
+      <div class="pred-warn">⚠️ 참고용 예측치예요. 실제 가격을 보장하지 않으며, 안 오르고 산 가격 그대로 팔면 수수료 30% 때문에 -30% 손해가 나요.</div>
     </div>
     <div class="info-grid">
+      <div class="info-box">
+        <div class="info-lbl">진화 구분</div>
+        <div class="info-val">0진화 시세 기준</div>
+      </div>
+      <div class="info-box">
+        <div class="info-lbl">데이터 출처</div>
+        <div class="info-val">피모북(fcbook.info)</div>
+      </div>
       <div class="info-box">
         <div class="info-lbl">발 (왼/오른)</div>
         <div class="info-val">${p.foot}</div>
@@ -1952,7 +2270,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 function renderKpis() {
-  const best = [...PLAYERS].map(p => {
+  const best = PLAYERS.filter(p => validatePlayerData(p).valid).map(p => {
     const profit = p.targetPrice * 0.7 - p.price;
     return { ...p, profit, roi: (profit / p.price) * 100 };
   }).sort((a, b) => b.roi - a.roi)[0];
@@ -2160,32 +2478,39 @@ const SCORECARD = [
 // SCORECARD_DATA_END
 
 function renderScorecard() {
+  const total = SCORECARD.length;
   const done = SCORECARD.filter(x => x.status === "hit" || x.status === "miss");
   const hits = done.filter(x => x.status === "hit").length;
+  const misses = done.length - hits;
+  const waitCnt = total - done.length;
   const rateEl = document.getElementById("acc-rate");
+  const detailEl = document.getElementById("acc-detail");
   if (done.length === 0) {
-    rateEl.textContent = `집계 대기중 (${SCORECARD.length}건 진행중)`;
-    rateEl.className = "res-big";
+    rateEl.textContent = "아직 없음";
+    rateEl.className = "acc-rate none";
+    if (detailEl) detailEl.textContent = `0/0 맞힘 · ${waitCnt}건 대기`;
   } else {
-    const pct = ((hits / done.length) * 100).toFixed(0);
-    const waitCnt = SCORECARD.length - done.length;
-    rateEl.textContent = `${pct}% (${done.length}건 중 ${hits}건 적중 · ${waitCnt}건 진행중)`;
-    rateEl.className = "res-big " + (hits / done.length >= 0.5 ? "pos" : "neg");
+    const pct = Math.round((hits / done.length) * 100);
+    rateEl.textContent = `${pct}%`;
+    rateEl.className = "acc-rate" + (pct >= 50 ? "" : pct >= 30 ? " mid" : " low");
+    if (detailEl) detailEl.textContent = `${hits}/${done.length} 맞힘 (${hits}승 ${misses}패) · ${waitCnt}건 대기`;
   }
 
   document.getElementById("score-list").innerHTML = SCORECARD.map(s => {
-    const live = PLAYERS.find(p => p.name === s.name);
-    const curPrice = s.to !== null ? s.to : (live ? live.price : s.from);
-    const diffPct = ((curPrice - s.from) / s.from) * 100;
-    const diffStr = `${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%`;
+    const live = PLAYERS.find(p => p.name === s.name && validatePlayerData(p).valid);
+    const fromOk = typeof s.from === "number" && Number.isFinite(s.from) && s.from > 0;
+    const toOk = typeof s.to === "number" && Number.isFinite(s.to) && s.to > 0;
+    const curPrice = toOk ? s.to : (live ? live.price : (fromOk ? s.from : null));
+    const diffPct = fromOk && typeof curPrice === "number" && curPrice > 0 ? ((curPrice - s.from) / s.from) * 100 : null;
+    const diffStr = diffPct !== null ? `${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%` : "가격 확인 필요";
     const badge = s.status === "hit"
       ? `<span class="badge">맞힘! ✅</span>`
       : s.status === "miss"
         ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">틀림 ❌</span>`
         : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">기다리는 중 ⏳</span>`;
-    const priceText = s.to !== null
-      ? `${s.from}억 MP → ${s.to}억 MP (${diffStr})`
-      : `시작 ${s.from}억 MP → 현재 ${curPrice}억 MP (${diffStr})`;
+    const priceText = toOk
+      ? `예측가 ${s.from}억 MP → 결과 ${s.to}억 MP (${diffStr})`
+      : `예측가 ${s.from}억 MP → 현재 ${curPrice === null ? "확인 필요" : curPrice + "억 MP"} (${diffStr})`;
     return `
       <div class="p-item score-item">
         <div class="p-left">
@@ -2249,13 +2574,22 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.20 19:00",
-  text: "🔔 존 반스 +36.9% 급등 · 마크 게히 -42.1% 급락 · 밀리토 5진화 301억 MP"
+  date: "12.20 21:32",
+  text: "🛡️ 1단계 신뢰성·예측 검증 업데이트 — 데이터 상태 배지·이상치 자동 검증·예측 근거 공개·성적표 적중률 추가"
 };
 // NOTICES_DATA_END
 
 // NEWS_FEED_START
+// 최신순 유지 · 최대 12건
 const NEWS_FEED = [
+  {
+    time: "12.20 21:32",
+    source: "사이트",
+    badge: "업데이트",
+    headline: "1단계 신뢰성·예측 검증 업데이트",
+    summary: "데이터 상태 배지(정상/지연/확인 필요) · 이상치 자동 검증(⚠️ 데이터 확인 필요) · 확률 근거 부족 시 '근거 수집 중' 표시 · 상세 팝업 '참고용 예측치' 구분 · 성적표 적중률 요약 추가",
+    url: ""
+  },
   {
     time: "12.20 19:48",
     source: "사이트",
@@ -2280,7 +2614,7 @@ const NEWS_FEED = [
     summary: "본계정으로 현질 유도해서 시세 하락 노리는 콘텐츠 업로드 (https://www.youtube.com/watch?v=g64alEDj2Bk)",
     url: "https://www.youtube.com/watch?v=g64alEDj2Bk"
   }
-];
+].slice(0, 12);
 // NEWS_FEED_END
 
 const NEWS_PREVIEW_COUNT = 4;
@@ -2648,6 +2982,8 @@ function tickTimer() {
 renderDetail();
 tickTimer();
 setInterval(tickTimer, 1000);
+renderDataStatus();
+setInterval(renderDataStatus, 60000);
 </script>
 </body>
 </html>
