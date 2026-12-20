@@ -258,9 +258,9 @@
   .p-item {
     display: flex;
     align-items: center;
-    gap: 14px;
-    min-height: 78px;
-    padding: 14px 16px;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px 14px;
     border-radius: 16px;
     background: var(--fill);
     cursor: pointer;
@@ -279,12 +279,18 @@
   }
   .p-left { min-width: 0; flex: 1; }
   .p-name {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 5px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .p-name-txt {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .badge {
     font-size: 11px;
@@ -1156,8 +1162,8 @@ function renderPlayers() {
         <span class="rank-num ${rank <= 3 ? 'top3' : ''}">${rank}위</span>
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
-          <div class="p-name">${p.name} <span class="badge">0진 ${p.price}억 → ${p.lowTarget}~${p.targetPrice}억</span>${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
-          <div class="p-reason">${p.meta} · ${chgStr} · ${p.reason}</div>
+          <div class="p-name"><span class="p-name-txt">${p.name}</span>${supBadge}<span class="prob-pill">확률 ${p.prob}%</span></div>
+          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진 ${p.price}억 → ${p.lowTarget}~${p.targetPrice}억</b> · ${p.reason}</div>
         </div>
         ${sparkSvg}
         <div class="p-right">
