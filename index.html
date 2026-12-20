@@ -682,6 +682,126 @@
   }
   .notice-txt { font-size: 13px; font-weight: 700; line-height: 1.4; }
   .notice-date { font-size: 11px; color: var(--quiet); white-space: nowrap; }
+  .news-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .04);
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .news-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .news-title { font-size: 14px; font-weight: 800; }
+  .news-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--quiet);
+    background: var(--fill);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .news-list {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .news-item {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+    max-width: 100%;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .news-item.news-link { cursor: pointer; }
+  .news-item.news-link:hover { filter: brightness(0.97); }
+  .news-item.news-link:active { transform: scale(.985); }
+  .news-item.news-link:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .news-item.news-link:hover { filter: brightness(1.14); }
+  }
+  :root[data-theme="dark"] .news-item.news-link:hover { filter: brightness(1.14); }
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px 6px;
+    flex-wrap: wrap;
+    padding-right: 18px;
+    min-width: 0;
+  }
+  .news-source { font-size: 12px; font-weight: 800; }
+  .news-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .news-badge.yt { background: rgb(229 57 53 / .14); color: var(--red); }
+  .news-badge.site { background: rgb(37 99 235 / .13); color: var(--blue); }
+  .news-badge.news { background: rgb(22 163 74 / .14); color: var(--green); }
+  .news-time {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--faint);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .news-headline {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .news-summary {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.45;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .news-go {
+    position: absolute;
+    top: 10px;
+    right: 11px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .news-more {
+    min-height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: var(--fill);
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .news-more[hidden] { display: none; }
+  .news-more:active { transform: scale(.98); }
+  .news-more:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  @media (max-width: 440px) {
+    .news-card { padding: 13px 13px; }
+    .news-item { padding: 9px 10px; }
+    .news-headline { font-size: 13px; }
+    .news-summary { font-size: 11.5px; }
+  }
   .timer-card {
     background: var(--card);
     border-radius: 16px;
@@ -1094,6 +1214,15 @@
       </div>
       <button class="lead-btn" id="timer-sound" type="button">🔕 소리 끔</button>
     </div>
+  </section>
+
+  <section class="news-card" id="news-card" aria-label="유튜버·커뮤니티 새 소식">
+    <div class="news-head">
+      <div class="news-title">📢 유튜버·커뮤니티 새 소식</div>
+      <span class="news-count" id="news-count">0건</span>
+    </div>
+    <div class="news-list" id="news-list"></div>
+    <button class="news-more" id="news-more" type="button" hidden></button>
   </section>
   </div>
 
@@ -2124,6 +2253,116 @@ const LATEST_NOTICE = {
   text: "🔔 존 반스 +36.9% 급등 · 마크 게히 -42.1% 급락 · 밀리토 5진화 301억 MP"
 };
 // NOTICES_DATA_END
+
+// NEWS_FEED_START
+const NEWS_FEED = [
+  {
+    time: "12.20 19:48",
+    source: "사이트",
+    badge: "업데이트",
+    headline: "서머 시즌 아자르(SS26 ICON) 추가 · 66개 클래스 타이머 & 급락 필터 연동",
+    summary: "전체 21명 풀 확장 및 급락 저점 찬스 클릭 시 급락 선수 필터 바로 열기 적용",
+    url: ""
+  },
+  {
+    time: "12.20 18:00",
+    source: "영미터",
+    badge: "유튜브",
+    headline: "영미터님이 새 영상을 올렸어요 — 뚝배기 1황 카드 재평가",
+    summary: "질문이 많았던 헤더 1황 카드와 새로운 추천 카드 영상 업로드 (https://www.youtube.com/watch?v=T7a3TXcpqk4)",
+    url: "https://www.youtube.com/watch?v=T7a3TXcpqk4"
+  },
+  {
+    time: "12.20 14:31",
+    source: "이원상",
+    badge: "유튜브",
+    headline: "이원상님이 새 영상을 올렸어요 — 시세 떨어지게하기 프로젝트",
+    summary: "본계정으로 현질 유도해서 시세 하락 노리는 콘텐츠 업로드 (https://www.youtube.com/watch?v=g64alEDj2Bk)",
+    url: "https://www.youtube.com/watch?v=g64alEDj2Bk"
+  }
+];
+// NEWS_FEED_END
+
+const NEWS_PREVIEW_COUNT = 4;
+let newsExpanded = false;
+function newsBadgeOf(item) {
+  if (item && item.badge) return item.badge;
+  const src = (item && item.source) || "";
+  if (src === "사이트") return "업데이트";
+  if (src === "영미터" || src === "이원상" || src.includes("유튜버")) return "유튜브";
+  return "소식";
+}
+function newsBadgeClass(badge) {
+  if (badge.includes("유튜브") || badge.includes("영상")) return "yt";
+  if (badge.includes("업데이트") || badge.includes("사이트")) return "site";
+  return "news";
+}
+function newsSafeUrl(u) {
+  if (typeof u !== "string") return "";
+  const trimmed = u.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+}
+function renderNews() {
+  const listEl = document.getElementById("news-list");
+  const countEl = document.getElementById("news-count");
+  const moreBtn = document.getElementById("news-more");
+  const feed = Array.isArray(NEWS_FEED) ? NEWS_FEED : [];
+  const total = feed.length;
+  countEl.textContent = `${total}건`;
+  const visible = newsExpanded ? feed : feed.slice(0, NEWS_PREVIEW_COUNT);
+  listEl.innerHTML = "";
+  visible.forEach(item => {
+    const badge = newsBadgeOf(item);
+    const href = newsSafeUrl(item.url);
+    const row = document.createElement(href ? "a" : "div");
+    row.className = "news-item " + (href ? "news-link" : "news-static");
+    if (href) {
+      row.href = href;
+      row.target = "_blank";
+      row.rel = "noopener noreferrer";
+      row.setAttribute("aria-label", `${item.headline || ""} (새 탭에서 열기)`);
+    }
+    const meta = document.createElement("div");
+    meta.className = "news-meta";
+    const sourceSpan = document.createElement("span");
+    sourceSpan.className = "news-source";
+    sourceSpan.textContent = item.source || "";
+    const badgeSpan = document.createElement("span");
+    badgeSpan.className = "news-badge " + newsBadgeClass(badge);
+    badgeSpan.textContent = badge;
+    const timeSpan = document.createElement("span");
+    timeSpan.className = "news-time";
+    timeSpan.textContent = item.time || "";
+    meta.append(sourceSpan, badgeSpan, timeSpan);
+    const headline = document.createElement("div");
+    headline.className = "news-headline";
+    headline.textContent = item.headline || "";
+    const summary = document.createElement("div");
+    summary.className = "news-summary";
+    summary.textContent = item.summary || "";
+    row.append(meta, headline, summary);
+    if (href) {
+      const arrow = document.createElement("span");
+      arrow.className = "news-go";
+      arrow.textContent = "↗";
+      arrow.setAttribute("aria-hidden", "true");
+      row.append(arrow);
+    }
+    listEl.append(row);
+  });
+  if (total > NEWS_PREVIEW_COUNT) {
+    moreBtn.hidden = false;
+    moreBtn.textContent = newsExpanded ? "접기" : `더 보기 (+${total - NEWS_PREVIEW_COUNT}건)`;
+    moreBtn.setAttribute("aria-expanded", newsExpanded ? "true" : "false");
+  } else {
+    moreBtn.hidden = true;
+  }
+}
+document.getElementById("news-more").addEventListener("click", () => {
+  newsExpanded = !newsExpanded;
+  renderNews();
+});
+renderNews();
 
 document.getElementById("notice-txt").textContent = LATEST_NOTICE.text;
 document.getElementById("notice-date").textContent = LATEST_NOTICE.date;
