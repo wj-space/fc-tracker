@@ -970,7 +970,7 @@
     <div class="kpi-card">
       <div class="kpi-lbl">최고 기대 수익률</div>
       <div class="kpi-val pos" id="kpi-top-roi">+12.0%</div>
-      <div class="kpi-sub" id="kpi-top-name">박지성 · 최대 +7.5억 MP</div>
+      <div class="kpi-sub" id="kpi-top-name">박지성 · +7.5억 MP</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">급락 저점 찬스</div>
@@ -1398,7 +1398,7 @@ function renderPlayers() {
         <img class="p-face" src="faces/${p.pid}.webp" alt="">
         <div class="p-left">
           <div class="p-name"><span class="p-name-txt">${p.name}</span></div>
-          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 ${p.price}억 MP → ${p.lowTarget}~${p.targetPrice}억 MP</b></div>
+          <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 <span style="white-space:nowrap">${p.price}억 MP</span> → <span style="white-space:nowrap">${p.lowTarget}~${p.targetPrice}억 MP</span></b></div>
           <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}<span class="prob-pill">오를 확률 ${p.prob}%</span></div>
         </div>
         ${sparkSvg}
@@ -1542,7 +1542,7 @@ function renderKpis() {
     roiEl.textContent = `${sign}${best.roi.toFixed(1)}%`;
     roiEl.className = "kpi-val " + (best.roi >= 0 ? "pos" : "neg");
     document.getElementById("kpi-top-name").textContent =
-      `${best.name} · 최대 ${best.profit >= 0 ? "+" : ""}${best.profit.toFixed(1)}억 MP`;
+      `${best.name} · ${best.profit >= 0 ? "+" : ""}${best.profit.toFixed(1)}억 MP`;
   }
   const dips = PLAYERS.filter(p => p.chg <= -20).length;
   document.getElementById("kpi-dip-cnt").textContent = `${dips}명`;
