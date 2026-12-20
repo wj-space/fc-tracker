@@ -1140,6 +1140,7 @@ function renderPlayers() {
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
     const sign = p.profit >= 0 ? "+" : "";
+    const fmtPct = (v) => `${v >= 0 ? "+" : ""}${Math.round(v)}%`;
     const supBadge = p.supply === "easy"
       ? `<span class="sup-pill sup-easy">매물 많음</span>`
       : p.supply === "mid"
@@ -1161,7 +1162,7 @@ function renderPlayers() {
         ${sparkSvg}
         <div class="p-right">
           <div class="p-price pos">최대 ${sign}${p.profit.toFixed(1)}억</div>
-          <div class="p-chg" style="color:var(--quiet)">+${Math.round(p.lowRoi)}%~+${Math.round(p.roi)}%</div>
+          <div class="p-chg" style="color:var(--quiet)">${fmtPct(p.lowRoi)}~${fmtPct(p.roi)}</div>
         </div>
       </div>
     `;
