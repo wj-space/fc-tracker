@@ -245,6 +245,12 @@
     color: var(--quiet);
   }
 
+  .list-sub {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+    margin: -6px 0 10px;
+  }
   .chips {
     display: flex;
     gap: 6px;
@@ -814,7 +820,7 @@
   }
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     margin-bottom: 14px;
   }
@@ -974,8 +980,13 @@
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">급락 저점 찬스</div>
-      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">3명</div>
+      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">12명</div>
       <div class="kpi-sub">20% 이상 하락</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">분석 선수</div>
+      <div class="kpi-val" id="kpi-player-cnt">20명</div>
+      <div class="kpi-sub">피모북 0진화 시세 기준</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">자동 업데이트</div>
@@ -985,8 +996,8 @@
   </div>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진화 301억 MP</div>
-    <div class="notice-date" id="notice-date">12.20 15:50</div>
+    <div class="notice-txt" id="notice-txt">🔔 존 반스 +36.9% 급등 · 마크 게히 -42.1% 급락 · 밀리토 5진화 301억 MP</div>
+    <div class="notice-date" id="notice-date">12.20 19:00</div>
   </div>
 
   <section class="timer-card" aria-label="실시간 선수 갱신 타이머">
@@ -1029,12 +1040,14 @@
   <div class="view on" id="view-rec">
     <section class="card">
       <div class="sec-head">
-        <h2 class="sec-title">기대 수익 TOP 10</h2>
-        <span class="sec-sub" id="updated-at">12.20 15:50 · 2시간마다 자동</span>
+        <h2 class="sec-title" id="list-title">기대 수익 TOP 10</h2>
+        <span class="sec-sub" id="updated-at">12.20 19:00 · 2시간마다 자동</span>
       </div>
+      <div class="list-sub" id="list-sub">피모북 20명 분석 중 · 지금 돈 버는 TOP 10</div>
 
       <div class="chips" id="filter-chips">
         <button class="chip on" type="button" data-filter="all">수익률 높은 순</button>
+        <button class="chip" type="button" data-filter="all20" id="chip-all20">전체 20명</button>
         <button class="chip" type="button" data-filter="eff">실전 효율 순 (매물+수익+확률)</button>
         <button class="chip" type="button" data-filter="afford" id="chip-afford">내 자금(100억 MP)으로 가능</button>
         <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
@@ -1164,7 +1177,7 @@
 
 <script>
 // PLAYERS_DATA_START
-const UPDATED_LABEL = "12.20 15:50 · 2시간마다 자동";
+const UPDATED_LABEL = "12.20 19:00 · 2시간마다 자동";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
@@ -1255,6 +1268,96 @@ const PLAYERS = [
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
     stats: [255, 252, 263, 252, 235, 247],
     traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
+  },
+  {
+    id: "gehi", pid: "22513705", name: "마크 게히", meta: "147 CB · RVS27",
+    price: 12.1, lowTarget: 16.0, targetPrice: 19.0, prob: 62, horizon: "보통 3~6일 안팎", chg: -42.1, supply: "easy",
+    reason: "오늘 42% 급락 1위 · 16~19억선 반등 노리기",
+    probNote: "오늘 42% 빠지며 급락 1위(12.1억)가 됐어요. 양발 5/5에 속도 256·수비 261·피지컬 259로 147 CB 치고 스탯이 좋지만, 개인기 2성이라 수비 전용 카드로 수요가 한정돼요.",
+    foot: "5 / 5 (양발)", skill: "2성 룰렛", work: "보통 / 높음", body: "182cm · 80kg",
+    stats: [256, 176, 232, 251, 261, 259],
+    traits: ["강력한 헤더", "화려한 걷어내기"]
+  },
+  {
+    id: "buongiorno", pid: "22513706", name: "A. 부온조르노", meta: "147 CB · RVS27",
+    price: 12.1, lowTarget: 15.8, targetPrice: 18.5, prob: 56, horizon: "보통 4~7일 안팎", chg: -38.9, supply: "easy",
+    reason: "오늘 39% 급락 2위 · 190cm 피지컬형 CB",
+    probNote: "오늘 39% 내려 12.1억이 됐어요. 190cm에 피지컬 265·수비 261로 제공권은 최상급이지만 짝발(5/3)이라 발이 느려 반등 속도는 조금 느릴 수 있어요.",
+    foot: "5 / 3 (짝발)", skill: "2성 볼 롤", work: "보통 / 높음", body: "190cm · 86kg",
+    stats: [263, 189, 239, 236, 261, 265],
+    traits: ["슬라이딩 태클 선호", "강력한 헤더"]
+  },
+  {
+    id: "aimar", pid: "22902965", name: "파블로 아이마르", meta: "148 CAM · HERO & UH24",
+    price: 22.7, lowTarget: 30.0, targetPrice: 36.0, prob: 68, horizon: "보통 3~6일 안팎", chg: -36.4, supply: "easy",
+    reason: "오늘 36% 급락 · 148 CAM 민첩 268",
+    probNote: "148 아이콘 CAM인데 오늘 36% 빠져 22억대까지 내려왔어요. 패스·민첩이 266·268로 높고 감아차기와 아웃사이드 슈팅 특성까지 있어 저점 매수 여지를 봤어요.",
+    foot: "4 / 5 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "170cm · 62kg",
+    stats: [266, 250, 266, 268, 179, 230],
+    traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "화려한 패스"]
+  },
+  {
+    id: "dunga", pid: "22902976", name: "둥가", meta: "147 CDM · RVS27",
+    price: 12.9, lowTarget: 17.0, targetPrice: 20.5, prob: 66, horizon: "보통 3~6일 안팎", chg: -34.8, supply: "easy",
+    reason: "오늘 35% 급락 · 개인기 5성 수비형 미드필더",
+    probNote: "브라질 레전드 CDM으로 개인기 5성에 체력 5성(91), 패스 257이에요. 오늘 35% 빠져 12억대라 가격 부담이 적고 거래 회전이 빨라요.",
+    foot: "4 / 5 (짝발)", skill: "5성 힐투힐", work: "보통 / 높음", body: "177cm · 75kg",
+    stats: [250, 236, 257, 256, 253, 250],
+    traits: ["화려한 개인기", "긴 패스 선호", "두 번째 활력", "화려한 걷어내기"]
+  },
+  {
+    id: "papin", pid: "22902804", name: "파팽", meta: "150 ST · HERO & UH24",
+    price: 61.3, lowTarget: 80.0, targetPrice: 96.0, prob: 68, horizon: "보통 4~7일 안팎", chg: -34.0, supply: "mid",
+    reason: "오늘 34% 급락 · 150 OVR 아이콘 ST",
+    probNote: "150 OVR에 슈팅 271·속도 267인 아이콘 스트라이커가 하루 만에 34% 빠졌어요. 다만 60억대 고가 카드라 원하는 가격에 팔기까지 시간이 걸릴 수 있어요.",
+    foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 보통", body: "176cm · 72kg",
+    stats: [267, 271, 234, 262, 163, 244],
+    traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "패스 마스터"]
+  },
+  {
+    id: "maradona", pid: "22902957", name: "D. 마라도나", meta: "149 CAM · RVS27",
+    price: 109.0, lowTarget: 142.0, targetPrice: 170.0, prob: 71, horizon: "보통 4~8일 안팎", chg: -31.9, supply: "hard",
+    reason: "오늘 32% 급락 · 149 마라도나 저점",
+    probNote: "149 OVR 마라도나가 160억에서 109억까지 내려왔어요. 속도·슈팅·패스·민첩이 266~269로 최상위라 수요는 꾸준하지만, 100억대 고가 카드라 거래가 천천히 체결돼요.",
+    foot: "5 / 4 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "165cm · 70kg",
+    stats: [268, 266, 266, 269, 164, 242],
+    traits: ["얼리 크로스 선호", "화려한 개인기", "중거리 슛 선호", "플레이메이커"]
+  },
+  {
+    id: "iniesta", pid: "22902958", name: "이니에스타", meta: "148 CAM · RVS27",
+    price: 40.6, lowTarget: 53.0, targetPrice: 63.0, prob: 70, horizon: "보통 3~7일 안팎", chg: -30.7, supply: "mid",
+    reason: "오늘 31% 급락 · 양발 5/5 148 CAM",
+    probNote: "양발 5/5에 개인기 5성, 패스·민첩 265·266인 148 CAM이에요. 58억대에서 40억대로 빠졌지만 체력이 207로 낮아 교체 카드로 쓰는 수요가 많아요.",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "171cm · 68kg",
+    stats: [262, 249, 265, 266, 206, 207],
+    traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "플레이메이커"]
+  },
+  {
+    id: "rodri", pid: "22513700", name: "로드리", meta: "147 CDM · RVS27",
+    price: 24.3, lowTarget: 32.0, targetPrice: 38.5, prob: 74, horizon: "보통 2~5일 안팎", chg: -26.1, supply: "easy",
+    reason: "오늘 26% 하락 · 양발 5/5 147 CDM",
+    probNote: "양발 5/5에 활동량 높음/높음, 체력 91인 147 CDM이에요. 수비 259·피지컬 261로 중앙을 단단히 잡아줘서 실사용 수요가 꾸준해요.",
+    foot: "5 / 5 (양발)", skill: "4성 룰렛", work: "높음 / 높음", body: "190cm · 82kg",
+    stats: [246, 252, 257, 255, 259, 261],
+    traits: ["중거리 슛 선호", "화려한 걷어내기"]
+  },
+  {
+    id: "carrick", pid: "22902975", name: "마이클 캐릭", meta: "147 CM · HERO & UH24",
+    price: 17.3, lowTarget: 23.0, targetPrice: 27.5, prob: 70, horizon: "보통 3~6일 안팎", chg: -24.1, supply: "easy",
+    reason: "오늘 24% 하락 · 패스 260 중앙 미드필더",
+    probNote: "패스 260·수비 256에 활동량 높음/높음이라 CM·CDM 둘 다 볼 수 있는 카드예요. 147 HERO치고 17억대라 부담이 적어 저점 수요가 받쳐줘요.",
+    foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 높음", body: "188cm · 74kg",
+    stats: [252, 247, 260, 259, 256, 242],
+    traits: ["긴 패스 선호", "중거리 슛 선호", "패스 마스터", "두 번째 활력"]
+  },
+  {
+    id: "dembele", pid: "22513507", name: "우스만 뎀벨레", meta: "147 ST · Ballon d'Or26",
+    price: 21.2, lowTarget: 28.0, targetPrice: 32.5, prob: 48, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 27.7, supply: "mid",
+    reason: "오늘 28% 급등 · 고점 추격은 조심!",
+    probNote: "오늘 28% 올라 21.2억이 됐어요. 양발 5/5에 속도 267·민첩 266이라 인기는 많지만 급등 직후라 고점 추격은 조심하고, 28~32.5억선을 기다리는 게 안전해요.",
+    foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "178cm · 67kg",
+    stats: [267, 259, 252, 266, 175, 224],
+    traits: ["예리한 감아차기", "화려한 개인기"]
   }
 ];
 // PLAYERS_DATA_END
@@ -1369,7 +1472,23 @@ function renderPlayers() {
   } else {
     list.sort((a, b) => b.roi - a.roi);
   }
-  list = list.slice(0, 10);
+  const showAll = filter === "all20";
+  list = list.slice(0, showAll ? PLAYERS.length : 10);
+
+  const subEl = document.getElementById("list-sub");
+  if (subEl) {
+    subEl.textContent = showAll
+      ? `피모북 ${PLAYERS.length}명 분석 중 · 전체 ${PLAYERS.length}명 표시`
+      : filter === "eff"
+        ? `피모북 ${PLAYERS.length}명 분석 중 · 실전 효율 상위 10명`
+        : filter === "afford"
+          ? `피모북 ${PLAYERS.length}명 분석 중 · 내 자금으로 가능한 상위 10명`
+          : filter === "surge"
+            ? `피모북 ${PLAYERS.length}명 분석 중 · 오늘 변동 상위 10명`
+            : `피모북 ${PLAYERS.length}명 분석 중 · 지금 돈 버는 TOP 10`;
+  }
+  const titleEl = document.getElementById("list-title");
+  if (titleEl) titleEl.textContent = showAll ? `기대 수익 전체 ${PLAYERS.length}명` : "기대 수익 TOP 10";
 
   const el = document.getElementById("player-list");
   if (list.length === 0) {
@@ -1546,6 +1665,8 @@ function renderKpis() {
   }
   const dips = PLAYERS.filter(p => p.chg <= -20).length;
   document.getElementById("kpi-dip-cnt").textContent = `${dips}명`;
+  const cntEl = document.getElementById("kpi-player-cnt");
+  if (cntEl) cntEl.textContent = `${PLAYERS.length}명`;
 }
 
 function renderCalc() {
@@ -1786,8 +1907,8 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.20 15:50",
-  text: "🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진화 301억 MP"
+  date: "12.20 19:00",
+  text: "🔔 존 반스 +36.9% 급등 · 마크 게히 -42.1% 급락 · 밀리토 5진화 301억 MP"
 };
 // NOTICES_DATA_END
 
