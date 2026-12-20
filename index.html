@@ -896,8 +896,8 @@
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">급락 저점 찬스</div>
-      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">0명</div>
-      <div class="kpi-sub">40% 이상 하락</div>
+      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">3명</div>
+      <div class="kpi-sub">20% 이상 하락</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">자동 관리</div>
@@ -1399,7 +1399,7 @@ function renderKpis() {
     document.getElementById("kpi-top-roi").textContent = `+${best.roi.toFixed(1)}%`;
     document.getElementById("kpi-top-name").textContent = best.name;
   }
-  const dips = PLAYERS.filter(p => p.chg <= -40).length;
+  const dips = PLAYERS.filter(p => p.chg <= -20).length;
   document.getElementById("kpi-dip-cnt").textContent = `${dips}명`;
 }
 
@@ -1530,10 +1530,11 @@ document.getElementById("go-calc-btn").addEventListener("click", () => {
 
 // SCORECARD_DATA_START
 const SCORECARD = [
-  { date: "12.20", name: "게르트 뮐러", meta: "149 ST · RVS27", pred: "상승(급락 반등)", from: 89.9, to: null, status: "wait" },
-  { date: "12.20", name: "마리오 켐페스", meta: "149 ST · RVS27", pred: "상승(급락 반등)", from: 101.0, to: null, status: "wait" },
-  { date: "12.20", name: "존 반스", meta: "145 LW · Champions 26", pred: "상승(모멘텀)", from: 79.6, to: null, status: "wait" },
-  { date: "12.20", name: "박지성", meta: "148 CM · HERO & UH24", pred: "상승(실사용)", from: 62.5, to: null, status: "wait" }
+  { date: "12.20 15:50", name: "마리오 켐페스", meta: "149 ST · RVS27", pred: "상승(새 저점 반등)", from: 66.7, to: null, status: "wait" },
+  { date: "12.20 15:50", name: "게르트 뮐러", meta: "149 ST · RVS27", pred: "상승(새 저점 반등)", from: 67.7, to: null, status: "wait" },
+  { date: "12.20 15:50", name: "울리 회네스", meta: "149 RW · HERO & UH24", pred: "상승(새 저점 반등)", from: 76.9, to: null, status: "wait" },
+  { date: "12.20 14:20", name: "존 반스", meta: "145 LW · Champions 26", pred: "상승(모멘텀)", from: 79.6, to: 109.0, status: "hit" },
+  { date: "12.20 14:20", name: "박지성", meta: "148 CM · HERO & UH24", pred: "상승(실사용)", from: 62.5, to: null, status: "wait" }
 ];
 // SCORECARD_DATA_END
 
@@ -1545,17 +1546,24 @@ function renderScorecard() {
     rateEl.textContent = `집계 대기중 (${SCORECARD.length}건 진행중)`;
   } else {
     const pct = ((hits / done.length) * 100).toFixed(0);
-    rateEl.textContent = `${pct}% (${done.length}건 중 ${hits}건 적중)`;
+    const waitCnt = SCORECARD.length - done.length;
+    rateEl.textContent = `${pct}% (${done.length}건 중 ${hits}건 적중 · ${waitCnt}건 진행중)`;
     rateEl.className = "res-big " + (hits / done.length >= 0.5 ? "pos" : "neg");
   }
 
   document.getElementById("score-list").innerHTML = SCORECARD.map(s => {
+    const live = PLAYERS.find(p => p.name === s.name);
+    const curPrice = s.to !== null ? s.to : (live ? live.price : s.from);
+    const diffPct = ((curPrice - s.from) / s.from) * 100;
+    const diffStr = `${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%`;
     const badge = s.status === "hit"
       ? `<span class="badge">맞힘! ✅</span>`
       : s.status === "miss"
         ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">틀림 ❌</span>`
         : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">기다리는 중 ⏳</span>`;
-    const priceText = s.to !== null ? `${s.from}억 → ${s.to}억` : `예상 시작 ${s.from}억`;
+    const priceText = s.to !== null
+      ? `${s.from}억 → ${s.to}억 (${diffStr})`
+      : `시작 ${s.from}억 → 현재 ${curPrice}억 (${diffStr})`;
     return `
       <div class="p-item" style="cursor:default">
         <div class="p-left">
