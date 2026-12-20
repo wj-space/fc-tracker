@@ -1861,9 +1861,17 @@ function renderGoal() {
   const goalSrc = document.getElementById("goal-src");
   if (goalSrc) {
     const evo = /5\s*진화/.test(goalName) ? "5진화 목표" : "목표";
-    goalSrc.textContent = faceMatch
-      ? `출처 피모북(fcbook.info) · 0진화 시세 ${faceMatch.price}억 MP · ${evo} ${goalMp}억 MP`
-      : `출처 피모북(fcbook.info) · ${evo} ${goalMp}억 MP`;
+    const parts = faceMatch
+      ? ["출처 피모북(fcbook.info)", `0진화 시세 ${faceMatch.price}억 MP`, `${evo} ${goalMp}억 MP`]
+      : ["출처 피모북(fcbook.info)", `${evo} ${goalMp}억 MP`];
+    goalSrc.textContent = "";
+    parts.forEach((txt, i) => {
+      if (i > 0) goalSrc.append(" · ");
+      const span = document.createElement("span");
+      span.style.whiteSpace = "nowrap";
+      span.textContent = txt;
+      goalSrc.append(span);
+    });
   }
 }
 
