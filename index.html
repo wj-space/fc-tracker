@@ -300,6 +300,9 @@
   .p-item.score-item .p-right { text-align: left; }
   .p-item.score-item .p-name { flex-wrap: wrap; }
   .p-item.pack-item .p-name { flex-wrap: wrap; overflow: visible; white-space: normal; line-height: 1.35; }
+  .p-item.pack-item, .p-item.score-item { cursor: default; }
+  .p-item.pack-item:hover, .p-item.score-item:hover { filter: none; }
+  .p-item.pack-item:active, .p-item.score-item:active { transform: none; }
   @media (min-width: 600px) {
     .p-item.score-item { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
     .p-item.score-item .p-right { text-align: right; }
@@ -606,6 +609,13 @@
   }
   @media (max-width: 440px) {
     .tab-btn { font-size: 11px; letter-spacing: -0.02em; }
+    .p-item { gap: 8px; padding: 11px 10px; }
+    .rank-num { width: 28px; height: 28px; font-size: 11px; border-radius: 9px; }
+    .p-face { width: 40px; height: 40px; border-radius: 10px; }
+    .p-name { font-size: 14px; }
+    .p-reason { font-size: 11.5px; }
+    .p-price { font-size: 13px; }
+    .p-chg { font-size: 11px; }
   }
   .tab-btn:active { transform: scale(.97); }
   .tab-btn.on {
@@ -1030,8 +1040,8 @@
         <button class="chip" type="button" data-filter="surge">오늘 변동 순</button>
       </div>
       <div class="tab-hint">
-        💡 표시 가격은 <b>0진화 시세</b> 기준 · 오른쪽 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시)이에요.<br>
-        ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)
+        💡 표시 가격은 <b>0진화 시세</b> 기준 · 오른쪽은 수수료 30% 반영 시 <b>최대 순수익</b>과 <b>최소~최대 수익률</b>이에요.<br>
+        📈 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시) · ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)
       </div>
 
       <div class="p-list" id="player-list"></div>
@@ -1256,6 +1266,11 @@ if (isNaN(budget) || budget < 0) budget = 100;
 document.getElementById("budget-input").value = budget;
 
 let goalName = localStorage.getItem("goal_name") || "디에고 밀리토 (146 ST · 5진화)";
+const migratedGoal = goalName.replace(/(\d)\s*진\)/g, "$1진화)");
+if (migratedGoal !== goalName) {
+  goalName = migratedGoal;
+  localStorage.setItem("goal_name", goalName);
+}
 let goalMp = Number(localStorage.getItem("goal_mp") || "301");
 if (isNaN(goalMp) || goalMp <= 0) goalMp = 301;
 
@@ -1365,7 +1380,8 @@ function renderPlayers() {
     const rank = idx + 1;
     const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
     const sign = p.profit >= 0 ? "+" : "";
-    const fmtPct = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
+    const fmtSigned = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}`;
+    const fmtPct = (v) => `${fmtSigned(v)}%`;
     const supBadge = p.supply === "easy"
       ? `<span class="sup-pill sup-easy">매물 많음</span>`
       : p.supply === "mid"
@@ -1388,7 +1404,7 @@ function renderPlayers() {
         ${sparkSvg}
         <div class="p-right">
           <div class="p-price ${p.profit >= 0 ? 'pos' : 'neg'}">최대 ${sign}${p.profit.toFixed(1)}억 MP</div>
-          <div class="p-chg" style="color:var(--quiet)">수수료 후 ${fmtPct(p.lowRoi)}~${fmtPct(p.roi)}</div>
+          <div class="p-chg" style="color:var(--quiet)">${fmtSigned(p.lowRoi)}~${fmtPct(p.roi)}</div>
         </div>
       </div>
     `;
