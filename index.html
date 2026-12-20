@@ -1384,6 +1384,191 @@
   .acc-detail { font-size: 14px; font-weight: 800; color: var(--text); }
   .acc-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
   .acc-sub b { color: var(--text); }
+  /* === 💼 내 보유 선수 · 매도 타이밍 === */
+  .holdings-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .04);
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .holdings-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .holdings-title { font-size: 14px; font-weight: 800; }
+  .holdings-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--quiet);
+    background: var(--fill);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .holdings-list { display: grid; gap: 8px; min-width: 0; }
+  .holdings-empty {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--quiet);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .holding-item {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .holding-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .holding-id {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .holding-name { font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+  .holding-evo {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgb(37 99 235 / .12);
+    color: var(--blue);
+    white-space: nowrap;
+  }
+  .holding-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .holding-badge.hb-green { background: rgb(22 163 74 / .16); color: var(--green); }
+  .holding-badge.hb-yellow { background: rgb(245 158 11 / .16); color: var(--amber); }
+  .holding-badge.hb-wait { background: rgb(37 99 235 / .12); color: var(--blue); }
+  .holding-badge.hb-red { background: rgb(229 57 53 / .14); color: var(--red); }
+  .holding-price { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+  .holding-price b { color: var(--text); font-weight: 800; }
+  .holding-net { font-size: 12.5px; font-weight: 800; line-height: 1.45; }
+  .holding-net .net-lbl { font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .holding-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .holding-btn {
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .holding-btn:active { transform: scale(.97); }
+  .holding-btn.pickle { color: var(--blue); }
+  .holding-btn.sold { color: var(--quiet); }
+  .holdings-toast {
+    background: rgb(22 163 74 / .10);
+    color: var(--green);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .holdings-toast.err { background: rgb(229 57 53 / .10); color: var(--red); }
+  .holdings-toast[hidden] { display: none; }
+  @media (max-width: 440px) {
+    .holdings-card { padding: 13px 13px; }
+    .holding-item { padding: 9px 10px; }
+  }
+  /* === 🛒 이 선수 샀어요 (상세 팝업) === */
+  .buy-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--blue);
+  }
+  .buy-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .buy-title { font-size: 13px; font-weight: 800; }
+  .buy-flag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .buy-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 374px) {
+    .buy-row { grid-template-columns: 1fr; }
+  }
+  .buy-box .field-wrap label { margin-bottom: 4px; }
+  .buy-box .field {
+    min-height: 40px;
+    font-size: 14px;
+    background: var(--card);
+  }
+  select.buy-field { cursor: pointer; }
+  .buy-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .buy-btn:active { transform: scale(.98); }
+  .buy-msg {
+    display: none;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .buy-msg.on { display: block; }
+  .buy-msg.ok { color: var(--green); }
+  .buy-msg.err { color: var(--red); }
 </style>
 </head>
 <body>
@@ -1462,8 +1647,8 @@
   </div>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">🛡️ 1단계 신뢰성·예측 검증 업데이트 — 데이터 상태 배지·이상치 자동 검증·예측 근거 공개·성적표 적중률 추가</div>
-    <div class="notice-date" id="notice-date">12.20 21:32</div>
+    <div class="notice-txt" id="notice-txt">💼 내 보유 선수 &amp; 매도 타이밍 알림 연동 추가 — 상세 창에서 산 선수를 담고, 좌측 카드에서 수수료 30% 제외 순수익·매도 타이밍 배지·피클 알림 문구 복사까지</div>
+    <div class="notice-date" id="notice-date">12.20 23:00</div>
   </div>
 
   <section class="timer-card" aria-label="실시간 선수 갱신 타이머">
@@ -1491,6 +1676,15 @@
       </div>
       <button class="lead-btn" id="timer-sound" type="button">🔕 소리 끔</button>
     </div>
+  </section>
+
+  <section class="holdings-card" id="holdings-card" aria-label="내 보유 선수">
+    <div class="holdings-head">
+      <div class="holdings-title">💼 내 보유 선수</div>
+      <span class="holdings-count" id="holdings-count">0명</span>
+    </div>
+    <div class="holdings-list" id="holdings-list"></div>
+    <div class="holdings-toast" id="holdings-toast" role="status" aria-live="polite" hidden></div>
   </section>
 
   <section class="news-card" id="news-card" aria-label="유튜버·커뮤니티 새 소식">
@@ -2454,6 +2648,14 @@ function renderDetail() {
   const probText = pr.known ? `${pr.pct}%` : "근거 수집 중";
   const chgText = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : "오늘 변동 없음";
   const supplyText = p.supply === "easy" ? "매물 많음 (거래 활발)" : p.supply === "mid" ? "매물 보통" : "매물 적음 (구하기 어려움)";
+  const evPricesForBuy = evoPricesOf(p);
+  const recForBuy = recommendEvo(p, budget);
+  const defaultBuyEvo = (EVO_STAGES.includes(recForBuy.stage) && evoNum(evPricesForBuy[recForBuy.stage]) != null) ? recForBuy.stage : 0;
+  const defaultBuyPrice = (() => {
+    const ep = evoNum(evPricesForBuy[defaultBuyEvo]);
+    if (ep != null) return ep;
+    return numOk(p.price) ? p.price : null;
+  })();
   document.getElementById("detail-body").innerHTML = `
     <div class="det-head">
       <img class="det-face" src="faces/${p.pid}.webp" alt="">
@@ -2508,6 +2710,26 @@ function renderDetail() {
       <div class="pred-warn">⚠️ 참고용 예측치예요. 실제 가격을 보장하지 않으며, 안 오르고 산 가격 그대로 팔면 수수료 30% 때문에 -30% 손해가 나요.</div>
     </div>
     ${evoBoxHtml(p)}
+    <div class="buy-box" id="buy-box">
+      <div class="buy-head">
+        <span class="buy-title">🛒 이 선수 샀어요</span>
+        <span class="buy-flag">담으면 매도 타이밍을 알려줘요</span>
+      </div>
+      <div class="buy-row">
+        <div class="field-wrap">
+          <label for="buy-evo">진화 단계</label>
+          <select class="field buy-field" id="buy-evo" aria-label="산 선수의 진화 단계">
+            ${EVO_STAGES.map(s => `<option value="${s}"${s === defaultBuyEvo ? " selected" : ""}>${s}진</option>`).join("")}
+          </select>
+        </div>
+        <div class="field-wrap">
+          <label for="buy-price">매수가 (억 MP)</label>
+          <input class="field buy-field" id="buy-price" type="number" step="0.1" min="0.1" max="100000" inputmode="decimal" placeholder="예: 62.5" value="${defaultBuyPrice == null ? "" : evoEscAttr(evoFmt(defaultBuyPrice))}">
+        </div>
+      </div>
+      <button class="buy-btn" id="add-holding-btn" type="button">🛒 내 보유 선수에 추가</button>
+      <div class="buy-msg" id="buy-msg" role="status" aria-live="polite"></div>
+    </div>
     <div class="info-grid">
       <div class="info-box">
         <div class="info-lbl">진화 구분</div>
@@ -2603,6 +2825,10 @@ document.getElementById("player-list").addEventListener("keydown", (e) => {
 
 document.getElementById("close-modal-btn").addEventListener("click", closeModal);
 document.getElementById("detail-body").addEventListener("click", (e) => {
+  if (e.target.closest("#add-holding-btn")) {
+    addHoldingFromModal();
+    return;
+  }
   if (!e.target.closest("#modal-refresh-pick")) return;
   const p = PLAYERS.find(x => x.id === pickedId);
   const tc = timerClassForPlayer(p);
@@ -2620,6 +2846,293 @@ playerModal.addEventListener("click", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
+});
+
+// === 💼 내 보유 선수 · 매도 타이밍 ===
+const HOLDINGS_KEY = "fc_my_holdings_v1";
+const HOLDING_MIN_PRICE = 0.1;
+const HOLDING_MAX_PRICE = 100000;
+let holdingsToastTimer = null;
+
+function normalizeHoldings(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  raw.forEach(h => {
+    if (!h || typeof h !== "object") return;
+    const id = typeof h.id === "string" ? h.id.slice(0, 60) : "";
+    const pid = typeof h.pid === "string" ? h.pid.slice(0, 30) : "";
+    const name = typeof h.name === "string" ? h.name.trim().slice(0, 80) : "";
+    const evo = Number(h.evo);
+    const buyPrice = Number(h.buyPrice);
+    if (!name || !EVO_STAGES.includes(evo)) return;
+    if (!Number.isFinite(buyPrice) || buyPrice < HOLDING_MIN_PRICE || buyPrice > HOLDING_MAX_PRICE) return;
+    const key = `${id || pid || name}|${evo}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({
+      key,
+      id,
+      pid,
+      name,
+      evo,
+      buyPrice: Math.round(buyPrice * 10) / 10,
+      addedAt: typeof h.addedAt === "string" ? h.addedAt : ""
+    });
+  });
+  return out.slice(0, 50);
+}
+function loadHoldings() {
+  try {
+    const raw = localStorage.getItem(HOLDINGS_KEY);
+    if (!raw) return [];
+    return normalizeHoldings(JSON.parse(raw));
+  } catch (e) {
+    return [];
+  }
+}
+let myHoldings = loadHoldings();
+function saveHoldings() {
+  try {
+    localStorage.setItem(HOLDINGS_KEY, JSON.stringify(myHoldings));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function playerForHolding(h) {
+  return PLAYERS.find(p => p.id === h.id) || PLAYERS.find(p => String(p.pid) === String(h.pid)) || null;
+}
+function currentPriceForHolding(h) {
+  const p = playerForHolding(h);
+  if (!p) return null;
+  const ev = evoPricesOf(p);
+  const evv = evoNum(ev[h.evo]);
+  if (evv != null) return evv;
+  return evoNum(p.price);
+}
+function fmtSignedNum(v, digits) {
+  const eps = 0.5 * Math.pow(10, -digits);
+  const n = Math.abs(v) < eps ? 0 : v;
+  return `${n < 0 ? "-" : "+"}${Math.abs(n).toFixed(digits)}`;
+}
+function timingBadge(roi) {
+  if (roi >= 10) return { text: "🟢 지금 팔아도 이득!", cls: "hb-green" };
+  if (roi >= 0) return { text: "🟡 본전권 · 조금 더 대기", cls: "hb-yellow" };
+  if (roi > -15) return { text: "⏳ 목표가까지 대기", cls: "hb-wait" };
+  return { text: "⚠️ 하락 주의", cls: "hb-red" };
+}
+function showHoldingsToast(msg, isErr) {
+  const toast = document.getElementById("holdings-toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.toggle("err", !!isErr);
+  toast.hidden = false;
+  if (holdingsToastTimer) clearTimeout(holdingsToastTimer);
+  holdingsToastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+}
+function copyTextFallback(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+function pickleAlertText(h) {
+  return `${h.name} ${h.evo}진 ${evoFmt(h.buyPrice)}억에 샀어, 매도 타이밍 알려줘!`;
+}
+function copyPickleAlert(h, btn) {
+  const text = pickleAlertText(h);
+  const done = (ok) => {
+    if (ok) {
+      showHoldingsToast("복사됨! 피클 채팅에 붙여넣기", false);
+      if (btn) {
+        btn.textContent = "✅ 복사됨!";
+        setTimeout(() => { if (btn.isConnected) btn.textContent = "🔔 피클 알림"; }, 2000);
+      }
+    } else {
+      showHoldingsToast("⚠️ 복사에 실패했어요. 잠시 후 다시 눌러 주세요.", true);
+    }
+  };
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(copyTextFallback(text)));
+  } else {
+    done(copyTextFallback(text));
+  }
+}
+function removeHolding(key) {
+  const before = myHoldings.length;
+  myHoldings = myHoldings.filter(h => h.key !== key);
+  if (myHoldings.length === before) return;
+  saveHoldings();
+  renderHoldings();
+}
+function renderHoldings() {
+  const listEl = document.getElementById("holdings-list");
+  const countEl = document.getElementById("holdings-count");
+  if (!listEl || !countEl) return;
+  countEl.textContent = `${myHoldings.length}명`;
+  listEl.textContent = "";
+  if (!myHoldings.length) {
+    const empty = document.createElement("div");
+    empty.className = "holdings-empty";
+    empty.textContent = "아직 담은 선수가 없어요. 선수 상세 창에서 '🛒 이 선수 샀어요'를 눌러 담아 보세요!";
+    listEl.appendChild(empty);
+    return;
+  }
+  myHoldings.forEach(h => {
+    const p = playerForHolding(h);
+    const displayName = p ? p.name : h.name;
+    const cur = currentPriceForHolding(h);
+    const item = document.createElement("div");
+    item.className = "holding-item";
+    item.dataset.holdingKey = h.key;
+
+    const top = document.createElement("div");
+    top.className = "holding-top";
+    const idWrap = document.createElement("div");
+    idWrap.className = "holding-id";
+    const nameEl = document.createElement("span");
+    nameEl.className = "holding-name";
+    nameEl.textContent = displayName;
+    const evoEl = document.createElement("span");
+    evoEl.className = "holding-evo";
+    evoEl.textContent = `${h.evo}진`;
+    idWrap.append(nameEl, evoEl);
+    top.appendChild(idWrap);
+
+    const priceEl = document.createElement("div");
+    priceEl.className = "holding-price";
+    priceEl.append("매수 ");
+    const buyB = document.createElement("b");
+    buyB.textContent = `${evoFmt(h.buyPrice)}억`;
+    priceEl.append(buyB, " → 현재 ");
+    const curB = document.createElement("b");
+    curB.textContent = cur == null ? "시세 확인 필요" : `${evoFmt(cur)}억`;
+    priceEl.append(curB);
+    item.append(top, priceEl);
+
+    if (cur != null) {
+      const net = cur * 0.7 - h.buyPrice;
+      const roi = (net / h.buyPrice) * 100;
+      const badge = timingBadge(roi);
+      const badgeEl = document.createElement("span");
+      badgeEl.className = "holding-badge " + badge.cls;
+      badgeEl.textContent = badge.text;
+      top.appendChild(badgeEl);
+
+      const netEl = document.createElement("div");
+      netEl.className = "holding-net " + (net >= 0 ? "pos" : "neg");
+      const lbl = document.createElement("span");
+      lbl.className = "net-lbl";
+      lbl.textContent = "수수료 30% 제외 ";
+      netEl.append(lbl, `${fmtSignedNum(net, 1)}억 (${fmtSignedNum(roi, 1)}%)`);
+      item.appendChild(netEl);
+    } else {
+      const warn = document.createElement("div");
+      warn.className = "holding-net";
+      warn.style.color = "var(--quiet)";
+      warn.textContent = "현재 시세를 확인할 수 없어 손익을 계산하지 못했어요.";
+      item.appendChild(warn);
+    }
+
+    const btns = document.createElement("div");
+    btns.className = "holding-btns";
+    const pickleBtn = document.createElement("button");
+    pickleBtn.type = "button";
+    pickleBtn.className = "holding-btn pickle";
+    pickleBtn.textContent = "🔔 피클 알림";
+    pickleBtn.addEventListener("click", () => copyPickleAlert(h, pickleBtn));
+    const soldBtn = document.createElement("button");
+    soldBtn.type = "button";
+    soldBtn.className = "holding-btn sold";
+    soldBtn.textContent = "팔았어요";
+    soldBtn.setAttribute("aria-label", `${displayName} ${h.evo}진 보유 목록에서 빼기`);
+    soldBtn.addEventListener("click", () => removeHolding(h.key));
+    btns.append(pickleBtn, soldBtn);
+    item.appendChild(btns);
+
+    listEl.appendChild(item);
+  });
+}
+function addHoldingFromModal() {
+  const p = PLAYERS.find(x => x.id === pickedId) || PLAYERS[0];
+  const evoSel = document.getElementById("buy-evo");
+  const priceInput = document.getElementById("buy-price");
+  const msgEl = document.getElementById("buy-msg");
+  if (!p || !evoSel || !priceInput || !msgEl) return;
+  const setMsg = (txt, cls) => {
+    msgEl.textContent = txt;
+    msgEl.className = "buy-msg on " + cls;
+  };
+  const evo = Number(evoSel.value);
+  if (!EVO_STAGES.includes(evo)) {
+    setMsg("⚠️ 진화 단계를 선택해 주세요.", "err");
+    evoSel.focus();
+    return;
+  }
+  const raw = priceInput.value.trim();
+  if (raw === "") {
+    setMsg("⚠️ 매수가를 입력해 주세요.", "err");
+    priceInput.focus();
+    return;
+  }
+  const num = Number(raw);
+  if (!Number.isFinite(num) || num <= 0) {
+    setMsg("⚠️ 매수가는 0.1억 MP 이상의 숫자로 입력해 주세요.", "err");
+    priceInput.focus();
+    return;
+  }
+  if (num < HOLDING_MIN_PRICE) {
+    setMsg("⚠️ 매수가는 0.1억 MP 이상으로 입력해 주세요.", "err");
+    priceInput.focus();
+    return;
+  }
+  if (num > HOLDING_MAX_PRICE) {
+    setMsg(`⚠️ 매수가는 ${HOLDING_MAX_PRICE.toLocaleString()}억 MP 이하로 입력해 주세요.`, "err");
+    priceInput.focus();
+    return;
+  }
+  const buyPrice = Math.round(num * 10) / 10;
+  const key = `${p.id}|${evo}`;
+  const entry = { key, id: p.id, pid: p.pid, name: p.name, evo, buyPrice, addedAt: new Date().toISOString() };
+  const idx = myHoldings.findIndex(h => h.key === key);
+  const prev = myHoldings;
+  myHoldings = idx >= 0
+    ? myHoldings.map((h, i) => (i === idx ? entry : h))
+    : myHoldings.concat(entry);
+  if (!saveHoldings()) {
+    myHoldings = prev;
+    setMsg("⚠️ 저장에 실패했어요. 브라우저 저장 공간을 확인해 주세요.", "err");
+    return;
+  }
+  renderHoldings();
+  setMsg("✅ 내 보유 선수에 추가했어요!", "ok");
+}
+document.getElementById("detail-body").addEventListener("change", (e) => {
+  if (!e.target || e.target.id !== "buy-evo") return;
+  const p = PLAYERS.find(x => x.id === pickedId) || PLAYERS[0];
+  const priceInput = document.getElementById("buy-price");
+  const msgEl = document.getElementById("buy-msg");
+  if (!p || !priceInput) return;
+  const evo = Number(e.target.value);
+  if (!EVO_STAGES.includes(evo)) return;
+  const ev = evoPricesOf(p);
+  const evv = evoNum(ev[evo]);
+  const price = evv != null ? evv : evoNum(p.price);
+  priceInput.value = price != null ? evoFmt(price) : "";
+  if (msgEl) { msgEl.textContent = ""; msgEl.className = "buy-msg"; }
 });
 
 function renderKpis() {
@@ -2761,6 +3274,7 @@ renderCompare();
 renderKpis();
 renderGoal();
 renderPlayers();
+renderHoldings();
 fillCalcForPlayer(PLAYERS.find(x => x.id === pickedId) || PLAYERS[0]);
 
 function switchTab(tab, opts) {
@@ -2935,14 +3449,22 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.20 22:18",
-  text: "🎯 몇 진에 살까? 진화 단계 추천 시스템 추가 — 내 자금 기준 추천 진화 배지 · 상세 팝업에 피모북 실제 진화별(0·3·5·6·7·8진) 가격표"
+  date: "12.20 23:00",
+  text: "💼 내 보유 선수 & 매도 타이밍 알림 연동 추가 — 상세 창에서 산 선수를 담고, 좌측 카드에서 수수료 30% 제외 순수익·매도 타이밍 배지·피클 알림 문구 복사까지"
 };
 // NOTICES_DATA_END
 
 // NEWS_FEED_START
 // 최신순 유지 · 최대 12건
 const NEWS_FEED = [
+  {
+    time: "12.20 23:00",
+    source: "사이트",
+    badge: "업데이트",
+    headline: "💼 내 보유 선수 & 매도 타이밍 알림 연동 추가",
+    summary: "선수 상세 창의 '🛒 이 선수 샀어요'에서 진화 단계·매수가를 담으면 좌측 '💼 내 보유 선수' 카드에서 수수료 30% 제외 순수익·매도 타이밍 배지(🟢/🟡/⏳/⚠️)·🔔 피클 알림 문구 복사를 바로 확인",
+    url: ""
+  },
   {
     time: "12.20 22:18",
     source: "사이트",
