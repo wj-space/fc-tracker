@@ -1888,7 +1888,6 @@ renderCompare();
 renderKpis();
 renderGoal();
 renderPlayers();
-renderDetail();
 fillCalcForPlayer(PLAYERS.find(x => x.id === pickedId) || PLAYERS[0]);
 
 function switchTab(tab) {
@@ -2294,6 +2293,7 @@ function tickTimer() {
   }
   updateModalRefresh(now);
 }
+renderDetail();
 tickTimer();
 setInterval(tickTimer, 1000);
 </script>
