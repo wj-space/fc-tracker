@@ -891,24 +891,24 @@
   <div class="kpi-strip">
     <div class="kpi-card">
       <div class="kpi-lbl">1등 기대 수익</div>
-      <div class="kpi-val pos" id="kpi-top-roi">+20.7%</div>
-      <div class="kpi-sub" id="kpi-top-name">게르트 뮐러</div>
+      <div class="kpi-val pos" id="kpi-top-roi">+78.4%</div>
+      <div class="kpi-sub" id="kpi-top-name">마리오 켐페스</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">급락 저점 찬스</div>
-      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">3명</div>
+      <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">0명</div>
       <div class="kpi-sub">40% 이상 하락</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">자동 관리</div>
-      <div class="kpi-val">매일 · 목요일</div>
+      <div class="kpi-val">2시간마다 · 목요일</div>
       <div class="kpi-sub">피모북 · 넥슨 기준</div>
     </div>
   </div>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">🔔 오늘 알림: 게르트 뮐러 47% 급락 · 밀리토 5진 301억</div>
-    <div class="notice-date" id="notice-date">12.20 14:40</div>
+    <div class="notice-txt" id="notice-txt">🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진 301억 MP</div>
+    <div class="notice-date" id="notice-date">12.20 15:50</div>
   </div>
 
   <section class="timer-card" aria-label="실시간 선수 갱신 타이머">
@@ -952,7 +952,7 @@
     <section class="card">
       <div class="sec-head">
         <h2 class="sec-title">돈 버는 TOP 10</h2>
-        <span class="sec-sub" id="updated-at">12.20 업데이트 · 매일 15:20</span>
+        <span class="sec-sub" id="updated-at">12.20 15:50 · 2시간마다 자동</span>
       </div>
 
       <div class="chips" id="filter-chips">
@@ -973,32 +973,32 @@
     <section class="card" id="calc-card">
       <div class="sec-head">
         <h2 class="sec-title">얼마 남을까? (기본 수수료 30%)</h2>
-        <span class="sec-sub" id="calc-target">게르트 뮐러 · 페이백 제외</span>
+        <span class="sec-sub" id="calc-target">마리오 켐페스 · 페이백 제외</span>
       </div>
 
       <div class="calc-grid">
         <div class="field-wrap">
           <label for="buy-mp">사는 가격 (억)</label>
-          <input class="field" id="buy-mp" type="number" step="0.1" min="0" value="89.9">
+          <input class="field" id="buy-mp" type="number" step="0.1" min="0" value="66.7">
         </div>
         <div class="field-wrap">
           <label for="sell-mp">파는 가격 (억)</label>
-          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="155">
+          <input class="field" id="sell-mp" type="number" step="0.1" min="0" value="170">
         </div>
       </div>
 
       <div class="res-box">
         <div class="res-row">
           <span class="lbl">이 가격 넘어야 본전</span>
-          <span class="val" id="res-be">128.4억 MP</span>
+          <span class="val" id="res-be">95.3억 MP</span>
         </div>
         <div class="res-row">
           <span class="lbl">수수료 빠지고 받는 돈</span>
-          <span class="val" id="res-net">108.5억 MP</span>
+          <span class="val" id="res-net">119.0억 MP</span>
         </div>
         <div class="res-row" style="padding-top:4px;">
           <span class="lbl">내 순수익</span>
-          <span class="res-big pos" id="res-profit">+18.6억 (+20.7%)</span>
+          <span class="res-big pos" id="res-profit">+52.3억 (+78.4%)</span>
         </div>
       </div>
     </section>
@@ -1074,7 +1074,7 @@
   </div>
   <footer class="site-footer">
     데이터 출처: 피모북 (fcbook.info) · 넥슨 FC 모바일 공식 확률표<br>
-    자동 업데이트: 매일 15:20 시세 &amp; 채점 · 목요일 점검 직후 신규 팩
+    자동 업데이트: 2시간마다 시세 · 매일 15:20 채점 · 목요일 점검 직후 신규 팩
   </footer>
   </div>
   </div>
@@ -1082,12 +1082,12 @@
 
 <script>
 // PLAYERS_DATA_START
-const UPDATED_LABEL = "12.20 업데이트 · 매일 15:20";
+const UPDATED_LABEL = "12.20 15:50 · 2시간마다 자동";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 89.9, lowTarget: 135.0, targetPrice: 155.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -47.7, supply: "mid",
-    reason: "오늘 47% 크게 떨어짐 · 다시 오르면 이득!",
+    price: 67.7, lowTarget: 135.0, targetPrice: 155.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -24.7, supply: "mid",
+    reason: "오늘 25% 크게 떨어짐 · 다시 오르면 이득!",
     probNote: "양발+5성 공격수라 저점 찾는 사람이 많아서 다시 오를 가능성이 높아요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
@@ -1095,8 +1095,8 @@ const PLAYERS = [
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 101.0, lowTarget: 148.0, targetPrice: 170.0, prob: 65, horizon: "보통 3~6일 안팎", chg: -45.7, supply: "mid",
-    reason: "오늘 45% 떨어짐 · 싸게 사서 오르기 기다리기",
+    price: 66.7, lowTarget: 148.0, targetPrice: 170.0, prob: 65, horizon: "보통 3~6일 안팎", chg: -34.0, supply: "mid",
+    reason: "오늘 34% 떨어짐 · 싸게 사서 오르기 기다리기",
     probNote: "스탯이 워낙 좋아서 반등할 수 있지만 짝발이라 뮐러보단 천천히 오를 수 있어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
@@ -1104,8 +1104,8 @@ const PLAYERS = [
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 103.0, lowTarget: 145.0, targetPrice: 170.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -42.1, supply: "hard",
-    reason: "오늘 42% 떨어짐 · 양발에 개인기 5성",
+    price: 76.9, lowTarget: 145.0, targetPrice: 170.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -25.3, supply: "hard",
+    reason: "오늘 25% 떨어짐 · 양발에 개인기 5성",
     probNote: "양발 5성 윙어라 좋긴 한데 매물이 적어서 오르는 속도가 들쑥날쑥해요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
     stats: [272, 254, 251, 264, 148, 230],
@@ -1113,9 +1113,9 @@ const PLAYERS = [
   },
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 79.6, lowTarget: 105.0, targetPrice: 130.0, prob: 45, horizon: "1~2일 단기 승부", chg: 65.8, supply: "hard",
-    reason: "오늘 제일 많이 오름 · 고수들도 많이 씀",
-    probNote: "오늘 이미 65%나 올라서 더 갈 수도 있지만, 갑자기 떨어질 위험도 있어서 조심!",
+    price: 109.0, lowTarget: 105.0, targetPrice: 130.0, prob: 45, horizon: "1~2일 단기 승부", chg: 36.9, supply: "hard",
+    reason: "오늘 37% 급등 · 고수들도 많이 씀",
+    probNote: "오늘 이미 37%나 올라서 더 갈 수도 있지만, 갑자기 떨어질 위험도 있어서 조심!",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [263, 257, 253, 258, 167, 249],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
@@ -1158,7 +1158,7 @@ const PLAYERS = [
   },
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
-    price: 26.9, lowTarget: 36.0, targetPrice: 42.0, prob: 70, horizon: "4~7일 안팎", chg: 0, supply: "easy",
+    price: 26.9, lowTarget: 36.0, targetPrice: 42.0, prob: 70, horizon: "4~7일 안팎", chg: 31.2, supply: "easy",
     reason: "별점 8.8점 · 가성비 공격수",
     probNote: "가성비 양발 공격수라 소액 유저들 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
@@ -1619,8 +1619,8 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.20 14:40",
-  text: "🔔 게르트 뮐러 -47.7% 급락! · 목표 밀리토 5진 301억 MP"
+  date: "12.20 15:50",
+  text: "🔔 존 반스 +36.9% 급등 · 켐페스 -34.0% 급락 · 밀리토 5진 301억 MP"
 };
 // NOTICES_DATA_END
 
