@@ -1758,7 +1758,7 @@
       <div class="kpi-card kpi-click" id="kpi-dip" data-kpi-action="dip" role="button" tabindex="0" aria-label="급락 저점 찬스 선수 목록 보기">
         <div class="kpi-lbl kpi-lbl-row"><span>급락 저점 찬스</span><span class="kpi-go">눌러서 보기 ›</span></div>
         <div class="kpi-val" style="color:var(--blue)" id="kpi-dip-cnt">12명</div>
-        <div class="kpi-sub">20% 이상 하락</div>
+        <div class="kpi-sub">어제 20% 이상 하락</div>
       </div>
       <div class="kpi-card kpi-click" id="kpi-count" data-kpi-action="all" role="button" tabindex="0" aria-label="분석 선수 전체 목록 보기">
         <div class="kpi-lbl kpi-lbl-row"><span>분석 선수</span><span class="kpi-go">눌러서 보기 ›</span></div>
@@ -1775,8 +1775,8 @@
   </section>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">📢 영미터 40억대 양발라크5성 영상 &amp; 아자르 확률 현실화(52%) 반영 완료</div>
-    <div class="notice-date" id="notice-date">12.20 23:22</div>
+    <div class="notice-txt" id="notice-txt">🔧 등락률 정비 · 오늘 등락률을 피모북 12.21 03:00 기록가 대비 현재 0진화 시세로 21명 일괄 수정(뮐러 -24.7%→+5.3%) · 25 아이콘 매치 갱신시간(홀수시 21분 5초) 추가</div>
+    <div class="notice-date" id="notice-date">12.21 15:20</div>
   </div>
 
   <section class="timer-card" aria-label="실시간 선수 갱신 타이머" data-collapse-card="timer">
@@ -1875,6 +1875,7 @@
       <div class="tab-hint">
         💡 표시 가격은 <b>피모북(fcbook.info) 0진화 시세</b> 기준 · 오른쪽은 수수료 30% 반영 시 <b>최대 순수익</b>과 <b>최소~최대 수익률</b>이에요.<br>
         📈 그래프는 실제 차트가 아닌 <b>예상 방향 아이콘</b>(PC 표시) · ⚖️ 실전 효율 순 = 최대 수익률 × 매물 여유도 × 오를 확률(참고 지표)<br>
+        📊 등락률은 <b id="chg-basis-label">12.21 03:00</b> 피모북 기록가 대비 현재 0진화 시세 기준 · 📉 급락 저점은 어제 24시간 등락률 기준이에요.<br>
         ⏰ 선수 카드를 누르면 그 선수의 <b>시세 갱신시간</b>과 다음 갱신까지 남은 시간도 팝업에 보여줘요.
       </div>
 
@@ -2016,213 +2017,216 @@ const DATA_META = {
   status: "ok"
 };
 const UPDATED_LABEL = "12.21 15:00 확인 · 2시간마다 자동";
+// CHG_BASE_LABEL: 등락률(chg)의 기준 시각. 피모북 선수 페이지 시세 동향의 최신 03:00 기록가(refPrice)를 기준으로 현재 0진화 시세와 비교합니다.
+// PLAYERS 필드: price=현재 0진화 시세(억 MP) · refPrice=CHG_BASE_LABEL 시점 피모북 기록가 · chg=(price/refPrice-1)×100 · prevChg=어제 24시간(전일 03:00→당일 03:00) 등락률(급락 저점 필터 기준).
+const CHG_BASE_LABEL = "12.21 03:00";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 71.3, lowTarget: 95.0, targetPrice: 114.0, prob: 75, horizon: "보통 2~5일 안팎", chg: -24.7, supply: "mid",
+    price: 71.3, lowTarget: 95.0, targetPrice: 114.0, prob: 75, horizon: "보통 2~5일 안팎", chg: 5.3, refPrice: 67.7, prevChg: -24.7, supply: "mid",
     evoPrices: { 0: 71.3, 3: 154, 5: 428, 6: 856, 7: 2560, 8: 4260 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 25% 떨어짐 · 95~114억선 단기 반등 노리기",
-    probNote: "양발+5성 공격수라 저점을 찾는 수요가 있지만, 급락 직후라 95~114억선 반등을 보수적으로 잡았어요.",
+    reason: "어제 -24.7% 급락 후 71.3억(+5.3%) 반등 · 95~114억선 회복 기대",
+    probNote: "어제 25% 급락(89.9→67.7억) 뒤 오늘 71.3억(+5.3%)으로 반등했어요. 양발+5성 공격수라 저점을 찾는 수요가 있지만, 아직 급락 직후라 95~114억선 반등을 보수적으로 잡았어요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 54.2, lowTarget: 71.5, targetPrice: 85.5, prob: 65, horizon: "보통 3~6일 안팎", chg: -34.0, supply: "mid",
+    price: 54.2, lowTarget: 71.5, targetPrice: 85.5, prob: 65, horizon: "보통 3~6일 안팎", chg: -18.7, refPrice: 66.7, prevChg: -34.0, supply: "mid",
     evoPrices: { 0: 54.2, 3: 197, 5: 548, 6: 882, 7: 1700, 8: 4370 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 34% 떨어짐 · 71.5~85.5억선 단기 반등 노리기",
-    probNote: "스탯은 좋지만 짝발이라 반등 속도가 느릴 수 있어요. 추가 하락 뒤라 71.5~85.5억선 반등을 보수적으로 봤어요.",
+    reason: "어제 -34.0% 급락 후 오늘 54.2억(-18.7%) 추가 하락 · 71.5~85.5억선 반등 노리기",
+    probNote: "스탯은 좋지만 짝발이라 반등 속도가 느릴 수 있어요. 어제 34% 급락한 뒤 오늘 54.2억까지 18.7% 더 빠졌고, 추가 하락 뒤라 71.5~85.5억선 반등을 보수적으로 봤어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "hoeness", pid: "22902953", name: "울리 회네스", meta: "149 RW · HERO & UH24",
-    price: 81.3, lowTarget: 106.0, targetPrice: 125.0, prob: 60, horizon: "보통 4~7일 안팎", chg: -25.3, supply: "hard",
+    price: 81.3, lowTarget: 106.0, targetPrice: 125.0, prob: 60, horizon: "보통 4~7일 안팎", chg: 5.7, refPrice: 76.9, prevChg: -25.3, supply: "hard",
     evoPrices: { 0: 81.3, 3: 177, 5: 304, 6: 607, 7: 1610, 8: 4260 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 25% 떨어짐 · 양발에 개인기 5성",
-    probNote: "양발 5성 윙어라 수요는 있지만 매물이 적어 등락이 들쑥날쑥해요. 106~125억선 반등을 예상해요.",
+    reason: "어제 -25.3% 급락 후 81.3억(+5.7%) 반등 · 양발에 개인기 5성",
+    probNote: "어제 25% 급락(103→76.9억) 뒤 오늘 81.3억(+5.7%)으로 반등했어요. 양발 5성 윙어라 수요는 있지만 매물이 적어 등락이 들쑥날쑥해요. 106~125억선 반등을 예상해요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "181cm · 76kg",
     stats: [272, 254, 251, 264, 148, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "두 번째 활력"]
   },
   {
     id: "barnes", pid: "22902466", name: "존 반스", meta: "145 LW · Champions 26",
-    price: 112, lowTarget: 149.0, targetPrice: 169.5, prob: 45, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 36.9, supply: "hard",
+    price: 112, lowTarget: 149.0, targetPrice: 169.5, prob: 45, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 2.8, refPrice: 109.0, prevChg: 36.9, supply: "hard",
     evoPrices: { 0: 112, 3: 130, 5: 167, 6: 185, 7: 234, 8: 340 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 37% 급등 · 고점 추격은 조심!",
-    probNote: "오늘 이미 37% 올라 추가 상승 여력과 급락 위험이 둘 다 커요. 149~169.5억선을 노리되 고점 추격은 조심하세요.",
+    reason: "어제 +36.9% 급등 후 오늘 112억(+2.8%) · 고점 추격은 조심!",
+    probNote: "어제 37% 급등(79.6→109억) 후 오늘 112억(+2.8%)으로 더 올랐어요. 149~169.5억선을 노리되 추가 상승 여력과 급락 위험이 둘 다 커서 고점 추격은 조심하세요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [263, 257, 253, 258, 167, 249],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "아웃사이드 슈팅"]
   },
   {
     id: "park", pid: "22902905", name: "박지성", meta: "148 CM · HERO & UH24",
-    price: 67.1, lowTarget: 94.5, targetPrice: 107.5, prob: 72, horizon: "5~10일 천천히", chg: 0, supply: "easy",
+    price: 67.1, lowTarget: 94.5, targetPrice: 107.5, prob: 72, horizon: "5~10일 천천히", chg: 7.4, refPrice: 62.5, prevChg: 11.6, supply: "easy",
     evoPrices: { 0: 67.1, 3: 78, 5: 114, 6: 133, 7: 188, 8: 277 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "인기 많음 · 5진화 114억 정도",
-    probNote: "실제로 쓰는 사람이 많아서 가격이 잘 안 무너지고 천천히 오르기 좋아요.",
+    reason: "오늘 67.1억(+7.4%) 상승 · 인기 많음 · 5진화 114억 정도",
+    probNote: "오늘 62.5억에서 67.1억(+7.4%)으로 올랐고, 실제로 쓰는 사람이 많아서 가격이 잘 안 무너지고 천천히 오르기 좋아요.",
     foot: "5 / 5 (양발)", skill: "4성 라 크로케타", work: "높음 / 높음", body: "178cm · 73kg",
     stats: [259, 252, 257, 260, 240, 244],
     traits: ["화려한 개인기", "중거리 슛 선호", "플레이메이커", "두 번째 활력"]
   },
   {
     id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
-    price: 112, lowTarget: 150.0, targetPrice: 175.0, prob: 78, horizon: "5~8일 안팎", chg: 0, supply: "mid",
+    price: 112, lowTarget: 150.0, targetPrice: 175.0, prob: 78, horizon: "5~8일 안팎", chg: 0, refPrice: 112, prevChg: 0, supply: "mid",
     evoPrices: { 0: 112, 3: 139, 5: 168, 6: 186, 7: 236, 8: 325 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "별점 9.8점 · 써본 사람들 칭찬 많음",
-    probNote: "리뷰 평점 9.8점이라 인기가 꾸준해서 안정적으로 오를 확률이 높아요.",
+    reason: "오늘 112억 그대로 · 별점 9.8점 · 써본 사람들 칭찬 많음",
+    probNote: "리뷰 평점 9.8점이라 인기가 꾸준해서 안정적으로 오를 확률이 높아요. 오늘 시세는 112억 그대로예요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
     stats: [259, 259, 247, 259, 159, 229],
     traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "두 번째 활력"]
   },
   {
     id: "cruyff", pid: "22901501", name: "요한 크루이프", meta: "143 CAM · CL26",
-    price: 37.7, lowTarget: 51.5, targetPrice: 59.5, prob: 74, horizon: "4~7일 안팎", chg: 0, supply: "easy",
+    price: 37.7, lowTarget: 51.5, targetPrice: 59.5, prob: 74, horizon: "4~7일 안팎", chg: 2.7, refPrice: 36.7, prevChg: 0, supply: "easy",
     evoPrices: { 0: 37.7, 3: 41.8, 5: 50, 6: 56.6, 7: 75.6, 8: 104 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "가격 적당하고 찾는 사람이 계속 있음",
-    probNote: "찾는 사람이 계속 있어서 크게 안 떨어지고 조금씩 오르기 좋은 카드예요.",
+    reason: "오늘 37.7억(+2.7%) 소폭 상승 · 가격 적당하고 찾는 사람이 계속 있음",
+    probNote: "오늘 36.7억에서 37.7억(+2.7%)으로 소폭 올랐어요. 찾는 사람이 계속 있어서 크게 안 떨어지고 조금씩 오르기 좋은 카드예요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 낮음", body: "180cm · 71kg",
     stats: [257, 255, 253, 257, 160, 222],
     traits: ["예리한 감아차기", "긴 패스 선호", "플레이메이커", "아웃사이드 슈팅"]
   },
   {
     id: "kaka", pid: "22902455", name: "카카", meta: "146 CAM · Champions 26",
-    price: 26.8, lowTarget: 37.0, targetPrice: 42.5, prob: 76, horizon: "3~6일 안팎", chg: 0, supply: "easy",
+    price: 26.8, lowTarget: 37.0, targetPrice: 42.5, prob: 76, horizon: "3~6일 안팎", chg: 8.5, refPrice: 24.7, prevChg: -14.8, supply: "easy",
     evoPrices: { 0: 26.8, 3: 36.2, 5: 49.7, 6: 58.1, 7: 80.1, 8: 122 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "20억대라 부담 적음 · 5진화 50억 안팎",
-    probNote: "20억대라 부담 없이 사는 사람이 많아서 회전이 빠르고 잘 올라요.",
+    reason: "오늘 26.8억(+8.5%) 상승 · 20억대라 부담 적음 · 5진화 50억 안팎",
+    probNote: "어제 15% 하락(29→24.7억) 뒤 오늘 26.8억(+8.5%)으로 반등했어요. 20억대라 부담 없이 사는 사람이 많아서 회전이 빠르고 잘 올라요.",
     foot: "5 / 5 (양발)", skill: "5성 룰렛", work: "높음 / 보통", body: "186cm · 78kg",
     stats: [265, 260, 260, 263, 167, 217],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "화려한 개인기", "긴 패스 선호"]
   },
   {
     id: "rush", pid: "22902465", name: "이언 러시", meta: "145 ST · Champions 26",
-    price: 28.8, lowTarget: 36.0, targetPrice: 42.0, prob: 70, horizon: "4~7일 안팎", chg: 31.2, supply: "easy",
+    price: 28.8, lowTarget: 36.0, targetPrice: 42.0, prob: 70, horizon: "4~7일 안팎", chg: 7.1, refPrice: 26.9, prevChg: 31.2, supply: "easy",
     evoPrices: { 0: 28.8, 3: 35.4, 5: 44.4, 6: 49.2, 7: 62.4, 8: 86.1 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "별점 8.8점 · 가성비 공격수",
-    probNote: "가성비 양발 공격수라 소액 유저들 수요가 꾸준해요.",
+    reason: "오늘 28.8억(+7.1%) 상승 · 별점 8.8점 가성비 공격수",
+    probNote: "어제 31% 급등(20.5→26.9억) 뒤 오늘 28.8억(+7.1%)으로 더 올랐어요. 가성비 양발 공격수라 소액 유저들 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "180cm · 79kg",
     stats: [258, 260, 229, 251, 149, 245],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
   },
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
-    price: 11.3, lowTarget: 15.5, targetPrice: 18.0, prob: 80, horizon: "1~3일 빠른 회전", chg: 0, supply: "easy",
+    price: 11.3, lowTarget: 15.5, targetPrice: 18.0, prob: 80, horizon: "1~3일 빠른 회전", chg: 5.6, refPrice: 10.7, prevChg: 14.0, supply: "easy",
     evoPrices: { 0: 11.3, 3: 22.8, 5: 47.2, 6: 60.9, 7: 77.3, 8: 113 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "10억대라 여러 장 사서 굴리기 좋음",
-    probNote: "10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 제일 좋아요.",
+    reason: "오늘 11.3억(+5.6%) 상승 · 10억대라 여러 장 사서 굴리기 좋음",
+    probNote: "어제 14% 상승(9.4→10.7억) 뒤 오늘 11.3억(+5.6%)으로 더 올랐어요. 10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 제일 좋아요.",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
     stats: [255, 252, 263, 252, 235, 247],
     traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
   },
   {
     id: "gehi", pid: "22513705", name: "마크 게히", meta: "147 CB · RVS27",
-    price: 15.5, lowTarget: 20.5, targetPrice: 24.5, prob: 55, horizon: "보통 3~6일 안팎", chg: -42.1, supply: "easy",
+    price: 15.5, lowTarget: 20.5, targetPrice: 24.5, prob: 55, horizon: "보통 3~6일 안팎", chg: 28.1, refPrice: 12.1, prevChg: -42.1, supply: "easy",
     evoPrices: { 0: 15.5, 3: 21, 5: 47.5, 6: 68.4, 7: 86.8, 8: 122 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "급락(42%) 뒤 15.5억까지 반등 · 20.5~24.5억선 지켜보기",
-    probNote: "오늘 42% 빠지며 급락 1위(12.1억)가 됐다가 15.5억까지 +28% 반등했어요. 양발 5/5에 속도 256·수비 261·피지컬 259로 147 CB 치고 스탯이 좋지만, 개인기 2성이라 수비 전용 카드로 수요가 한정돼요. 반등분을 이미 받아 추가 상승 기대는 낮춰 잡았어요.",
+    reason: "어제 -42.1% 급락 뒤 오늘 15.5억(+28.1%) 반등 · 20.5~24.5억선 지켜보기",
+    probNote: "어제 42% 빠지며 급락 1위(12.1억)가 됐다가 오늘 15.5억(+28.1%)까지 반등했어요. 양발 5/5에 속도 256·수비 261·피지컬 259로 147 CB 치고 스탯이 좋지만, 개인기 2성이라 수비 전용 카드로 수요가 한정돼요. 반등분을 이미 받아 추가 상승 기대는 낮춰 잡았어요.",
     foot: "5 / 5 (양발)", skill: "2성 룰렛", work: "보통 / 높음", body: "182cm · 80kg",
     stats: [256, 176, 232, 251, 261, 259],
     traits: ["강력한 헤더", "화려한 걷어내기"]
   },
   {
     id: "vialli", pid: "22902969", name: "잔루카 비알리", meta: "147 ST · HERO & UH24",
-    price: 13.1, lowTarget: 17.5, targetPrice: 20.5, prob: 67, horizon: "보통 2~5일 안팎", chg: -31.0, supply: "easy",
+    price: 13.1, lowTarget: 17.5, targetPrice: 20.5, prob: 67, horizon: "보통 2~5일 안팎", chg: 3.1, refPrice: 12.7, prevChg: -31.0, supply: "easy",
     evoPrices: { 0: 13.1, 3: 25, 5: 60.7, 6: 82.9, 7: 107, 8: 208 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 31% 급락 · 양발 5/5 147 ST 가성비",
-    probNote: "양발 5/5에 슈팅 264·속도 264, 체력 5성(90)인 147 스트라이커예요. 오늘 31% 빠져 13억대가 되면서 가볍게 단타 치기 좋은 가격대가 됐어요.",
+    reason: "어제 -31.0% 급락 후 오늘 13.1억(+3.1%) 소폭 반등 · 양발 5/5 147 ST 가성비",
+    probNote: "양발 5/5에 슈팅 264·속도 264, 체력 5성(90)인 147 스트라이커예요. 어제 31% 급락한 뒤 오늘 13.1억(+3.1%)으로 소폭 반등해 가볍게 단타 치기 좋은 가격대가 됐어요.",
     foot: "5 / 5 (양발)", skill: "3성 룰렛", work: "높음 / 보통", body: "180cm · 77kg",
     stats: [264, 264, 234, 257, 162, 238],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
   },
   {
     id: "aimar", pid: "22902965", name: "파블로 아이마르", meta: "148 CAM · HERO & UH24",
-    price: 21.2, lowTarget: 28.0, targetPrice: 33.5, prob: 68, horizon: "보통 3~6일 안팎", chg: -36.4, supply: "easy",
+    price: 21.2, lowTarget: 28.0, targetPrice: 33.5, prob: 68, horizon: "보통 3~6일 안팎", chg: -6.6, refPrice: 22.7, prevChg: -36.4, supply: "easy",
     evoPrices: { 0: 21.2, 3: 36.3, 5: 117, 6: 221, 7: 528, 8: 1500 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 36% 급락 · 148 CAM 민첩 268",
-    probNote: "148 아이콘 CAM인데 오늘 36% 빠져 21억대까지 내려왔어요. 패스·민첩이 266·268로 높고 감아차기와 아웃사이드 슈팅 특성까지 있어 저점 매수 여지를 봤어요.",
+    reason: "어제 -36.4% 급락 후 오늘 21.2억(-6.6%) 추가 하락 · 148 CAM 민첩 268",
+    probNote: "148 아이콘 CAM인데 어제 36% 급락한 뒤 오늘 21.2억(-6.6%)까지 더 내려왔어요. 패스·민첩이 266·268로 높고 감아차기와 아웃사이드 슈팅 특성까지 있어 저점 매수 여지를 봤어요.",
     foot: "4 / 5 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "170cm · 62kg",
     stats: [266, 250, 266, 268, 179, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "화려한 패스"]
   },
   {
     id: "dunga", pid: "22902976", name: "둥가", meta: "147 CDM · RVS27",
-    price: 10.8, lowTarget: 14.0, targetPrice: 17.0, prob: 66, horizon: "보통 3~6일 안팎", chg: -34.8, supply: "easy",
+    price: 10.8, lowTarget: 14.0, targetPrice: 17.0, prob: 66, horizon: "보통 3~6일 안팎", chg: -16.3, refPrice: 12.9, prevChg: -34.8, supply: "easy",
     evoPrices: { 0: 10.8, 3: 22.4, 5: 50.2, 6: 58.7, 7: 74.5, 8: 186 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 35% 급락 · 개인기 5성 수비형 미드필더",
-    probNote: "브라질 레전드 CDM으로 개인기 5성에 체력 5성(91), 패스 257이에요. 오늘 35% 빠져 10억대라 가격 부담이 적고 거래 회전이 빨라요.",
+    reason: "어제 -34.8% 급락 후 오늘 10.8억(-16.3%) 추가 하락 · 개인기 5성 수비형 미드필더",
+    probNote: "브라질 레전드 CDM으로 개인기 5성에 체력 5성(91), 패스 257이에요. 어제 35% 급락한 뒤 오늘 10.8억(-16.3%)까지 더 빠져 10억대라 가격 부담이 적고 거래 회전이 빨라요.",
     foot: "4 / 5 (짝발)", skill: "5성 힐투힐", work: "보통 / 높음", body: "177cm · 75kg",
     stats: [250, 236, 257, 256, 253, 250],
     traits: ["화려한 개인기", "긴 패스 선호", "두 번째 활력", "화려한 걷어내기"]
   },
   {
     id: "papin", pid: "22902804", name: "파팽", meta: "150 ST · HERO & UH24",
-    price: 49.7, lowTarget: 65.0, targetPrice: 78.0, prob: 68, horizon: "보통 4~7일 안팎", chg: -34.0, supply: "mid",
+    price: 49.7, lowTarget: 65.0, targetPrice: 78.0, prob: 68, horizon: "보통 4~7일 안팎", chg: -18.9, refPrice: 61.3, prevChg: -34.0, supply: "mid",
     evoPrices: { 0: 49.7, 3: 129, 5: 417, 6: 833, 7: 2490, 8: 5700 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 34% 급락 · 150 OVR 아이콘 ST",
-    probNote: "150 OVR에 슈팅 271·속도 267인 아이콘 스트라이커가 하루 만에 34% 빠졌어요. 다만 50억 안팎 고가 카드라 원하는 가격에 팔기까지 시간이 걸릴 수 있어요.",
+    reason: "어제 -34.0% 급락 후 오늘 49.7억(-18.9%) 추가 하락 · 150 OVR 아이콘 ST",
+    probNote: "150 OVR에 슈팅 271·속도 267인 아이콘 스트라이커가 어제 34% 빠진 데 이어 오늘 49.7억(-18.9%)까지 더 내려왔어요. 다만 50억 안팎 고가 카드라 원하는 가격에 팔기까지 시간이 걸릴 수 있어요.",
     foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 보통", body: "176cm · 72kg",
     stats: [267, 271, 234, 262, 163, 244],
     traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "패스 마스터"]
   },
   {
     id: "maradona", pid: "22902957", name: "D. 마라도나", meta: "149 CAM · RVS27",
-    price: 92.9, lowTarget: 121.0, targetPrice: 145.0, prob: 71, horizon: "보통 4~8일 안팎", chg: -31.9, supply: "hard",
+    price: 92.9, lowTarget: 121.0, targetPrice: 145.0, prob: 71, horizon: "보통 4~8일 안팎", chg: -14.8, refPrice: 109.0, prevChg: -31.9, supply: "hard",
     evoPrices: { 0: 92.9, 3: 249, 5: 421, 6: 468, 7: 1400, 8: 4200 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 32% 급락 · 149 마라도나 저점",
-    probNote: "149 OVR 마라도나가 160억에서 109억까지 내렸다가 92.9억까지 더 내려왔어요. 속도·슈팅·패스·민첩이 266~269로 최상위라 수요는 꾸준하지만, 90억대 고가 카드라 거래가 천천히 체결돼요.",
+    reason: "어제 -31.9% 급락 후 오늘 92.9억(-14.8%) 추가 하락 · 149 마라도나 저점",
+    probNote: "149 OVR 마라도나가 어제 160억에서 109억(-31.9%)으로 급락한 뒤 오늘 92.9억(-14.8%)까지 더 내려왔어요. 속도·슈팅·패스·민첩이 266~269로 최상위라 수요는 꾸준하지만, 90억대 고가 카드라 거래가 천천히 체결돼요.",
     foot: "5 / 4 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "165cm · 70kg",
     stats: [268, 266, 266, 269, 164, 242],
     traits: ["얼리 크로스 선호", "화려한 개인기", "중거리 슛 선호", "플레이메이커"]
   },
   {
     id: "iniesta", pid: "22902958", name: "이니에스타", meta: "148 CAM · RVS27",
-    price: 36.5, lowTarget: 47.5, targetPrice: 56.5, prob: 70, horizon: "보통 3~7일 안팎", chg: -30.7, supply: "mid",
+    price: 36.5, lowTarget: 47.5, targetPrice: 56.5, prob: 70, horizon: "보통 3~7일 안팎", chg: -10.1, refPrice: 40.6, prevChg: -30.7, supply: "mid",
     evoPrices: { 0: 36.5, 3: 52.8, 5: 128, 6: 167, 7: 212, 8: 292 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 31% 급락 · 양발 5/5 148 CAM",
-    probNote: "양발 5/5에 개인기 5성, 패스·민첩 265·266인 148 CAM이에요. 58억대에서 36.5억까지 빠졌지만 체력이 207로 낮아 교체 카드로 쓰는 수요가 많아요.",
+    reason: "어제 -30.7% 급락 후 오늘 36.5억(-10.1%) 추가 하락 · 양발 5/5 148 CAM",
+    probNote: "양발 5/5에 개인기 5성, 패스·민첩 265·266인 148 CAM이에요. 어제 58.6억에서 40.6억(-30.7%)으로 빠진 뒤 오늘 36.5억(-10.1%)까지 더 내려왔지만, 체력이 207로 낮아 교체 카드로 쓰는 수요가 많아요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "171cm · 68kg",
     stats: [262, 249, 265, 266, 206, 207],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "플레이메이커"]
   },
   {
     id: "rodri", pid: "22513700", name: "로드리", meta: "147 CDM · RVS27",
-    price: 22.3, lowTarget: 29.5, targetPrice: 35.5, prob: 74, horizon: "보통 2~5일 안팎", chg: -26.1, supply: "easy",
+    price: 22.3, lowTarget: 29.5, targetPrice: 35.5, prob: 74, horizon: "보통 2~5일 안팎", chg: -8.2, refPrice: 24.3, prevChg: -26.1, supply: "easy",
     evoPrices: { 0: 22.3, 3: 30.8, 5: 58.8, 6: 68.7, 7: 89.2, 8: 238 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 26% 하락 · 양발 5/5 147 CDM",
-    probNote: "양발 5/5에 활동량 높음/높음, 체력 91인 147 CDM이에요. 수비 259·피지컬 261로 중앙을 단단히 잡아줘서 실사용 수요가 꾸준해요.",
+    reason: "어제 -26.1% 급락 후 오늘 22.3억(-8.2%) 하락 · 양발 5/5 147 CDM",
+    probNote: "양발 5/5에 활동량 높음/높음, 체력 91인 147 CDM이에요. 어제 26% 급락(32.9→24.3억) 뒤 오늘 22.3억(-8.2%)으로 조금 더 내렸지만 수비 259·피지컬 261로 중앙을 단단히 잡아줘서 실사용 수요가 꾸준해요.",
     foot: "5 / 5 (양발)", skill: "4성 룰렛", work: "높음 / 높음", body: "190cm · 82kg",
     stats: [246, 252, 257, 255, 259, 261],
     traits: ["중거리 슛 선호", "화려한 걷어내기"]
   },
   {
     id: "carrick", pid: "22902975", name: "마이클 캐릭", meta: "147 CM · HERO & UH24",
-    price: 19.7, lowTarget: 26.0, targetPrice: 31.5, prob: 70, horizon: "보통 3~6일 안팎", chg: -24.1, supply: "easy",
+    price: 19.7, lowTarget: 26.0, targetPrice: 31.5, prob: 70, horizon: "보통 3~6일 안팎", chg: 13.9, refPrice: 17.3, prevChg: -24.1, supply: "easy",
     evoPrices: { 0: 19.7, 3: 26.6, 5: 47.1, 6: 55.1, 7: 89.6, 8: 268 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 24% 하락 · 패스 260 중앙 미드필더",
-    probNote: "패스 260·수비 256에 활동량 높음/높음이라 CM·CDM 둘 다 볼 수 있는 카드예요. 147 HERO치고 19억대라 부담이 적어 저점 수요가 받쳐줘요.",
+    reason: "어제 -24.1% 급락 후 오늘 19.7억(+13.9%) 반등 · 패스 260 중앙 미드필더",
+    probNote: "패스 260·수비 256에 활동량 높음/높음이라 CM·CDM 둘 다 볼 수 있는 카드예요. 어제 24% 급락한 뒤 오늘 19.7억(+13.9%)으로 반등했고, 147 HERO치고 19억대라 부담이 적어 저점 수요가 받쳐줘요.",
     foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 높음", body: "188cm · 74kg",
     stats: [252, 247, 260, 259, 256, 242],
     traits: ["긴 패스 선호", "중거리 슛 선호", "패스 마스터", "두 번째 활력"]
   },
   {
     id: "dembele", pid: "22513507", name: "우스만 뎀벨레", meta: "147 ST · Ballon d'Or26",
-    price: 21.2, lowTarget: 28.0, targetPrice: 32.5, prob: 48, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 27.7, supply: "mid",
+    price: 21.2, lowTarget: 28.0, targetPrice: 32.5, prob: 48, horizon: "1~2일 단기 승부 · 변동성 큼", chg: 0, refPrice: 21.2, prevChg: 27.7, supply: "mid",
     evoPrices: { 0: 21.2, 3: 30.1, 5: 51.9, 6: 57.6, 7: 96.4, 8: 133 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "오늘 28% 급등 · 고점 추격은 조심!",
-    probNote: "오늘 28% 올라 21.2억이 됐어요. 양발 5/5에 속도 267·민첩 266이라 인기는 많지만 급등 직후라 고점 추격은 조심하고, 28~32.5억선을 기다리는 게 안전해요.",
+    reason: "어제 +27.7% 급등 후 오늘 21.2억 변동 없음 · 고점 추격은 조심!",
+    probNote: "어제 28% 급등(16.6→21.2억) 후 오늘은 21.2억 그대로예요. 양발 5/5에 속도 267·민첩 266이라 인기는 많지만 급등 직후라 고점 추격은 조심하고, 28~32.5억선을 기다리는 게 안전해요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "178cm · 67kg",
     stats: [267, 259, 252, 266, 175, 224],
     traits: ["예리한 감아차기", "화려한 개인기"]
   },
   {
     id: "hazard", pid: "22902353", name: "에덴 아자르", meta: "145 LM · SS26 ICON",
-    price: 56.9, lowTarget: 75.0, targetPrice: 89.5, prob: 48, horizon: "보통 4~7일 안팎", chg: 2.0, supply: "mid",
+    price: 56.9, lowTarget: 75.0, targetPrice: 89.5, prob: 48, horizon: "보통 4~7일 안팎", chg: 21.1, refPrice: 47.0, prevChg: 2.0, supply: "mid",
     evoPrices: { 0: 56.9, 3: 65, 5: 77.8, 6: 86.3, 7: 109, 8: 151 }, // 피모북 실제 시세 · 12.21 15:00 조회
-    reason: "서머 스페셜 26 아이콘 · 양발 5/5 드리블형 LM",
-    probNote: "약 1개월 전 영미터 추천 무과금 가성비 카드(양발 5/5·라크 5성 실수요 탄탄). 다만 최근 47억→56.9억으로 21% 오른 뒤라 추격 매수는 조심하고, 구시즌 145라 실사용 겸용으로 보는 게 안전해요.",
+    reason: "오늘 47억→56.9억(+21.1%) 급등 · 서머 스페셜 26 아이콘 양발 5/5 LM",
+    probNote: "약 1개월 전 영미터 추천 무과금 가성비 카드(양발 5/5·라크 5성 실수요 탄탄). 다만 오늘 47억→56.9억(+21.1%)으로 크게 오른 뒤라 추격 매수는 조심하고, 구시즌 145라 실사용 겸용으로 보는 게 안전해요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "175cm · 74kg",
     stats: [262, 252, 251, 262, 142, 217],
     traits: ["화려한 개인기", "플레이메이커", "패스 마스터", "화려한 패스"]
@@ -2230,7 +2234,7 @@ const PLAYERS = [
 ];
 // PLAYERS_DATA_END
 
-// === 🎯 진화 단계별 실제 시세 (피모북 https://fcbook.info/player/{pid} · 2026-12-21 13:00 조회) ===
+// === 🎯 진화 단계별 실제 시세 (피모북 https://fcbook.info/player/{pid} · 2026-12-21 15:00 조회) ===
 // PLAYERS_DATA_START~END 구간은 2시간 자동 업데이트가 다시 쓰기 때문에,
 // 혹시 선수 객체의 evoPrices가 빠지더라도 이 pid 기준 표로 항상 복구합니다.
 // 단위: 억 MP · 피모북 선수 페이지 '진화별 가격'의 실제 표시값 (피모북에 없는 단계는 null)
@@ -2528,6 +2532,7 @@ const PLAYER_TIMER_BY_PID = {
 };
 
 document.getElementById("updated-at").textContent = UPDATED_LABEL;
+document.getElementById("chg-basis-label").textContent = CHG_BASE_LABEL;
 
 // 입력값 검증 상수 (억 MP) — 빈칸·음수·비정상 큰 숫자 차단
 const MAX_MP_INPUT = 100000;
@@ -2635,8 +2640,12 @@ let filter = "all";
 let pickedId = "park";
 let bestRoiId = null;
 const DIP_THRESHOLD = -20;
+// 급락 저점 필터는 "어제 24시간 등락률"(prevChg) 기준 — 당일 chg(03:00 대비)와 분리
+function dipChgOf(p) {
+  return typeof p.prevChg === "number" && Number.isFinite(p.prevChg) ? p.prevChg : p.chg;
+}
 function dipCount() {
-  return PLAYERS.filter(p => validatePlayerData(p).valid && p.chg <= DIP_THRESHOLD).length;
+  return PLAYERS.filter(p => validatePlayerData(p).valid && dipChgOf(p) <= DIP_THRESHOLD).length;
 }
 function syncFilterChips() {
   document.querySelectorAll("#filter-chips .chip").forEach(c => c.classList.toggle("on", c.dataset.filter === filter));
@@ -2689,7 +2698,7 @@ function renderPlayers() {
 
   let list = enriched.filter(p => {
     if (filter === "afford" && p.price > budget) return false;
-    if (filter === "dip" && p.chg > DIP_THRESHOLD) return false;
+    if (filter === "dip" && dipChgOf(p) > DIP_THRESHOLD) return false;
     return true;
   });
 
@@ -2698,7 +2707,7 @@ function renderPlayers() {
   } else if (filter === "eff") {
     list.sort((a, b) => b.effScore - a.effScore);
   } else if (filter === "dip") {
-    list.sort((a, b) => a.chg - b.chg || b.roi - a.roi);
+    list.sort((a, b) => dipChgOf(a) - dipChgOf(b) || b.roi - a.roi);
   } else {
     list.sort((a, b) => b.roi - a.roi);
   }
@@ -2715,7 +2724,7 @@ function renderPlayers() {
   const subEl = document.getElementById("list-sub");
   if (subEl) {
     subEl.textContent = (filter === "dip"
-      ? `피모북 ${validPlayers.length}명 분석 중 · 📉 20% 이상 급락 ${dips}명 (하락폭 큰 순)`
+      ? `피모북 ${validPlayers.length}명 분석 중 · 📉 어제 20% 이상 급락 ${dips}명 (하락폭 큰 순)`
       : showAll
         ? `피모북 ${validPlayers.length}명 분석 중 · 전체 ${PLAYERS.length}명 표시`
         : filter === "eff"
@@ -2734,7 +2743,7 @@ function renderPlayers() {
   const el = document.getElementById("player-list");
   if (list.length === 0) {
     const emptyMsg = filter === "dip"
-      ? `오늘 20% 이상 급락한 선수가 없어요.<br><b>'수익률 높은 순'</b>을 눌러 전체 목록을 보세요!`
+      ? `어제 20% 이상 급락한 선수가 없어요.<br><b>'수익률 높은 순'</b>을 눌러 전체 목록을 보세요!`
       : `내 자금(${budget}억 MP)으로 바로 살 수 있는 선수가 없어요.<br>자금을 올리거나 <b>'수익률 높은 순'</b>을 눌러 보세요!`;
     el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px; line-height:1.6;">${emptyMsg}</div>`;
     return;
@@ -2757,7 +2766,7 @@ function renderPlayers() {
       `;
     }
     const rank = idx + 1;
-    const chgStr = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : `가격 그대로`;
+    const chgStr = p.chg > 0 ? `${CHG_BASE_LABEL} 대비 ▲${p.chg}%` : p.chg < 0 ? `${CHG_BASE_LABEL} 대비 ▼${Math.abs(p.chg)}%` : `${CHG_BASE_LABEL} 대비 변동 없음`;
     const sign = p.profit >= 0 ? "+" : "";
     const fmtSigned = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}`;
     const fmtPct = (v) => `${fmtSigned(v)}%`;
@@ -2771,7 +2780,7 @@ function renderPlayers() {
       ? `<span class="prob-pill">오를 확률 ${pr.pct}%</span>`
       : `<span class="prob-pill unknown">오를 확률 근거 수집 중</span>`;
     const sparkSvg = p.chg < 0
-      ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 16,6 28,17 40,14 50,8"/><circle cx="50" cy="8" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">급락→반등</span></div>`
+      ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,4 15,6 28,10 40,14 50,18"/><circle cx="50" cy="18" r="2.2" fill="#EF4444"/></svg><span class="spark-cap">하락 흐름</span></div>`
       : p.chg > 0
         ? `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,18 15,15 28,10 40,6 50,3"/><circle cx="50" cy="3" r="2.2" fill="#16A34A"/></svg><span class="spark-cap">상승 탄력</span></div>`
         : `<div class="spark-wrap"><svg class="spark" viewBox="0 0 52 22"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,12 18,12 34,11 50,10"/><circle cx="50" cy="10" r="2.2" fill="#60A5FA"/></svg><span class="spark-cap">안정적</span></div>`;
@@ -2808,7 +2817,12 @@ function renderDetail() {
   const sgn = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
   const pr = probDisplay(p);
   const probText = pr.known ? `${pr.pct}%` : "근거 수집 중";
-  const chgText = p.chg > 0 ? `오늘 ▲${p.chg}%` : p.chg < 0 ? `오늘 ▼${Math.abs(p.chg)}%` : "오늘 변동 없음";
+  const chgArrow = p.chg > 0 ? `▲${p.chg}%` : p.chg < 0 ? `▼${Math.abs(p.chg)}%` : "변동 없음";
+  const refPriceText = typeof p.refPrice === "number" && Number.isFinite(p.refPrice) ? ` ${p.refPrice}억` : "";
+  const prevChgText = typeof p.prevChg === "number" && Number.isFinite(p.prevChg)
+    ? (p.prevChg > 0 ? ` · 어제 ▲${p.prevChg}%` : p.prevChg < 0 ? ` · 어제 ▼${Math.abs(p.prevChg)}%` : " · 어제 변동 없음")
+    : "";
+  const chgText = `${CHG_BASE_LABEL}${refPriceText} 대비 ${chgArrow}${prevChgText}`;
   const supplyText = p.supply === "easy" ? "매물 많음 (거래 활발)" : p.supply === "mid" ? "매물 보통" : "매물 적음 (구하기 어려움)";
   const evPricesForBuy = evoPricesOf(p);
   const recForBuy = recommendEvo(p, budget);
@@ -3611,14 +3625,22 @@ const PACKS = [
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.21 15:00",
-  text: "📢 15:00 시세 점검 · 이언 러시 28.8억(+7.1%) 상승 · 예측 성적표 채점 6/7 맞힘(86%) · 게히 15.5억 유지"
+  date: "12.21 15:20",
+  text: "🔧 등락률 정비 · 오늘 등락률을 피모북 12.21 03:00 기록가 대비 현재 0진화 시세로 21명 일괄 수정(뮐러 -24.7%→+5.3%) · 25 아이콘 매치 갱신시간(홀수시 21분 5초) 추가"
 };
 // NOTICES_DATA_END
 
 // NEWS_FEED_START
 // 최신순 유지 · 최대 12건
 const NEWS_FEED = [
+  {
+    time: "12.21 15:20",
+    source: "사이트",
+    badge: "업데이트",
+    headline: "🔧 등락률 기준 정비(21명) + 25 아이콘 매치 갱신시간 추가",
+    summary: "오늘 등락률(chg)을 피모북 12.21 03:00 기록가 대비 현재 0진화 시세로 일괄 수정(뮐러 -24.7%→+5.3%, 게히 +28.1%, 켐페스 -18.7%) · 카드·상세 팝업에 기준 시각 표기 · 급락 저점 필터는 어제 24시간 등락률(prevChg) 기준 유지 · ⏰ 갱신 타이머에 25 아이콘 매치(IM25 SHIELD/SPEAR · 홀수시 21분 5초) 추가",
+    url: ""
+  },
   {
     time: "12.21 15:00",
     source: "사이트",
@@ -3925,6 +3947,8 @@ const TIMER_CLASSES = [
   { id: "fca26_icon", g: "g3", name: "FCA26 아이콘", parity: 1, m: 22, s: 50 },
   { id: "bld25_live", g: "g3", name: "Ballon d'Or25 현역", parity: 1, m: 38, s: 0 },
   { id: "bld25_icon", g: "g3", name: "Ballon d'Or25 아이콘", parity: 1, m: 23, s: 15 },
+  // 25 아이콘 매치(ICONS MATCH 25 · fcbook 갱신시간표 "IM25 SHIELD/SPEAR" · 2026-12-21 15:2x 확인)
+  { id: "im25_icon", g: "g3", name: "25 아이콘 매치 (IM25 SHIELD/SPEAR)", parity: 1, m: 21, s: 5 },
   { id: "tots24_live", g: "g3", name: "TOTS24 현역", parity: 1, m: 28, s: 0 },
   { id: "tots24_utots", g: "g3", name: "TOTS24 UTOTS", parity: 1, m: 31, s: 50 },
   { id: "ucl25_xi", g: "g3", name: "UCL25 BEST XI", parity: 1, m: 13, s: 55 },
