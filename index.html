@@ -1012,6 +1012,18 @@
     color: var(--blue);
     white-space: nowrap;
   }
+  .trap-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: rgb(229 57 53 / .13);
+    color: var(--red);
+  }
+  .trap-pill.trap-roulette { background: rgb(245 158 11 / .16); color: var(--amber); }
+  .pred-hint { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.5; margin: 0 0 10px; }
   .pred-box {
     background: var(--fill);
     border-radius: 14px;
@@ -1705,7 +1717,7 @@
 
   <div class="data-status ds-ok" id="data-status" role="status" aria-live="polite">
     <span class="data-status-main" id="data-status-main">🟢 정상 · 확인 중 (피모북 0진화)</span>
-    <span class="data-status-meta" id="data-status-meta">기준 12.23 15:30 · 출처 피모북(fcbook.info) 0진화 실시간 · 게히 인게임 20:12 확인</span>
+    <span class="data-status-meta" id="data-status-meta">기준 12.23 15:30 · 출처 피모북(fcbook.info) 0진화 실시간 · 게히 12.21 20:12 인게임 17.0억 참고</span>
   </div>
 
   <div class="pc-grid">
@@ -1743,6 +1755,7 @@
         <input class="hero-input" id="goal-mp-input" type="number" step="1" min="1" max="100000" placeholder="목표 금액(억 MP)" style="width:100%">
         <button class="hero-btn-solid" id="save-goal-btn" type="button">저장</button>
       </div>
+      <button class="hero-btn" id="reset-goal-btn" type="button" style="width:100%;">🔄 지금 5진 시세(363억)로 맞추기</button>
       <div class="goal-msg" id="goal-msg" role="alert" aria-live="polite"></div>
     </div>
     </div>
@@ -1966,7 +1979,7 @@
     <section class="card" id="packs-card" data-collapse-card="packs">
       <div class="sec-head">
         <h2 class="sec-title">뭘 까야 잘 나올까? 팩 추천</h2>
-        <span class="sec-sub" id="packs-updated">12.20 기준 · 목요일 점검 직후 업데이트</span>
+        <span class="sec-sub" id="packs-updated">12.23 기준 · 목요일 신규 팩은 내일(12/24) 반영 예정</span>
         <button class="collapse-btn" type="button" data-collapse-btn="packs" aria-expanded="true" aria-controls="collapse-packs">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-packs" data-collapse-body>
@@ -2003,7 +2016,7 @@
   <footer class="site-footer">
     데이터 출처: 시세 피모북(fcbook.info) · 팩 구성·확률 넥슨 FC 모바일 공식 공지 · 갱신시간 피모북 갱신시간표 기준<br>
     ※ 예상 가격·수익률·확률은 투자 참고용 추정치이며, 실제 거래 결과를 보장하지 않아요.<br>
-    자동 업데이트: 1시간마다 시세 · 매일 15:20 예측 채점 · 매주 목요일 점검 직후 신규 팩<br>
+    자동 업데이트: 1시간마다 시세 · 매일 15:20 예측 채점 · 점검 직후 신규 팩<br>
     ※ 시세 갱신은 클래스 기준 시각이며 실제 게임 반영은 몇 분 차이가 날 수 있어요.
   </footer>
   </div>
@@ -2016,7 +2029,7 @@
 // DATA_META.lastUpdatedAt: 마지막 피모북 0진화 시세 확인 시각(ISO 8601, KST +09:00). 상단 데이터 상태 배지가 현재 시각과 비교합니다.
 // DATA_META.status: "ok" 가 아니면 배지에 🔴 지연/확인 필요(이전 스냅샷 표시 중)를 표시합니다.
 const DATA_META = {
-  source: "피모북(fcbook.info) 0진화 실시간 · 게히 인게임 20:12 확인",
+  source: "피모북(fcbook.info) 0진화 실시간 · 게히 12.21 20:12 인게임 17.0억 참고",
   lastUpdatedAt: "2026-12-23T15:30:00+09:00",
   status: "ok"
 };
@@ -2027,20 +2040,20 @@ const CHG_BASE_LABEL = "12.23 03:00";
 const PLAYERS = [
   {
     id: "muller", pid: "22902952", name: "게르트 뮐러", meta: "149 ST · RVS27",
-    price: 61, lowTarget: 81.5, targetPrice: 97.5, prob: 75, horizon: "보통 2~5일 안팎", chg: -14.4, refPrice: 71.3, prevChg: 0, supply: "mid",
+    price: 61, lowTarget: 81.5, targetPrice: 97.5, prob: 60, horizon: "보통 2~5일 안팎", chg: -14.4, refPrice: 71.3, prevChg: 0, supply: "mid",
     evoPrices: { 0: 61, 3: 89.9, 5: 198, 6: 396, 7: 1180, 8: 3540 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 +5.3% 반등(67.7→71.3억) · 어제 24시간 변동 없음 · 12.23 03:00 대비 ▼14.4%(71.3→61.0억) · 81.5~97.5억선 회복 기대",
-    probNote: "12.21 03:00에 25% 급락(89.9→67.7억)한 뒤 그제 71.3억(+5.3%)으로 반등했고, 어제 24시간은 변동 없이 71.3억이었는데, 지금은 61.0억(12.23 03:00 대비 -14.4%)으로 다시 내려왔어요. 양발+5성 공격수라 저점을 찾는 수요가 있지만, 아직 급락 직후라 81.5~97.5억선 반등을 보수적으로 잡았어요.",
+    probNote: "12.21 03:00에 25% 급락(89.9→67.7억)한 뒤 그제 71.3억(+5.3%)으로 반등했고, 어제 24시간은 변동 없이 71.3억이었는데, 지금은 61.0억(12.23 03:00 대비 -14.4%)으로 다시 내려왔어요. 양발+5성 공격수라 저점을 찾는 수요가 있지만, 아직 급락 직후라 81.5~97.5억선 반등을 보수적으로 잡았어요. 오늘 -14.4% 급락 직후라 확률을 75→60%로 낮췄어요.",
     foot: "5 / 5 (양발)", skill: "5성 힐투힐", work: "높음 / 보통", body: "176cm · 74kg",
     stats: [266, 265, 236, 259, 158, 233],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "패스 마스터"]
   },
   {
     id: "kempes", pid: "22902956", name: "마리오 켐페스", meta: "149 ST · RVS27",
-    price: 51.2, lowTarget: 67.5, targetPrice: 81.0, prob: 65, horizon: "보통 3~6일 안팎", chg: 0, refPrice: 51.2, prevChg: -5.5, supply: "mid",
+    price: 51.2, lowTarget: 67.5, targetPrice: 81.0, prob: 58, horizon: "보통 3~6일 안팎", chg: 0, refPrice: 51.2, prevChg: -5.5, supply: "mid",
     evoPrices: { 0: 51.2, 3: 96.9, 5: 342, 6: 497, 7: 1490, 8: 4370 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -18.7% 추가 하락(66.7→54.2억) · 어제 24시간 ▼5.5%(54.2→51.2억) · 12.23 03:00 대비 변동 없음 · 67.5~81억선 반등 노리기",
-    probNote: "스탯은 좋지만 짝발이라 반등 속도가 느릴 수 있어요. 12.21 03:00에 34% 급락(101→66.7억)한 뒤 그제 54.2억(-18.7%)까지 더 빠졌고, 어제 51.2억(-5.5%)으로 한 번 더 내려온 뒤 12.23 03:00 스냅샷에서도 51.2억 그대로예요. 추가 하락 뒤라 67.5~81억선 반등을 보수적으로 봤어요.",
+    probNote: "스탯은 좋지만 짝발이라 반등 속도가 느릴 수 있어요. 12.21 03:00에 34% 급락(101→66.7억)한 뒤 그제 54.2억(-18.7%)까지 더 빠졌고, 어제 51.2억(-5.5%)으로 한 번 더 내려온 뒤 12.23 03:00 스냅샷에서도 51.2억 그대로예요. 추가 하락 뒤라 67.5~81억선 반등을 보수적으로 봤어요. 최근 예측 미적중에 짝발이라 확률을 65→58%로 낮췄어요.",
     foot: "5 / 4 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "182cm · 76kg",
     stats: [269, 270, 248, 264, 180, 256],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "두 번째 활력"]
@@ -2077,10 +2090,10 @@ const PLAYERS = [
   },
   {
     id: "raul", pid: "22902463", name: "라울", meta: "145 ST · Champions 26",
-    price: 114, lowTarget: 152.5, targetPrice: 178.0, prob: 78, horizon: "5~8일 안팎", chg: -5.0, refPrice: 120, prevChg: 7.1, supply: "mid",
+    price: 114, lowTarget: 152.5, targetPrice: 178.0, prob: 60, horizon: "5~8일 안팎", chg: -5.0, refPrice: 120, prevChg: 7.1, supply: "mid",
     evoPrices: { 0: 114, 3: 145, 5: 173, 6: 192, 7: 243, 8: 335 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 변동 없음(112억 유지) · 어제 24시간 ▲7.1%(112→120억) · 12.23 03:00 대비 ▼5.0%(120→114억) · 별점 9.8점 · 써본 사람들 칭찬 많음",
-    probNote: "리뷰 평점 9.8점이라 인기가 꾸준해서 안정적으로 오를 확률이 높아요. 12.21 03:00부터 112억에 머물다 그제까지 112억 그대로, 어제 120억(+7.1%)으로 올라섰는데, 지금은 114억(12.23 03:00 대비 -5.0%)으로 조금 내려왔어요.",
+    probNote: "리뷰 평점 9.8점이라 인기는 꾸준해요. 12.21 03:00부터 112억에 머물다 그제까지 112억 그대로, 어제 120억(+7.1%)으로 올라섰는데, 지금은 114억(12.23 03:00 대비 -5.0%)으로 조금 내려왔어요. 리뷰 평점은 높지만 최근 예측이 빗나갔고 오늘도 내려와서 확률을 78→60%로 낮췄어요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "180cm · 68kg",
     stats: [259, 259, 247, 259, 159, 229],
     traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "두 번째 활력"]
@@ -2117,10 +2130,10 @@ const PLAYERS = [
   },
   {
     id: "veron", pid: "22902716", name: "베론", meta: "147 CM · GC27",
-    price: 13.7, lowTarget: 19.0, targetPrice: 22.0, prob: 80, horizon: "1~3일 빠른 회전", chg: 2.2, refPrice: 13.4, prevChg: 18.6, supply: "easy",
+    price: 13.7, lowTarget: 19.0, targetPrice: 22.0, prob: 60, horizon: "1~3일 빠른 회전", chg: 2.2, refPrice: 13.4, prevChg: 18.6, supply: "easy",
     evoPrices: { 0: 13.7, 3: 24.8, 5: 45.5, 6: 60.7, 7: 85.1, 8: 117 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 +5.6% 상승(10.7→11.3억) · 어제 24시간 ▲18.6%(11.3→13.4억) · 12.23 03:00 대비 ▲2.2%(13.4→13.7억) · 10억대라 여러 장 사서 굴리기 좋음",
-    probNote: "12.21 03:00에 14% 상승(9.4→10.7억)한 뒤 그제 11.3억(+5.6%)으로 더 올랐고, 어제 13.4억(+18.6%)까지 크게 뛰었고, 지금은 13.7억(12.23 03:00 대비 +2.2%)으로 조금 더 올랐어요. 10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 좋지만, 급등 직후라 추격은 조금 조심하세요.",
+    probNote: "12.21 03:00에 14% 상승(9.4→10.7억)한 뒤 그제 11.3억(+5.6%)으로 더 올랐고, 어제 13.4억(+18.6%)까지 크게 뛰었고, 지금은 13.7억(12.23 03:00 대비 +2.2%)으로 조금 더 올랐어요. 10억대라 거래가 진짜 활발해서 작은 이득을 자주 챙기기 좋지만, 급등 직후라 추격은 조금 조심하세요. 짝발(4/5)이라 확률 상한 60%를 적용했어요(80→60%).",
     foot: "4 / 5 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "186cm · 80kg",
     stats: [255, 252, 263, 252, 235, 247],
     traits: ["주발 선호", "긴 패스 선호", "중거리 슛 선호", "플레이메이커"]
@@ -2137,40 +2150,40 @@ const PLAYERS = [
   },
   {
     id: "vialli", pid: "22902969", name: "잔루카 비알리", meta: "147 ST · HERO & UH24",
-    price: 13, lowTarget: 17.5, targetPrice: 20.5, prob: 67, horizon: "보통 2~5일 안팎", chg: -0.8, refPrice: 13.1, prevChg: 0, supply: "easy",
+    price: 13, lowTarget: 17.5, targetPrice: 20.5, prob: 56, horizon: "보통 2~5일 안팎", chg: -0.8, refPrice: 13.1, prevChg: 0, supply: "easy",
     evoPrices: { 0: 13, 3: 25, 5: 51.6, 6: 78.7, 7: 107, 8: 168 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 +3.1% 소폭 반등(12.7→13.1억) · 어제 24시간 변동 없음 · 12.23 03:00 대비 ▼0.8%(13.1→13.0억) · 양발 5/5 147 ST 가성비",
-    probNote: "양발 5/5에 슈팅 264·속도 264, 체력 5성(90)인 147 스트라이커예요. 12.21 03:00에 31% 급락(18.4→12.7억)한 뒤 그제 13.1억(+3.1%)으로 소폭 반등했고, 지금은 13.0억(12.23 03:00 대비 -0.8%)으로 거의 그대로라 가볍게 단타 치기 좋은 가격대가 됐어요.",
+    probNote: "양발 5/5에 슈팅 264·속도 264, 체력 5성(90)인 147 스트라이커예요. 12.21 03:00에 31% 급락(18.4→12.7억)한 뒤 그제 13.1억(+3.1%)으로 소폭 반등했고, 지금은 13.0억(12.23 03:00 대비 -0.8%)으로 거의 그대로라 가볍게 단타 치기 좋은 가격대가 됐어요. 지난 예측(12.7→13.1억)이 +5%에 못 미쳐 빗나갔고 반등도 약해 확률을 67→56%로 낮췄어요.",
     foot: "5 / 5 (양발)", skill: "3성 룰렛", work: "높음 / 보통", body: "180cm · 77kg",
     stats: [264, 264, 234, 257, 162, 238],
     traits: ["예리한 감아차기", "중거리 슛 선호", "강력한 헤더", "아웃사이드 슈팅"]
   },
   {
     id: "aimar", pid: "22902965", name: "파블로 아이마르", meta: "148 CAM · HERO & UH24",
-    price: 19, lowTarget: 25.0, targetPrice: 30.0, prob: 68, horizon: "보통 3~6일 안팎", chg: -10.4, refPrice: 21.2, prevChg: 0, supply: "easy",
+    price: 19, lowTarget: 25.0, targetPrice: 30.0, prob: 55, horizon: "보통 3~6일 안팎", chg: -10.4, refPrice: 21.2, prevChg: 0, supply: "easy",
     evoPrices: { 0: 19, 3: 27.7, 5: 81.2, 6: 162, 7: 251, 8: 752 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -6.6% 추가 하락(22.7→21.2억) · 어제 24시간 변동 없음 · 12.23 03:00 대비 ▼10.4%(21.2→19.0억) · 148 CAM 민첩 268",
-    probNote: "148 아이콘 CAM인데 12.21 03:00에 36% 급락(35.7→22.7억)한 뒤 그제 21.2억(-6.6%)까지 더 내려왔고, 어제 24시간은 변동 없이 21.2억이었는데, 지금은 19.0억(12.23 03:00 대비 -10.4%)으로 한 번 더 내려왔어요. 패스·민첩이 266·268로 높고 감아차기와 아웃사이드 슈팅 특성까지 있어 저점 매수 여지를 봤어요.",
+    probNote: "148 아이콘 CAM인데 12.21 03:00에 36% 급락(35.7→22.7억)한 뒤 그제 21.2억(-6.6%)까지 더 내려왔고, 어제 24시간은 변동 없이 21.2억이었는데, 지금은 19.0억(12.23 03:00 대비 -10.4%)으로 한 번 더 내려왔어요. 패스·민첩이 266·268로 높고 감아차기와 아웃사이드 슈팅 특성까지 있어 저점 매수 여지를 봤어요. 짝발에 오늘 -10.4%로 또 내려가 최근 미적중까지 겹쳐 확률을 68→55%로 낮췄어요.",
     foot: "4 / 5 (짝발)", skill: "4성 플립 플랩", work: "높음 / 보통", body: "170cm · 62kg",
     stats: [266, 250, 266, 268, 179, 230],
     traits: ["얼리 크로스 선호", "예리한 감아차기", "아웃사이드 슈팅", "화려한 패스"]
   },
   {
     id: "dunga", pid: "22902976", name: "둥가", meta: "147 CDM · RVS27",
-    price: 11.4, lowTarget: 15.0, targetPrice: 18.0, prob: 66, horizon: "보통 3~6일 안팎", chg: -6.6, refPrice: 12.2, prevChg: 13.0, supply: "easy",
+    price: 11.4, lowTarget: 15.0, targetPrice: 18.0, prob: 56, horizon: "보통 3~6일 안팎", chg: -6.6, refPrice: 12.2, prevChg: 13.0, supply: "easy",
     evoPrices: { 0: 11.4, 3: 21.2, 5: 42.9, 6: 58.7, 7: 82.1, 8: 167 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -16.3% 추가 하락(12.9→10.8억) · 어제 24시간 ▲13.0%(10.8→12.2억) · 12.23 03:00 대비 ▼6.6%(12.2→11.4억) · 개인기 5성 수비형 미드필더",
-    probNote: "브라질 레전드 CDM으로 개인기 5성에 체력 5성(91), 패스 257이에요. 12.21 03:00에 35% 급락(19.8→12.9억)한 뒤 그제 10.8억(-16.3%)까지 더 빠졌다가, 어제 12.2억(+13.0%)으로 반등했는데, 지금은 11.4억(12.23 03:00 대비 -6.6%)으로 다시 내려왔어요. 10억대라 가격 부담이 적고 거래 회전이 빨라요.",
+    probNote: "브라질 레전드 CDM으로 개인기 5성에 체력 5성(91), 패스 257이에요. 12.21 03:00에 35% 급락(19.8→12.9억)한 뒤 그제 10.8억(-16.3%)까지 더 빠졌다가, 어제 12.2억(+13.0%)으로 반등했는데, 지금은 11.4억(12.23 03:00 대비 -6.6%)으로 다시 내려왔어요. 10억대라 가격 부담이 적고 거래 회전이 빨라요. 짝발이라 확률 상한 60%를 적용하고, 최근 미적중까지 겹쳐 66→56%로 낮췄어요.",
     foot: "4 / 5 (짝발)", skill: "5성 힐투힐", work: "보통 / 높음", body: "177cm · 75kg",
     stats: [250, 236, 257, 256, 253, 250],
     traits: ["화려한 개인기", "긴 패스 선호", "두 번째 활력", "화려한 걷어내기"]
   },
   {
     id: "papin", pid: "22902804", name: "파팽", meta: "150 ST · HERO & UH24",
-    price: 40.6, lowTarget: 53.0, targetPrice: 63.5, prob: 68, horizon: "보통 4~7일 안팎", chg: -18.8, refPrice: 50, prevChg: 0.6, supply: "mid",
+    price: 40.6, lowTarget: 53.0, targetPrice: 63.5, prob: 56, horizon: "보통 4~7일 안팎", chg: -18.8, refPrice: 50, prevChg: 0.6, supply: "mid",
     evoPrices: { 0: 40.6, 3: 66.2, 5: 151, 6: 302, 7: 905, 8: 2570 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -18.9% 추가 하락(61.3→49.7억) · 어제 24시간 ▲0.6%(49.7→50.0억) · 12.23 03:00 대비 ▼18.8%(50.0→40.6억) · 150 OVR 아이콘 ST",
-    probNote: "150 OVR에 슈팅 271·속도 267인 아이콘 스트라이커가 12.21 03:00에 34% 빠진 데(92.9→61.3억) 이어 그제 49.7억(-18.9%)까지 더 내려왔고, 어제 50.0억(+0.6%)으로 거의 그대로였는데, 지금은 40.6억(12.23 03:00 대비 -18.8%)으로 크게 내려왔어요. 다만 40억 안팎 고가 카드라 원하는 가격에 팔기까지 시간이 걸릴 수 있어요.",
+    probNote: "150 OVR에 슈팅 271·속도 267인 아이콘 스트라이커가 12.21 03:00에 34% 빠진 데(92.9→61.3억) 이어 그제 49.7억(-18.9%)까지 더 내려왔고, 어제 50.0억(+0.6%)으로 거의 그대로였는데, 지금은 40.6억(12.23 03:00 대비 -18.8%)으로 크게 내려왔어요. 다만 40억 안팎 고가 카드라 원하는 가격에 팔기까지 시간이 걸릴 수 있어요. 짝발에 오늘 -18.8% 급락이라 확률을 68→56%로 낮췄어요.",
     foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 보통", body: "176cm · 72kg",
     stats: [267, 271, 234, 262, 163, 244],
     traits: ["예리한 감아차기", "화려한 개인기", "강력한 헤더", "패스 마스터"]
@@ -2180,37 +2193,37 @@ const PLAYERS = [
     price: 52.1, lowTarget: 67.5, targetPrice: 81.5, prob: 52, horizon: "보통 4~8일 안팎", chg: -19.3, refPrice: 64.6, prevChg: -30.5, supply: "hard",
     evoPrices: { 0: 52.1, 3: 191, 5: 421, 6: 467, 7: 1400, 8: 4200 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -14.8% 추가 하락(109→92.9억) · 어제 24시간 ▼30.5%(92.9→64.6억) · 12.23 03:00 대비 ▼19.3%(64.6→52.1억) · 149 마라도나 급락 저점",
-    probNote: "149 OVR 마라도나가 12.21 03:00에 160억에서 109억(-31.9%)으로 급락한 뒤 그제 92.9억(-14.8%)까지 더 내려왔고, 어제는 64.6억(-30.5%)으로 또 크게 빠졌고, 지금은 52.1억(12.23 03:00 대비 -19.3%)으로 하락이 이어지고 있어요. 속도·슈팅·패스·민첩이 266~269로 최상위라 싸게 노리는 수요는 있지만 하락이 아직 멈추지 않아 67.5~81.5억선 반등을 보수적으로 잡고 확률도 더 낮췄어요.",
+    probNote: "149 OVR 마라도나가 12.21 03:00에 160억에서 109억(-31.9%)으로 급락한 뒤 그제 92.9억(-14.8%)까지 더 내려왔고, 어제는 64.6억(-30.5%)으로 또 크게 빠졌고, 지금은 52.1억(12.23 03:00 대비 -19.3%)으로 하락이 이어지고 있어요. 속도·슈팅·패스·민첩이 266~269로 최상위라 싸게 노리는 수요는 있지만 하락이 아직 멈추지 않아 67.5~81.5억선 반등을 보수적으로 잡고 확률도 더 낮췄어요. 짝발(5/4)이라 상한 60% 안이고, 확률은 52%로 유지했어요.",
     foot: "5 / 4 (짝발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "165cm · 70kg",
     stats: [268, 266, 266, 269, 164, 242],
     traits: ["얼리 크로스 선호", "화려한 개인기", "중거리 슛 선호", "플레이메이커"]
   },
   {
     id: "iniesta", pid: "22902958", name: "이니에스타", meta: "148 CAM · RVS27",
-    price: 38.3, lowTarget: 50.0, targetPrice: 59.5, prob: 70, horizon: "보통 3~7일 안팎", chg: 0, refPrice: 38.3, prevChg: 4.9, supply: "mid",
+    price: 38.3, lowTarget: 50.0, targetPrice: 59.5, prob: 56, horizon: "보통 3~7일 안팎", chg: 0, refPrice: 38.3, prevChg: 4.9, supply: "mid",
     evoPrices: { 0: 38.3, 3: 54, 5: 92, 6: 167, 7: 212, 8: 292 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -10.1% 추가 하락(40.6→36.5억) · 어제 24시간 ▲4.9%(36.5→38.3억) · 12.23 03:00 대비 변동 없음 · 양발 5/5 148 CAM",
-    probNote: "양발 5/5에 개인기 5성, 패스·민첩 265·266인 148 CAM이에요. 12.21 03:00에 58.6억에서 40.6억(-30.7%)으로 빠진 뒤 그제 36.5억(-10.1%)까지 더 내려왔다가, 어제 38.3억(+4.9%)으로 반등했고, 12.23 03:00 스냅샷에서도 38.3억 그대로예요. 체력이 207로 낮아 교체 카드로 쓰는 수요가 많아요.",
+    probNote: "양발 5/5에 개인기 5성, 패스·민첩 265·266인 148 CAM이에요. 12.21 03:00에 58.6억에서 40.6억(-30.7%)으로 빠진 뒤 그제 36.5억(-10.1%)까지 더 내려왔다가, 어제 38.3억(+4.9%)으로 반등했고, 12.23 03:00 스냅샷에서도 38.3억 그대로예요. 체력이 207로 낮아 교체 카드로 쓰는 수요가 많아요. 지난 예측(40.6→38.3억)이 빗나간 데 이어 반등이 약해 확률을 70→56%로 낮췄어요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "171cm · 68kg",
     stats: [262, 249, 265, 266, 206, 207],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "플레이메이커"]
   },
   {
     id: "rodri", pid: "22513700", name: "로드리", meta: "147 CDM · RVS27",
-    price: 22.6, lowTarget: 30.0, targetPrice: 36.0, prob: 74, horizon: "보통 2~5일 안팎", chg: 11.3, refPrice: 20.3, prevChg: -9.0, supply: "easy",
+    price: 22.6, lowTarget: 30.0, targetPrice: 36.0, prob: 58, horizon: "보통 2~5일 안팎", chg: 11.3, refPrice: 20.3, prevChg: -9.0, supply: "easy",
     evoPrices: { 0: 22.6, 3: 29, 5: 55.8, 6: 72.1, 7: 91.5, 8: 172 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -8.2% 하락(24.3→22.3억) · 어제 24시간 ▼9.0%(22.3→20.3억) · 12.23 03:00 대비 ▲11.3%(20.3→22.6억) · 양발 5/5 147 CDM",
-    probNote: "양발 5/5에 활동량 높음/높음, 체력 91인 147 CDM이에요. 12.21 03:00에 26% 급락(32.9→24.3억)한 뒤 그제 22.3억(-8.2%)으로 조금 더 내렸고, 어제 20.3억(-9.0%)까지 내려왔다가, 지금은 22.6억(12.23 03:00 대비 +11.3%)으로 반등했어요. 수비 259·피지컬 261로 중앙을 단단히 잡아줘서 실사용 수요가 꾸준해요.",
+    probNote: "양발 5/5에 활동량 높음/높음, 체력 91인 147 CDM이에요. 12.21 03:00에 26% 급락(32.9→24.3억)한 뒤 그제 22.3억(-8.2%)으로 조금 더 내렸고, 어제 20.3억(-9.0%)까지 내려왔다가, 지금은 22.6억(12.23 03:00 대비 +11.3%)으로 반등했어요. 수비 259·피지컬 261로 중앙을 단단히 잡아줘서 실사용 수요가 꾸준해요. 지난 예측(24.3→20.3억)이 빗나가고 개인기가 룰렛이라 확률을 74→58%로 낮췄어요.",
     foot: "5 / 5 (양발)", skill: "4성 룰렛", work: "높음 / 높음", body: "190cm · 82kg",
     stats: [246, 252, 257, 255, 259, 261],
     traits: ["중거리 슛 선호", "화려한 걷어내기"]
   },
   {
     id: "carrick", pid: "22902975", name: "마이클 캐릭", meta: "147 CM · HERO & UH24",
-    price: 21.5, lowTarget: 28.5, targetPrice: 34.5, prob: 70, horizon: "보통 3~6일 안팎", chg: -0.5, refPrice: 21.6, prevChg: 9.6, supply: "easy",
+    price: 21.5, lowTarget: 28.5, targetPrice: 34.5, prob: 60, horizon: "보통 3~6일 안팎", chg: -0.5, refPrice: 21.6, prevChg: 9.6, supply: "easy",
     evoPrices: { 0: 21.5, 3: 26.7, 5: 49.4, 6: 63.4, 7: 85.1, 8: 242 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 +13.9% 반등(17.3→19.7억) · 어제 24시간 ▲9.6%(19.7→21.6억) · 12.23 03:00 대비 ▼0.5%(21.6→21.5억) · 패스 260 중앙 미드필더",
-    probNote: "패스 260·수비 256에 활동량 높음/높음이라 CM·CDM 둘 다 볼 수 있는 카드예요. 12.21 03:00에 24% 급락(22.8→17.3억)한 뒤 그제 19.7억(+13.9%)으로 반등했고, 어제 21.6억(+9.6%)으로 더 올랐고, 지금은 21.5억(12.23 03:00 대비 -0.5%)으로 거의 그대로예요. 147 HERO치고 20억대라 부담이 적어 저점 수요가 받쳐줘요.",
+    probNote: "패스 260·수비 256에 활동량 높음/높음이라 CM·CDM 둘 다 볼 수 있는 카드예요. 12.21 03:00에 24% 급락(22.8→17.3억)한 뒤 그제 19.7억(+13.9%)으로 반등했고, 어제 21.6억(+9.6%)으로 더 올랐고, 지금은 21.5억(12.23 03:00 대비 -0.5%)으로 거의 그대로예요. 147 HERO치고 20억대라 부담이 적어 저점 수요가 받쳐줘요. 짝발(4/5)이라 확률 상한 60%를 적용했어요(70→60%).",
     foot: "4 / 5 (짝발)", skill: "4성 힐투힐", work: "높음 / 높음", body: "188cm · 74kg",
     stats: [252, 247, 260, 259, 256, 242],
     traits: ["긴 패스 선호", "중거리 슛 선호", "패스 마스터", "두 번째 활력"]
@@ -2240,7 +2253,7 @@ const PLAYERS = [
     price: 35.9, lowTarget: 47.0, targetPrice: 56.5, prob: 58, horizon: "보통 4~8일 안팎", chg: 0, refPrice: 35.9, prevChg: -1.9, supply: "mid",
     evoPrices: { 0: 35.9, 3: 53, 5: 82.9, 6: 126, 7: 167, 8: 455 }, // 피모북 실제 시세 · 12.23 15:30 조회
     reason: "그제 24시간 -28.2% 급락(51→36.6억) · 어제 24시간 ▼1.9%(36.6→35.9억) · 12.23 03:00 대비 변동 없음 · 148 CAM 양발 5/5 라크 5성 저점",
-    probNote: "12.21 03:00에 56.6억에서 51억(-9.9%)으로 조금 빠진 148 아이콘 지쿠가 그제 36.6억(-28.2%)으로 크게 빠졌고, 어제 35.9억(-1.9%)으로 조금 더 내려온 뒤 12.23 03:00 스냅샷에서도 35.9억 그대로예요. 양발 5/5에 라크 5성, 패스·민첩 263·261이라 실사용 수요는 꾸준하지만 이번 주 내내 하락 중이라 바로 반등할지는 더 지켜봐야 해요. 47~56.5억선 반등을 보수적으로 잡았어요.",
+    probNote: "12.21 03:00에 56.6억에서 51억(-9.9%)으로 조금 빠진 148 아이콘 지쿠가 그제 36.6억(-28.2%)으로 크게 빠졌고, 어제 35.9억(-1.9%)으로 조금 더 내려온 뒤 12.23 03:00 스냅샷에서도 35.9억 그대로예요. 양발 5/5에 라크 5성, 패스·민첩 263·261이라 실사용 수요는 꾸준하지만 이번 주 내내 하락 중이라 바로 반등할지는 더 지켜봐야 해요. 47~56.5억선 반등을 보수적으로 잡았어요. 최근 예측이 빗나가 확률을 58%로 낮춰 둔 상태예요.",
     foot: "5 / 5 (양발)", skill: "5성 라 크로케타", work: "높음 / 보통", body: "172cm · 71kg",
     stats: [267, 263, 263, 261, 197, 215],
     traits: ["예리한 감아차기", "화려한 개인기", "중거리 슛 선호", "화려한 패스"]
@@ -2515,6 +2528,16 @@ function probDisplay(p) {
   return { known, pct: known ? Math.round(p.prob) : null, note };
 }
 
+// 짝발(약발 4/5 이하)·룰렛 개인기 카드 배지 — 우주 님이 거르는 카드를 카드 목록에서 바로 구분합니다.
+function isWeakFootCard(p) { return /짝발/.test(p && p.foot ? p.foot : ""); }
+function isRouletteCard(p) { return /룰렛/.test(p && p.skill ? p.skill : ""); }
+function trapBadgeHtml(p) {
+  const out = [];
+  if (isWeakFootCard(p)) out.push(`<span class="trap-pill trap-foot" title="약발이 4 이하인 짝발 카드예요">⚠️ 짝발</span>`);
+  if (isRouletteCard(p)) out.push(`<span class="trap-pill trap-roulette" title="개인기가 룰렛이에요">⚠️ 룰렛</span>`);
+  return out.join("");
+}
+
 // 상단 데이터 상태 배지: 4시간 이내 🟢 정상 / 4~12시간 🟡 지연 / 12시간 초과 또는 status !== "ok" 🔴 지연/확인 필요
 const DATA_FRESH_MIN = 4 * 60;
 const DATA_STALE_MIN = 12 * 60;
@@ -2593,20 +2616,34 @@ let budget = Number(localStorage.getItem("budget_mp") || "100");
 if (!Number.isFinite(budget) || budget < 0 || budget > MAX_MP_INPUT) budget = 100;
 document.getElementById("budget-input").value = budget;
 
-let goalName = localStorage.getItem("goal_name") || "디에고 밀리토 (146 ST · 5진화)";
+const DEFAULT_GOAL_NAME = "디에고 밀리토 (146 ST · 5진화)";
+// 과거 자동 기본값(시세 변동 전 목표 금액)은 사용자가 직접 바꾼 값이 아니므로 새 기본값으로 이관합니다.
+const LEGACY_DEFAULT_GOALS = [236, 301, 313, 343];
+let goalName = localStorage.getItem("goal_name") || DEFAULT_GOAL_NAME;
 const migratedGoal = goalName.replace(/(\d)\s*진\)/g, "$1진화)");
 if (migratedGoal !== goalName) {
   goalName = migratedGoal;
   localStorage.setItem("goal_name", goalName);
 }
-let goalMp = Number(localStorage.getItem("goal_mp") || String(DEFAULT_GOAL_MP));
-if (!Number.isFinite(goalMp) || goalMp <= 0 || goalMp > MAX_MP_INPUT) goalMp = DEFAULT_GOAL_MP;
+const storedGoalRaw = localStorage.getItem("goal_mp");
+const storedGoalMp = Number(storedGoalRaw);
+const goalMpCustom = localStorage.getItem("goal_mp_custom") === "1";
+let goalMp;
+if (!goalMpCustom || storedGoalRaw === null || LEGACY_DEFAULT_GOALS.includes(storedGoalMp) || !Number.isFinite(storedGoalMp) || storedGoalMp <= 0 || storedGoalMp > MAX_MP_INPUT) {
+  goalMp = DEFAULT_GOAL_MP;
+  localStorage.setItem("goal_mp", String(goalMp));
+  if (goalMpCustom && LEGACY_DEFAULT_GOALS.includes(storedGoalMp)) localStorage.setItem("goal_mp_custom", "0");
+} else {
+  goalMp = storedGoalMp;
+}
 
 function renderGoal() {
   document.getElementById("goal-name-view").textContent = goalName;
   const faceMatch = CMP_POOL.find(x => goalName.trim().startsWith(x.name));
   if (faceMatch) document.getElementById("goal-face").src = `faces/${faceMatch.pid}.webp`;
   document.getElementById("goal-mp-view").textContent = goalMp;
+  const resetBtn = document.getElementById("reset-goal-btn");
+  if (resetBtn) resetBtn.textContent = `🔄 지금 5진 시세(${DEFAULT_GOAL_MP}억)로 맞추기`;
   const pct = Math.min(100, (budget / goalMp) * 100);
   const left = Math.max(0, goalMp - budget);
   document.getElementById("cur-budget-view").textContent = budget.toFixed(1);
@@ -2681,11 +2718,23 @@ document.getElementById("save-goal-btn").addEventListener("click", () => {
   localStorage.setItem("goal_name", goalName);
   goalMp = Math.max(1, Math.round(m));
   localStorage.setItem("goal_mp", String(goalMp));
+  localStorage.setItem("goal_mp_custom", "1");
   document.getElementById("goal-edit-box").classList.remove("open");
   renderGoal();
   const btn = document.getElementById("save-goal-btn");
   btn.textContent = "저장됨 ✓";
   setTimeout(() => { btn.textContent = "저장"; }, 1400);
+});
+
+document.getElementById("reset-goal-btn").addEventListener("click", () => {
+  goalName = DEFAULT_GOAL_NAME;
+  localStorage.setItem("goal_name", goalName);
+  goalMp = DEFAULT_GOAL_MP;
+  localStorage.setItem("goal_mp", String(goalMp));
+  localStorage.setItem("goal_mp_custom", "0");
+  document.getElementById("goal-edit-box").classList.remove("open");
+  renderGoal();
+  if (playerModal.classList.contains("open")) renderDetail();
 });
 
 let filter = "all";
@@ -2842,7 +2891,7 @@ function renderPlayers() {
         <div class="p-left">
           <div class="p-name"><span class="p-name-txt">${p.name}</span></div>
           <div class="p-reason">${p.meta} · ${chgStr} · <b>0진화 <span style="white-space:nowrap">${p.price}억 MP</span> → <span style="white-space:nowrap">${p.lowTarget}~${p.targetPrice}억 MP</span></b> <span class="src-tag">피모북</span></div>
-          <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}${probPill}${evoBadgeHtml(p)}</div>
+          <div style="margin-top:4px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${supBadge}${probPill}${trapBadgeHtml(p)}${evoBadgeHtml(p)}</div>
         </div>
         ${sparkSvg}
         <div class="p-right">
@@ -2875,6 +2924,9 @@ function renderDetail() {
     : "";
   const chgText = `${CHG_BASE_LABEL}${refPriceText} 대비 ${chgArrow}${prevChgText}`;
   const supplyText = p.supply === "easy" ? "매물 많음 (거래 활발)" : p.supply === "mid" ? "매물 보통" : "매물 적음 (구하기 어려움)";
+  const trapHints = [];
+  if (isWeakFootCard(p)) trapHints.push("⚠️ 짝발(약발 4 이하) 카드예요 — 약발이 5가 아니면 반등이 느릴 수 있어요.");
+  if (isRouletteCard(p)) trapHints.push(`⚠️ 개인기가 룰렛(${p.skill})이에요 — 실전에서 자주 쓰지 않는 개인기라 수요가 덜해요.`);
   const evPricesForBuy = evoPricesOf(p);
   const recForBuy = recommendEvo(p, budget);
   const defaultBuyEvo = (EVO_STAGES.includes(recForBuy.stage) && evoNum(evPricesForBuy[recForBuy.stage]) != null) ? recForBuy.stage : 0;
@@ -2919,6 +2971,8 @@ function renderDetail() {
         <span${pr.known ? ' style="color:var(--blue)"' : ' class="pred-prob-unknown"'}>${probText}</span>
       </div>
       <div class="pred-bar-track"><div class="pred-bar-fill" style="width:${pr.known ? pr.pct : 0}%"></div></div>
+      <div class="pred-hint">💡 오를 확률은 <b>예상 기간 안에 +5% 이상 오를 확률(참고치)</b>이에요. 범위 아래쪽 가격에 팔면 수수료 30% 때문에 손해예요.</div>
+      ${trapHints.map(t => `<div class="pred-line" style="color:var(--red); font-weight:700;">${t}</div>`).join("")}
       <div class="pred-sec">
         <div class="pred-sub">예상 범위 (최저~최고) · 0진화 기준</div>
         ${rangeOk ? `
@@ -3617,14 +3671,18 @@ function renderScorecard() {
       : s.status === "miss"
         ? `<span class="badge" style="background:rgb(229 57 53 / .15);color:var(--red)">틀림 ❌</span>`
         : `<span class="badge" style="background:rgb(107 112 120 / .15);color:var(--quiet)">기다리는 중 ⏳</span>`;
-    const targetText = s.target ? ` · <span style="white-space:nowrap">목표 ${s.target}억 MP</span>` : "";
+    const hadPriorMiss = s.status === "wait" && SCORECARD.some(x => x !== s && x.name === s.name && x.status === "miss");
+    const retryBadge = hadPriorMiss
+      ? `<span class="badge" style="background:rgb(245 158 11 / .16);color:var(--amber)">🔁 재도전</span>`
+      : "";
+    const targetText = s.target ? ` · <span style="white-space:nowrap">예측 당시 목표 ${s.target}억 MP</span>` : "";
     const priceText = toOk
       ? `예측가 ${s.from}억 MP → 결과 ${s.to}억 MP (${diffStr})`
       : `예측가 ${s.from}억 MP → 현재 ${curPrice === null ? "확인 필요" : curPrice + "억 MP"} (${diffStr})`;
     return `
       <div class="p-item score-item">
         <div class="p-left">
-          <div class="p-name">${s.name} ${badge}</div>
+          <div class="p-name">${s.name} ${badge}${retryBadge}</div>
           <div class="p-reason">${s.date} · ${s.meta} · ${s.pred}${targetText}</div>
         </div>
         <div class="p-right">
@@ -3637,7 +3695,7 @@ function renderScorecard() {
 renderScorecard();
 
 // PACKS_DATA_START
-const PACKS_UPDATED = "12.20 기준 · 목요일 점검 직후 업데이트";
+const PACKS_UPDATED = "12.23 기준 · 목요일 신규 팩은 내일(12/24) 반영 예정";
 const PACKS = [
   {
     cat: "free", tag: "공짜 1순위", name: "나 혼자만 SSS (SSS1~SSS3)", cost: "무료",
@@ -3693,11 +3751,19 @@ const LATEST_NOTICE = {
 // 최신순 유지 · 최대 12건
 const NEWS_FEED = [
   {
-    time: "12.22 17:15",
+    time: "12.23 15:30",
+    source: "사이트",
+    badge: "점검 후 소식",
+    headline: "❄️ 12/23 점검 후 Winter Wonders 27 오픈 · 13:30 시세 큰 변동 7명 반영 · 15:30 예측 성적표 7승 9패(44%)",
+    summary: "08:00~13:00 점검 뒤 Winter Wonders 27 열림 · 13:30 피모북 시세에서 7명이 ±10% 이상 움직임(마라도나 -19.3% · 파팽 -18.8% · 크루이프 +17.9% · 뮐러 -14.4% · 회네스 +11.4% · 로드리 +11.3% · 아이마르 -10.4%) · 15:30 예측 성적표 4건 채점(크루이프 적중 / 뮐러·라울·지쿠 미적중) → 누적 7승 9패(적중률 44%) · 새 대기 4명(뮐러·쿠냐·이니에스타·지쿠) · 오를 확률을 최근 성적에 맞게 현실화(짝발 상한 60% · 급락 -8~10%p↓) · 밀리토 0진 257억 / 5진 363억",
+    url: ""
+  },
+  {
+    time: "12.22 18:58",
     source: "이원상",
-    badge: "방송 예고",
-    headline: "📺 이원상 새 라이브 예고 — '이벤트로 강깨 하나 공짜 ㄷㄷ 신규 선수까지!!' (아직 방송 전)",
-    summary: "12.22 17:15 예약된 라이브라 지금은 방송 전(오프라인)이고 본 내용은 아직 확인할 수 없음 · 같은 날 17:00 올라온 Winter Wonders 27 코치노트에서 이벤트 무료 보상 [플레이스타일] 강력한 어깨(강깨) 1개 + 1억 MP와 신규 선수 차범근·지단·유상철 150 등이 확인됨 · 방송이 시작되면 세부 내용은 달라질 수 있음",
+    badge: "방송 종료",
+    headline: "📺 이원상 라이브 '이벤트로 강깨 하나 공짜 ㄷㄷ 신규 선수까지!!' — 12.22 방송 종료(다시보기)",
+    summary: "12.22 17:25~18:58 라이브 방송 종료 · 위 링크에서 다시보기로 볼 수 있음 · Winter Wonders 27 코치노트에서 이벤트 무료 보상 [플레이스타일] 강력한 어깨(강깨) 1개 + 1억 MP와 신규 선수 차범근·지단·유상철 150 등이 확인됨",
     url: "https://www.youtube.com/watch?v=53BMzBYlODA"
   },
   {
