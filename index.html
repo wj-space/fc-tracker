@@ -1793,8 +1793,8 @@
   </section>
 
   <div class="notice-bar" id="notice-bar">
-    <div class="notice-txt" id="notice-txt">❄️ 12/23(수) 점검(08:00~13:00) 후 Winter Wonders 27 열림 · 이벤트로 [플레이스타일] 강력한 어깨(강깨)·가속·빠른 드리블 중 1개 + 1억 MP 무료 · 윈터 박싱 챌린지로 매일 4,000만 MP + [박싱] 티켓 최대 2,150장 · 30일 출석만 약 3.8억 MP · ⏱ 09:30 피모북 진화별 가격 재점검 · 28명 0진 시세 변동 없음(08:30 값 유지 · 시세 이력 최신 레코드 12.24 03:00 그대로 · 등락 기준 12.24 03:00 유지 · 어제 24시간: 스탐 -19.5%·마라도나 -19.3%·파팽 -18.8%·뮐러 -14.4%·크루이프 +17.9%·회네스 +11.4%·로드리 +11.3%) · 🆕 신규 선수 3명 추가(NS26 A. 네스타 3.93억·HERO & UH24 야프 스탐 12.0억·RVS27 R. 셰르키 21.8억) → 분석 선수 28명 · 🏆 예측 성적표 4건 채점(크루이프 +17.9% 적중 · 뮐러 -14.4%·라울 -5.0%·지쿠 0.0% 미적중) → 누적 7승 9패(적중률 44%) · 새 대기 4명(뮐러 61.0억·쿠냐 32.0억·이니에스타 38.3억·지쿠 35.9억) · 지쿠 35.9억(34.5억 이하·39.0억 이상 아님 · 3진 53.0·5진 82.9) · 게히 15.8억 · 캐릭 1진 21.7억 · 밀리토 0진 257억/5진 363억</div>
-    <div class="notice-date" id="notice-date">12.24 09:30</div>
+    <div class="notice-txt" id="notice-txt">🎁 12/24(목) 10:00 새 팩! [JINGLE] 선수/MP팩 1·2·3(150·400·1,000 FV · 50% MP / 50% 4~7진화 선수 · ~1/14 10:00) · [0-5진화][WW27] 선수 139-150(200 FV · 100% 1장) · 144-150(2,000 FV · 100% 1장) · ⏳ 12/31(목) 10:00 마감: [7-10진화][SH27] 138-150(950 FV) · [0-3진화][SH27] 144-150(2,000 FV) · [EVOLVING] 선수/MP팩 1(350 FV) · 🆓 공짜: 나 혼자만 SSS(~12/31 · 누적 보상 ~12/30) · 미스터리 에그 치킨 진화(~1/28) · 🎟 오늘 안에 꼭! 산타 쿠폰 '메리크리스마스이브1224' = 2,500만 MP(~오늘 23:59)</div>
+    <div class="notice-date" id="notice-date">12.24 10:30</div>
   </div>
 
   <section class="timer-card" aria-label="실시간 선수 갱신 타이머" data-collapse-card="timer">
@@ -1979,14 +1979,14 @@
     <section class="card" id="packs-card" data-collapse-card="packs">
       <div class="sec-head">
         <h2 class="sec-title">뭘 까야 잘 나올까? 팩 추천</h2>
-        <span class="sec-sub" id="packs-updated">12.23 기준 · 목요일 신규 팩은 내일(12/24) 반영 예정</span>
+        <span class="sec-sub" id="packs-updated">12.24 목요일 10:00 업데이트 기준 · 넥슨 공식 확률표·피모북 확인</span>
         <button class="collapse-btn" type="button" data-collapse-btn="packs" aria-expanded="true" aria-controls="collapse-packs">접기 ▴</button>
       </div>
       <div class="collapse-body" id="collapse-packs" data-collapse-body>
       <div class="chips" id="pack-chips">
         <button class="chip on" type="button" data-pfilter="all">전체 팩</button>
         <button class="chip" type="button" data-pfilter="free">공짜·이벤트</button>
-        <button class="chip" type="button" data-pfilter="low">소액 (40~350 FV)</button>
+        <button class="chip" type="button" data-pfilter="low">소액 (40~400 FV)</button>
         <button class="chip" type="button" data-pfilter="high">대박 노리기 (950 FV+)</button>
       </div>
       <div class="p-list" id="pack-list"></div>
@@ -3731,55 +3731,70 @@ function renderScorecard() {
 renderScorecard();
 
 // PACKS_DATA_START
-const PACKS_UPDATED = "12.23 기준 · 목요일 신규 팩은 내일(12/24) 반영 예정";
+const PACKS_UPDATED = "12.24 목요일 10:00 업데이트 기준 · 넥슨 공식 확률표·피모북 확인";
 const PACKS = [
   {
-    cat: "free", tag: "공짜 1순위", name: "나 혼자만 SSS (SSS1~SSS3)", cost: "무료",
+    cat: "low", tag: "새 팩", name: "[JINGLE] 선수/MP팩 1", cost: "150 FV",
+    deadline: "~ 01.14(목) 10:00",
+    desc: "50%는 1.04억 MP, 50%는 [4~7진화][SH27 포함] 선수 1장(136~150) — 150 FV로 가볍게 한 번 노려볼 만함"
+  },
+  {
+    cat: "low", tag: "새 팩", name: "[0-5진화][WW27] 선수 139-150", cost: "200 FV",
+    deadline: "~ 01.14(목) 10:00",
+    desc: "100% 확정으로 WW27 선수 1장(139~150 · 0~5진화)! 그대로 쓰거나 팔기 좋음"
+  },
+  {
+    cat: "low", tag: "새 팩", name: "[JINGLE] 선수/MP팩 2", cost: "400 FV",
+    deadline: "~ 01.14(목) 10:00",
+    desc: "50%는 2.77억 MP, 50%는 [4~7진화][SH27 포함] 선수 1장(138~150) — 팩1보다 MP·선수 최소 OVR이 한 칸 위"
+  },
+  {
+    cat: "high", tag: "새 팩", name: "[JINGLE] 선수/MP팩 3", cost: "1,000 FV",
+    deadline: "~ 01.14(목) 10:00",
+    desc: "50%는 6.93억 MP, 50%는 [4~7진화][SH27 포함] 선수 1장(140~150) — 금액이 커서 대박 노릴 때만"
+  },
+  {
+    cat: "high", tag: "새 팩", name: "[0-5진화][WW27] 선수 144-150", cost: "2,000 FV",
+    deadline: "~ 01.14(목) 10:00",
+    desc: "100% 확정으로 WW27 선수 1장인데 최소 OVR이 144! 큰 거 한 방 노릴 때"
+  },
+  {
+    cat: "high", tag: "곧 마감", name: "[7-10진화][SH27] 선수 138-150", cost: "950 FV",
     deadline: "~ 12.31(목) 10:00",
-    desc: "돈 안 쓰고 공짜로 OVR 144~150 선수나 최대 33억 MP까지 노릴 수 있음!"
+    desc: "이번 주 목요일에 끝! 처음부터 7~10진화로 나와서 바로 쓰거나 팔아서 MP 챙기기 좋음"
+  },
+  {
+    cat: "high", tag: "곧 마감", name: "[0-3진화][SH27] 선수 144-150", cost: "2,000 FV",
+    deadline: "~ 12.31(목) 10:00",
+    desc: "이번 주 목요일에 끝! 무조건 144 이상 높은 오버롤 선수가 나오는 팩"
+  },
+  {
+    cat: "low", tag: "곧 마감", name: "[EVOLVING] 선수/MP팩 1", cost: "350 FV",
+    deadline: "~ 12.31(목) 10:00",
+    desc: "이번 주 목요일에 끝! 선수랑 MP 둘 다 노릴 수 있어서 무난한 인기 팩"
+  },
+  {
+    cat: "low", tag: "소액 가성비", name: "[ICEBREAK] 선수/MP팩 1 · 2", cost: "40~80 FV",
+    deadline: "~ 01.07(목) 10:00",
+    desc: "40~80 FV로 부담 없이 1~2번 까보기 딱 좋은 겨울 이벤트 팩"
+  },
+  {
+    cat: "free", tag: "공짜 1순위", name: "나 혼자만 SSS (SSS1~SSS3)", cost: "무료",
+    deadline: "~ 12.31(목) 10:00 (누적 참여 보상은 ~12.30 23:59)",
+    desc: "돈 안 쓰고 공짜로 OVR 144~150 선수나 최대 33억 MP까지 노릴 수 있음! 이번 주가 마지막!"
   },
   {
     cat: "free", tag: "공짜 2순위", name: "미스터리 에그 · 치킨 진화 교환", cost: "에그 무료",
     deadline: "~ 01.28(목) 10:00",
     desc: "이벤트로 모은 에그를 레전더리 치킨까지 키워서 바꾸면 개이득!"
-  },
-  {
-    cat: "low", tag: "소액 가성비", name: "[ICEBREAK] 선수/MP팩 1 · 2", cost: "40~80 FV",
-    deadline: "~ 01.07(목) 10:00",
-    desc: "부담 없이 가볍게 1~2번씩 까보기 딱 좋은 겨울 이벤트 팩"
-  },
-  {
-    cat: "low", tag: "곧 마감", name: "[December] 선수/MP팩 1", cost: "260 FV",
-    deadline: "~ 12.24(목) 10:00",
-    desc: "이번 주 목요일 오전 끝나기 전에 소액으로 노려볼 만함"
-  },
-  {
-    cat: "low", tag: "인기", name: "[EVOLVING] 선수/MP팩 1", cost: "350 FV",
-    deadline: "~ 12.31(목) 10:00",
-    desc: "적당한 FV로 선수랑 MP 둘 다 노릴 수 있어서 무난함"
-  },
-  {
-    cat: "high", tag: "고진화 추천", name: "[7-10진화][SH27] 선수 138-150", cost: "950 FV",
-    deadline: "~ 12.31(목) 10:00",
-    desc: "처음부터 7~10진화로 나와서 바로 쓰거나 팔아서 MP 챙기기 좋음!"
-  },
-  {
-    cat: "high", tag: "곧 마감", name: "[7진화 선수/MP팩] 연쇄 01", cost: "1,700 FV",
-    deadline: "~ 12.24(목) 10:00",
-    desc: "이번 주 목요일 마감! 7진화 선수/MP 노리는 사람들용"
-  },
-  {
-    cat: "high", tag: "대박 한방", name: "[0-3진화][SH27] 선수 144-150", cost: "2,000 FV",
-    deadline: "~ 12.31(목) 10:00",
-    desc: "무조건 144 이상 높은 오버롤 선수 나와서 큰 거 한 방 노릴 때!"
   }
 ];
 // PACKS_DATA_END
 
 // NOTICES_DATA_START
 const LATEST_NOTICE = {
-  date: "12.24 09:30",
-  text: "❄️ 12/23(수) 점검(08:00~13:00) 후 Winter Wonders 27 열림 · 이벤트로 [플레이스타일] 강력한 어깨(강깨)·가속·빠른 드리블 중 1개 + 1억 MP 무료 · 윈터 박싱 챌린지로 매일 4,000만 MP + [박싱] 티켓 최대 2,150장 · 30일 출석만 약 3.8억 MP · ⏱ 09:30 피모북 진화별 가격 재점검 · 28명 0진 시세 변동 없음(08:30 값 유지 · 시세 이력 최신 레코드 12.24 03:00 그대로 · 등락 기준 12.24 03:00 유지 · 어제 24시간: 스탐 -19.5%·마라도나 -19.3%·파팽 -18.8%·뮐러 -14.4%·크루이프 +17.9%·회네스 +11.4%·로드리 +11.3%) · 🆕 신규 선수 3명 추가(NS26 A. 네스타 3.93억·HERO & UH24 야프 스탐 12.0억·RVS27 R. 셰르키 21.8억) → 분석 선수 28명 · 🏆 예측 성적표 4건 채점(크루이프 +17.9% 적중 · 뮐러 -14.4%·라울 -5.0%·지쿠 0.0% 미적중) → 누적 7승 9패(적중률 44%) · 새 대기 4명(뮐러 61.0억·쿠냐 32.0억·이니에스타 38.3억·지쿠 35.9억) · 지쿠 35.9억(34.5억 이하·39.0억 이상 아님 · 3진 53.0·5진 82.9) · 게히 15.8억 · 캐릭 1진 21.7억 · 밀리토 0진 257억/5진 363억"
+  date: "12.24 10:30",
+  text: "🎁 12/24(목) 10:00 새 팩! [JINGLE] 선수/MP팩 1·2·3(150·400·1,000 FV · 50% MP / 50% 4~7진화 선수 · ~1/14 10:00) · [0-5진화][WW27] 선수 139-150(200 FV · 100% 1장) · 144-150(2,000 FV · 100% 1장) · ⏳ 12/31(목) 10:00 마감: [7-10진화][SH27] 138-150(950 FV) · [0-3진화][SH27] 144-150(2,000 FV) · [EVOLVING] 선수/MP팩 1(350 FV) · 🆓 공짜: 나 혼자만 SSS(~12/31 · 누적 보상 ~12/30) · 미스터리 에그 치킨 진화(~1/28) · 🎟 오늘 안에 꼭! 산타 쿠폰 '메리크리스마스이브1224' = 2,500만 MP(~오늘 23:59)"
 };
 // NOTICES_DATA_END
 
