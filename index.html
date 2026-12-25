@@ -3115,7 +3115,7 @@ function renderPlayers() {
   const el = document.getElementById("player-list");
   if (list.length === 0) {
     const emptyMsg = filter === "dip"
-      ? `어제 20% 이상 급락한 선수가 없어요.<br><b>'수익률 높은 순'</b>을 눌러 전체 목록을 보세요!`
+      ? `어제 20% 이상 급락한 선수가 없어요.<br><b>'🔥 상승 공식 TOP'</b>을 눌러 전체 목록을 보세요!`
       : `내 자금(${budget}억 MP)으로 바로 살 수 있는 선수가 없어요.<br>자금을 올리거나 <b>'수익률 높은 순'</b>을 눌러 보세요!`;
     el.innerHTML = `<div style="padding:24px 12px; text-align:center; color:var(--quiet); font-size:13px; line-height:1.6;">${emptyMsg}</div>`;
     return;
