@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>모바일 384px 검증용</title>
+<style>body{margin:0;font-family:sans-serif}iframe{border:0;display:block}</style></head>
+<body>
+<iframe id="f384" src="index.html?mobiletest=384" width="384" height="900"></iframe>
+<script>
+window.getCheck = function(id){
+  var f=document.getElementById(id); var d=f.contentDocument; var w=f.contentWindow;
+  var de=d.documentElement;
+  var over=[];
+  var all=d.querySelectorAll('body *');
+  var vw=f.contentWindow.innerWidth;
+  for(var i=0;i<all.length;i++){
+    var el=all[i]; var r=el.getBoundingClientRect();
+    if(r.width>0 && (r.right>vw+1 || r.left<-1)){
+      over.push((el.className||el.tagName)+':'+Math.round(r.left)+'..'+Math.round(r.right));
+      if(over.length>=12) break;
+    }
+  }
+  return JSON.stringify({vw:vw, docW:de.scrollWidth, bodyW:d.body.scrollWidth, cw:de.clientWidth, overflow:over});
+};
+</script></body></html>

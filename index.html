@@ -3090,7 +3090,7 @@ function renderPlayers() {
   }
   const titleEl = document.getElementById("list-title");
   if (titleEl) titleEl.textContent = filter === "pattern"
-    ? `🔥 상승 공식 TOP ${topN}`
+    ? `🔥 상승 공식 ${topN}`
     : filter === "dip"
       ? `📉 급락 저점 찬스 ${dips}명`
       : `기대 수익 ${topN}`;
