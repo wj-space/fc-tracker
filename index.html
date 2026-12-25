@@ -624,6 +624,23 @@
     .p-price { font-size: 13px; }
     .p-chg { font-size: 11px; }
   }
+  @media (max-width: 440px) {
+    /* 모바일 384px: 윗줄(순위·얼굴·이름·수익) 아래로 근거·7일·딱지가 전체 폭으로 펼쳐져 읽기 쉽게 */
+    #player-list .p-item:not(.pack-item):not(.score-item) {
+      grid-template-columns: 28px 40px minmax(0, 1fr) auto;
+      column-gap: 6px;
+      row-gap: 5px;
+      align-items: start;
+    }
+    #player-list .p-item:not(.pack-item):not(.score-item) .rank-num { grid-column: 1; grid-row: 1; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-face { grid-column: 2; grid-row: 1; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-left { display: contents; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-name { grid-column: 3; grid-row: 1; align-self: center; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-right { grid-column: 4; grid-row: 1; align-self: center; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-reason { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-trend { grid-column: 1 / -1; grid-row: 3; margin-top: 0; }
+    #player-list .p-item:not(.pack-item):not(.score-item) .p-left > div:not(.p-name):not(.p-reason):not(.p-trend) { grid-column: 1 / -1; grid-row: 4; margin-top: 0 !important; }
+  }
   @media (max-width: 380px) {
     .p-item { gap: 4px; padding: 11px 8px; }
     .p-name { font-size: 12.5px; letter-spacing: -0.03em; }
